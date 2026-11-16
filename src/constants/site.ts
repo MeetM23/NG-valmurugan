@@ -59,8 +59,8 @@ export const NAV_GROUPS: NavGroup[] = [
     label: "Markets",
     href: "/markets",
     children: [
-      { label: "Markets We Serve", href: "/markets" },
-      { label: "International Business", href: "/international-business" },
+      { label: "Domestic Markets", href: "/markets" },
+      { label: "International Markets", href: "/international-business" },
     ],
   },
   { label: "Downloads", href: "/downloads" },
@@ -82,10 +82,8 @@ export const FOOTER_PRODUCTS: NavItem[] = [
   { label: "Granulated Fertilizers", href: "/products#granulated" },
   { label: "Water-Soluble Fertilizers", href: "/products#water-soluble" },
   { label: "Specialty Liquid Fertilizers", href: "/products#liquids" },
-  { label: "Organic & Soil Conditioners", href: "/products#organic" },
-  { label: "Micronutrient Products", href: "/products#liquids" },
-  { label: "Bio-Stimulants", href: "/products#bio-stimulants" },
-  { label: "Custom Formulations", href: "/products#custom" },
+  { label: "Organic & Bio-Stimulants", href: "/products#organic" },
+  { label: "All Products", href: "/products" },
 ];
 
 /**

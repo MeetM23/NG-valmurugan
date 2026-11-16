@@ -1,188 +1,160 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import {
-  ChartNoAxesColumn,
-  Factory,
-  Globe,
-  Leaf,
-  Lightbulb,
-  Settings,
-  ShieldCheck,
-  FileText,
-  Users,
-} from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
-import { FeatureStrip } from "@/components/sections/FeatureStrip";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { DownloadsGrid } from "@/components/sections/DownloadsGrid";
 import { Button } from "@/components/ui/Button";
+import { ShapeLabCompass, ShapeArchGateway, ShapePortalFrame, ShapeCrystalOctagon } from "@/components/ui/ShapesGallery";
 import { DOWNLOADS } from "@/constants/site";
 
 export const metadata: Metadata = {
-  title: "Infrastructure, Research & Downloads",
+  title: "Infrastructure & Process Facilities",
   description:
-    "Manufacturing units, quality control laboratory, storage and logistics, market research and downloadable company documents.",
+    "Manufacturing infrastructure, analytical testing facilities, process utilities, and downloadable resources at Velmurugan Fertiliser Company.",
 };
 
-const INFRA_FEATURES = [
-  { icon: Factory, label: "Advanced Manufacturing Units" },
-  { icon: Settings, label: "Efficient Production Processes" },
-  { icon: ShieldCheck, label: "Strict Safety Standards" },
-  { icon: Leaf, label: "Environmentally Responsible Operations" },
+const INFRA_GRID = [
+  {
+    src: "/images/eq-utility.jpg",
+    alt: "Industrial utility systems and steam boilers",
+    caption: "Process Utility Systems",
+  },
+  {
+    src: "/images/eq-control.jpg",
+    alt: "Centralized industrial process control panels",
+    caption: "Automated Process Controls",
+  },
+  {
+    src: "/images/eq-lab.jpg",
+    alt: "Analytical laboratory and testing instruments",
+    caption: "Analytical Testing Laboratory",
+  },
 ];
 
-const INFRA_PHOTOS = [
-  { src: "/images/infra-unit1.jpg", title: "Manufacturing Unit – Unit I", sub: "Granulated & Organic Fertilizers" },
-  { src: "/images/infra-unit2.jpg", title: "Manufacturing Unit – Unit II", sub: "Specialty & Liquid Fertilizers" },
-  { src: "/images/infra-lab.jpg", title: "Quality Control Laboratory", sub: "Advanced Testing Facilities" },
-  { src: "/images/infra-storage.jpg", title: "Storage & Logistics", sub: "Reliable Supply Chain" },
-  { src: "/images/infra-sustain.jpg", title: "Sustainable Practices", sub: "Effluent Treatment & Green Initiatives" },
+const PROCESS_LIST = [
+  "1. Reaction",
+  "2. Filtration",
+  "3. Drying",
+  "4. Formulation",
+  "5. Storage",
+  "6. Utilities",
 ];
-
-const RESEARCH = [
-  { icon: ChartNoAxesColumn, label: "Global & Domestic Market Analysis" },
-  { icon: Leaf, label: "Crop & Soil Nutrient Trends" },
-  { icon: Users, label: "Customer & Partner Feedback" },
-  { icon: Lightbulb, label: "New Product Opportunities" },
-  { icon: Globe, label: "Sustainable Agriculture Insights" },
-];
-
-function SectionHead({
-  no,
-  title,
-  sub,
-  text,
-  cta,
-}: {
-  no: string;
-  title: string;
-  sub: string;
-  text: string;
-  cta: { label: string; href: string };
-}) {
-  return (
-    <div>
-      <div className="flex items-center gap-3">
-        <span className="rounded-sm border border-line bg-brand-50 px-2 py-0.5 text-[12px] font-semibold text-brand-700">
-          {no}
-        </span>
-        <span aria-hidden className="h-[2px] w-10 bg-brand-600" />
-      </div>
-      <h2 className="mt-3 text-[28px] font-semibold leading-tight">{title}</h2>
-      <p className="mt-1 text-[16px] font-semibold leading-snug">{sub}</p>
-      <p className="mt-2 text-[13px] leading-[1.6] text-muted">{text}</p>
-      <Button href={cta.href} size="md" className="mt-4">
-        {cta.label}
-      </Button>
-    </div>
-  );
-}
 
 export default function InfrastructurePage() {
   return (
     <>
       <PageHero
-        crumb="Infrastructure, Research & Downloads"
-        title={
-          <>
-            Built on Strength.
-            <br />
-            Driven by Knowledge.
-            <br />
-            Shared for a Better Tomorrow.
-          </>
-        }
-        description="Our facilities, market insights and knowledge resources work together to create value for farmers, partners and a healthier planet."
-        image={{ src: "/images/hero-tank.jpg", alt: "Storage tank and process towers at the plant", position: "center 40%" }}
-        script={["Stronger", "Facilities", "Smarter Insights", "Brighter", "Tomorrows"]}
-        className="[&_h1]:text-[34px] lg:[&_h1]:text-[40px]"
-      />
-      <FeatureStrip
-        items={[
-          { icon: Settings, lines: ["Modern Infrastructure", "For consistent quality"] },
-          { icon: ShieldCheck, lines: ["Research-Driven Approach", "Understanding market needs"] },
-          { icon: FileText, lines: ["Knowledge Resources", "Access our latest documents"] },
-          { icon: Leaf, lines: ["Sustainable Growth", "Creating value for a greener world"] },
-        ]}
+        crumb="Infrastructure"
+        title="Infrastructure & Facilities"
+        subtitle="Built for Scalable Manufacturing"
+        description="Our manufacturing complex combines dedicated process units, high-capacity utility networks, and quality testing systems for reliable output."
+        cta={{ label: "View Facilities", href: "#facilities" }}
+        image={{
+          src: "/images/facility-unit2.jpg",
+          alt: "Aerial view of manufacturing units and storage infrastructure",
+          position: "center 40%",
+        }}
       />
 
-      <section id="infrastructure" className="container-page mt-8">
-        <div className="grid gap-6 lg:grid-cols-[0.8fr_1.4fr]">
-          <SectionHead
-            no="01"
-            title="Our Infrastructure"
-            sub="Modern Facilities for a Brighter Future"
-            text="Our state-of-the-art manufacturing facilities are equipped with advanced technology, efficient processes and robust quality control systems to ensure consistent, high-quality products."
-            cta={{ label: "Explore Our Infrastructure", href: "/manufacturing" }}
-          />
-          <ul className="grid grid-cols-2 gap-3 self-start rounded-md bg-brand-50 p-3 sm:grid-cols-4">
-            {INFRA_FEATURES.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex flex-col items-center gap-2 rounded-sm border border-line bg-white px-2 py-4 text-center">
-                <Icon aria-hidden className="size-9 text-brand-600" strokeWidth={1.3} />
-                <span className="text-[12px] font-medium leading-snug">{label}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
-          {INFRA_PHOTOS.map((p) => (
-            <li key={p.title} className="relative aspect-[199/184] overflow-hidden rounded-[3px]">
-              <Image src={p.src} alt={p.title} fill sizes="(min-width: 1024px) 20vw, 50vw" className="object-cover" />
-              <div aria-hidden className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-brand-950/95 to-transparent" />
-              <p className="absolute inset-x-0 bottom-0 p-2.5 text-white">
-                <span className="block text-[13px] font-semibold leading-tight">{p.title}</span>
-                <span className="mt-0.5 block text-[11px] leading-tight text-white/85">{p.sub}</span>
+      {/* Facilities Grid with 3 eq-* images in clean 3-column grid */}
+      <section id="facilities" className="relative isolate overflow-hidden section-padding bg-white">
+        <ShapeLabCompass className="absolute right-6 top-4 -z-10 hidden text-brand-600/[0.18] sm:block" size={260} />
+        <ShapeArchGateway className="absolute -left-10 -bottom-10 -z-10 text-brand-500/[0.14]" size={230} />
+        <div className="container-page">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+                Support &amp; Utility Facilities
+              </h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">
+                Essential utility infrastructure, automated instrumentation, and laboratory systems powering continuous manufacturing.
               </p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="research" className="mt-10 bg-brand-50/70 py-8">
-        <div className="container-page grid gap-6 lg:grid-cols-[0.8fr_1.4fr]">
-          <SectionHead
-            no="02"
-            title="Market Research"
-            sub="Insights for Informed Decisions"
-            text="We continuously study global and domestic market trends, crop nutrition needs and emerging opportunities to develop solutions that create real value for farmers and our partners."
-            cta={{ label: "Explore Market Insights", href: "/contact#enquiry" }}
-          />
-          <div>
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-              {RESEARCH.map(({ icon: Icon, label }) => (
-                <li key={label} className="flex flex-col items-center gap-2 rounded-sm border border-line bg-white px-2 py-4 text-center">
-                  <Icon aria-hidden className="size-8 text-brand-600" strokeWidth={1.3} />
-                  <span className="text-[12px] font-medium leading-snug">{label}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="relative mt-3 flex min-h-[92px] items-center overflow-hidden rounded-md bg-brand-900 text-white">
-              <Image src="/images/research-hand.jpg" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-left" />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-transparent via-brand-950/70 to-brand-950/95" />
-              <div className="relative ml-auto px-8 py-4 sm:w-[55%]">
-                <p className="text-[20px] font-semibold leading-tight">Data. Insights. Solutions.</p>
-                <p className="mt-1 text-[13px] text-white/90">Understanding today’s needs for a healthier tomorrow.</p>
-              </div>
             </div>
+            <Button href="/manufacturing" variant="outline" size="sm" className="shrink-0">
+              Explore Manufacturing
+            </Button>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {INFRA_GRID.map((item) => (
+              <figure key={item.src} className="overflow-hidden rounded-md border border-line bg-white shadow-sm">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-brand-50/30">
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="p-3.5 text-center text-[13.5px] font-semibold text-ink">
+                  {item.caption}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
 
-      <section id="downloads" className="container-page mb-10 mt-8 grid gap-6 lg:grid-cols-[0.8fr_1.4fr]">
-        <SectionHead
-          no="03"
-          title="Downloads"
-          sub="Documents at Your Fingertips"
-          text="Access our company profile, product brochures, technical information and other resources to learn more about our solutions and capabilities."
-          cta={{ label: "Browse All Downloads", href: "/downloads" }}
-        />
-        <DownloadsGrid docs={DOWNLOADS} />
+      {/* Process Sequence as plain text list */}
+      <section id="process-flow" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50/40">
+        <ShapePortalFrame className="absolute right-8 top-1/2 -translate-y-1/2 -z-10 text-brand-600/[0.14]" size={270} />
+        <div className="container-page">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+                Integrated Process Capabilities
+              </h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">
+                Our plant utilities support the complete fertilizer manufacturing lifecycle through a synchronized sequence.
+              </p>
+            </div>
+            <Button href="/quality" size="sm" className="shrink-0">
+              Quality Assurance
+            </Button>
+          </div>
+
+          <div className="mt-8 rounded-md border border-line bg-white p-6 shadow-sm">
+            <ol className="grid grid-cols-2 gap-4 text-[15px] font-medium text-ink sm:grid-cols-3 lg:grid-cols-6">
+              {PROCESS_LIST.map((step) => (
+                <li key={step} className="flex items-center gap-2 border-l-2 border-brand-600 pl-3">
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* Downloads Section */}
+      <section id="downloads" className="relative isolate overflow-hidden section-padding border-t border-line bg-white">
+        <ShapeCrystalOctagon className="absolute right-8 top-6 -z-10 hidden text-brand-600/[0.15] md:block" size={230} />
+        <div className="container-page">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+                Facility Documentation
+              </h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">
+                Access technical specification sheets, product brochures, and company profile documents.
+              </p>
+            </div>
+            <Button href="/downloads" variant="outline" size="sm" className="shrink-0">
+              All Downloads
+            </Button>
+          </div>
+
+          <div className="mt-8">
+            <DownloadsGrid docs={DOWNLOADS} />
+          </div>
+        </div>
       </section>
 
       <CtaBand
-        title="Let’s Grow a Healthier Tomorrow"
-        text="Together with the right infrastructure, deeper insights and shared knowledge, we can build a more sustainable and food-secure world."
-        primary={{ label: "Get in Touch", href: "/contact" }}
+        title="Tour Our Infrastructure"
+        text="Connect with our technical team to schedule a plant visit or discuss custom manufacturing opportunities."
+        primary={{ label: "Contact Us", href: "/contact" }}
+        image="/images/cta-infrastructure.jpg"
       />
     </>
   );

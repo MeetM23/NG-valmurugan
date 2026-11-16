@@ -2,393 +2,351 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Award,
-  FileText,
   Factory,
   Globe,
-  Handshake,
-  Leaf,
-  Lightbulb,
-  Package,
-  Settings,
+  Layers,
   ShieldCheck,
-  Sprout,
-  TrendingUp,
-  Users,
-  Ship,
-  Tag,
 } from "lucide-react";
-import { CtaBand } from "@/components/sections/CtaBand";
 import { Button } from "@/components/ui/Button";
 import { CertMark } from "@/components/ui/CertMark";
-import { Eyebrow } from "@/components/ui/SectionTitle";
+import {
+  ShapeFieldWave,
+  ShapeBotanicalBloom,
+  ShapeLeafBlade,
+  ShapeBioClover,
+  ShapeLabCompass,
+  ShapeCrystalOctagon,
+  ShapeDualQuadrant,
+} from "@/components/ui/ShapesGallery";
 import { DOWNLOADS, downloadHref } from "@/constants/site";
 
-const HERO_POINTS = [
-  { icon: Factory, lines: ["Established", "Manufacturing", "Enterprise"] },
-  { icon: Settings, lines: ["Unit II", "Manufacturing", "Infrastructure"] },
-  { icon: Globe, lines: ["Serving", "Domestic, Pan-India &", "International Markets"] },
-];
-
-const STATS = [
-  { icon: Factory, lines: ["Established", "Unit II Infrastructure"] },
-  { icon: Package, lines: ["Wide Product", "Portfolio"] },
-  { icon: ShieldCheck, lines: ["Quality", "Focused"] },
-  { icon: Globe, lines: ["Domestic | Pan-India", "International Markets"] },
-  { icon: Users, lines: ["Customer-Specific", "Formulations"] },
-];
-
-const STRENGTHS = [
-  { icon: Sprout, label: "Sustainable Agriculture" },
-  { icon: Leaf, label: "Soil Health" },
-  { icon: TrendingUp, label: "Better Crop Yield" },
-  { icon: Handshake, label: "Farmer Prosperity" },
-  { icon: Globe, label: "A Greener Tomorrow" },
-];
-
-const PRODUCT_RANGE = [
-  { src: "/images/home-granulated.jpg", name: "Granulated Fertilizers", text: "Balanced nutrients for better yield" },
-  { src: "/images/home-water-soluble.jpg", name: "Water-Soluble Fertilizers", text: "High solubility for efficient nutrition" },
-  { src: "/images/home-liquid.jpg", name: "Specialty Liquid Fertilizers", text: "Advanced nutrition for higher productivity" },
-  { src: "/images/home-organic.jpg", name: "Organic & Soil Conditioners", text: "Natural and sustainable growth" },
-  { src: "/images/home-bio.jpg", name: "Seaweed & Bio-Stimulants", text: "Natural solutions for plant vitality" },
-  { src: "/images/home-micro.jpg", name: "Micronutrient Products", text: "Essential nutrients for stronger crops" },
-  { src: "/images/home-custom.jpg", name: "Custom Formulations", text: "Solutions tailored to your needs" },
-];
-
-const MFG_PHOTOS = [
-  "/images/eq-glr.jpg",
-  "/images/eq-filterpress.jpg",
-  "/images/eq-utility.jpg",
-  "/images/eq-lab.jpg",
-];
-
-const INTL_POINTS = [
-  { icon: Ship, label: "Export-Ready Capabilities" },
-  { icon: Handshake, label: "Competitive Pricing" },
-  { icon: FileText, label: "Reliable Documentation" },
-  { icon: Globe, label: "Long-Term Partnerships" },
-];
-
-const WHY = [
-  { icon: Award, lines: ["50+ Years", "of Experience"] },
-  { icon: Factory, lines: ["Established", "Infrastructure"] },
-  { icon: Settings, lines: ["Quality", "Focus"] },
-  { icon: Lightbulb, lines: ["Product", "Development"] },
-  { icon: Users, lines: ["Customer-Centric", "Approach"] },
-  { icon: Globe, lines: ["Domestic, Pan-India", "& International"] },
-  { icon: ShieldCheck, lines: ["Reliable", "Partnerships"] },
-];
-
-const CERTIFIED_SCOPE = [
-  "Granulated NPK Fertilizers",
-  "PROM (Phosphate Rich Organic Manure)",
-  "CMS Soil Conditioner",
-  "Potash Derived from Molasses (PDM)",
-  "Water-Soluble Fertilizers",
+const PRODUCT_CATEGORIES = [
+  {
+    src: "/images/home-granulated.jpg",
+    name: "Granulated",
+    href: "/products#granulated",
+  },
+  {
+    src: "/images/home-water-soluble.jpg",
+    name: "Water-Soluble",
+    href: "/products#water-soluble",
+  },
+  {
+    src: "/images/home-liquid.jpg",
+    name: "Specialty Liquid",
+    href: "/products#liquids",
+  },
+  {
+    src: "/images/home-organic.jpg",
+    name: "Organic & Bio-Stimulants",
+    href: "/products#organic",
+  },
 ];
 
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#e9f2ec] to-[#f7faf6]">
+      {/* 1. Hero — Editorial Collage Layout (Reference Inspired) */}
+      <section className="relative isolate overflow-hidden border-b border-line/80 bg-[#fbfdfb] pt-10 pb-8 sm:pt-14 sm:pb-10 lg:pt-16 lg:pb-12">
+        <div className="container-page">
+          <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-8">
+            {/* Content Column (Below images on mobile, left on desktop) */}
+            <div className="order-2 sm:order-1 lg:col-span-6">
+              <h1 className="text-[26px] font-bold tracking-tight text-brand-950 sm:text-[42px] lg:text-[48px] xl:text-[52px] leading-[1.15] sm:leading-[1.12]">
+                Advancing Agricultural Nutrition Through Precision Manufacturing
+              </h1>
+              <p className="mt-3.5 sm:mt-5 max-w-[500px] text-[14.5px] sm:text-[16px] leading-[1.6] sm:leading-[1.65] text-muted">
+                Delivering high-quality granular, water-soluble and specialty liquid fertilizers through advanced manufacturing and agricultural expertise.
+              </p>
+              <div className="mt-5 sm:mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-4">
+                <Button href="/products" className="bg-brand-950 hover:bg-brand-900 text-white border-brand-950 px-6 h-11 sm:h-12 text-[13.5px] sm:text-[14px] w-full sm:w-auto">
+                  Explore Our Products
+                </Button>
+                <Button href="/international-business" variant="outline" className="border-line hover:border-brand-600 px-6 h-11 sm:h-12 text-[13.5px] sm:text-[14px] w-full sm:w-auto">
+                  International Enquiry
+                </Button>
+              </div>
+            </div>
+
+            {/* Collage Column (First on mobile, right on desktop) */}
+            <div className="order-1 sm:order-2 relative mx-auto w-full max-w-[380px] sm:max-w-[480px] lg:col-span-6 lg:max-w-none">
+              <div className="relative mx-auto h-[290px] w-full max-w-[340px] sm:h-[480px] sm:max-w-[460px]">
+                {/* Image 1 — Primary Visual: Modern Manufacturing Facility */}
+                <div className="absolute left-0 top-3 sm:top-0 z-10 w-[66%] sm:w-[58%] rounded-xl bg-[#d5e2d6] p-2 sm:p-3 shadow-md">
+                  <div className="relative aspect-[4/3] sm:aspect-[4/5] w-full overflow-hidden rounded-lg bg-white">
+                    <Image
+                      src="/images/hero-factory-mfg.jpg"
+                      alt="Modern chemical synthesis and fertilizer manufacturing complex"
+                      fill
+                      priority
+                      sizes="(min-width: 1024px) 30vw, 65vw"
+                      className="object-cover object-center"
+                    />
+                  </div>
+                </div>
+
+                {/* Image 2 — Supporting Visual: Agricultural Field & Thriving Crops */}
+                <div className="absolute right-0 bottom-3 sm:bottom-auto sm:top-16 z-0 w-[46%] sm:w-[62%] rounded-xl bg-[#e2ebe3] p-1.5 sm:p-3 shadow-lg border border-white/70 sm:border-0 shadow-xl">
+                  <div className="relative aspect-[4/3] sm:aspect-[4/5] w-full overflow-hidden rounded-lg bg-white">
+                    <Image
+                      src="/images/cta-field.jpg"
+                      alt="Agricultural crop field with healthy, thriving green rows"
+                      fill
+                      sizes="(min-width: 1024px) 35vw, 50vw"
+                      className="object-cover object-center"
+                    />
+                  </div>
+                </div>
+
+                {/* Floating Element 1: Dark Information Card (Top-Right) */}
+                <div className="absolute top-0 right-0 sm:top-2 sm:right-3 z-20 rounded-lg bg-brand-950 p-2 sm:p-4 text-white shadow-xl border border-white/10 min-w-[100px] sm:min-w-[150px]">
+                  <div className="text-[7.5px] sm:text-[11px] font-medium uppercase tracking-wider text-white/60">
+                    Industry Legacy
+                  </div>
+                  <div className="mt-0.5 text-[15px] sm:text-[22px] font-bold tracking-tight text-white leading-tight">
+                    50+ Years
+                  </div>
+                  <div className="mt-0.5 sm:mt-1 flex items-center gap-1.5 text-[7.5px] sm:text-[11px] font-medium text-emerald-400">
+                    <span className="size-1 sm:size-1.5 rounded-full bg-emerald-400" />
+                    <span>Est. 1970s • Tamil Nadu</span>
+                  </div>
+                </div>
+
+                {/* Floating Element 2: Horizontal Process Capabilities Badge (Bottom-Left) */}
+                <div className="absolute bottom-0 left-0 sm:top-[50%] sm:left-4 sm:bottom-auto z-20 flex items-center gap-1.5 sm:gap-3 rounded-lg border border-line bg-white/95 px-2 sm:px-3.5 py-1.5 sm:py-2.5 shadow-lg backdrop-blur-sm">
+                  <div className="flex size-5.5 sm:size-8 shrink-0 items-center justify-center rounded-md bg-brand-50 border border-brand-100 text-brand-700 shadow-xs">
+                    <Layers className="size-3 sm:size-4" strokeWidth={2} />
+                  </div>
+                  <div className="flex flex-col text-left">
+                    <span className="text-[7.5px] sm:text-[10px] font-bold uppercase tracking-wider text-brand-700 leading-tight">
+                      Process Capabilities
+                    </span>
+                    <span className="text-[9px] sm:text-[12px] font-semibold text-brand-950 whitespace-nowrap leading-tight mt-0.5">
+                      Reaction • Filtration • Drying
+                    </span>
+                  </div>
+                </div>
+
+                {/* Floating Element 3: Circular Seal (Bottom-Right) */}
+                <div className="absolute bottom-0 right-0 sm:right-4 sm:-bottom-2 z-20 flex size-12.5 sm:size-22 flex-col items-center justify-center rounded-full border-2 sm:border-4 border-white bg-brand-800 p-0.5 sm:p-2 text-center text-white shadow-xl">
+                  <span className="text-[7.5px] sm:text-[11px] font-bold leading-tight">Domestic</span>
+                  <span className="text-[7.5px] sm:text-[11px] font-bold leading-tight">&amp; Global</span>
+                  <span className="mt-0.5 text-[6px] sm:text-[8.5px] font-semibold uppercase tracking-wider text-emerald-300">Markets</span>
+                </div>
+
+                {/* Floating Element 4: Angled Brand Green Graphic (Desktop only) */}
+                <svg
+                  className="absolute left-6 sm:left-8 top-[68%] z-10 hidden sm:block h-8 sm:h-11 w-20 sm:w-24 text-brand-600/90"
+                  viewBox="0 0 100 48"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M6 10 H94 L10 38 H94"
+                    stroke="currentColor"
+                    strokeWidth="7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          {/* Horizontal Credibility Strip */}
+          <div className="mt-8 sm:mt-12 lg:mt-14 border-t border-line/80 pt-5 sm:pt-7">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4 items-center justify-items-start pl-2 sm:justify-items-center sm:pl-0">
+              <div className="flex items-center gap-2 sm:gap-2.5 text-muted">
+                <Award className="size-4 sm:size-5 text-brand-700/70 shrink-0" strokeWidth={1.75} />
+                <span className="text-[11.5px] sm:text-[13px] font-semibold tracking-tight">50+ Years Experience</span>
+              </div>
+              <div className="flex items-center gap-2 sm:gap-2.5 text-muted">
+                <Factory className="size-4 sm:size-5 text-brand-700/70 shrink-0" strokeWidth={1.75} />
+                <span className="text-[11.5px] sm:text-[13px] font-semibold tracking-tight">Manufacturing Infrastructure</span>
+              </div>
+              <div className="flex items-center gap-2 sm:gap-2.5 text-muted">
+                <ShieldCheck className="size-4 sm:size-5 text-brand-700/70 shrink-0" strokeWidth={1.75} />
+                <span className="text-[11.5px] sm:text-[13px] font-semibold tracking-tight">Quality Focused</span>
+              </div>
+              <div className="flex items-center gap-2 sm:gap-2.5 text-muted">
+                <Globe className="size-4 sm:size-5 text-brand-700/70 shrink-0" strokeWidth={1.75} />
+                <span className="text-[11.5px] sm:text-[13px] font-semibold tracking-tight">Domestic &amp; International</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. About */}
+      <section className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-20 bg-white">
+        <div className="container-page grid items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+              A Strong Legacy. A Healthier Tomorrow.
+            </h2>
+            <p className="mt-3.5 sm:mt-4 text-[15px] leading-[1.7] text-muted">
+              Based in Villupuram, Tamil Nadu, we combine agronomic expertise with modern manufacturing to supply
+              standard nutrient grades and custom formulations tailored to regional crop requirements.
+            </p>
+            <div className="mt-5 sm:mt-6">
+              <Button href="/about">Our Story</Button>
+            </div>
+          </div>
+          <div className="relative">
+            {/* Visual shape composition extending beyond photo corners */}
+            <ShapeBotanicalBloom className="absolute -bottom-10 -right-10 -z-10 text-brand-500/[0.22] sm:text-brand-600/[0.18]" size={270} />
+            <ShapeLeafBlade className="absolute -left-7 -top-7 -z-10 hidden text-brand-600/[0.20] sm:block" size={150} />
+            <div className="relative z-10 aspect-[16/10] overflow-hidden rounded-md border border-line shadow-sm">
+              <Image
+                src="/images/about-soil.jpg"
+                alt="Young crop seedling growing in enriched soil"
+                fill
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Product Range */}
+      <section className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-20 border-t border-line bg-[#fbfdfb]">
+        <ShapeFieldWave className="absolute right-4 top-2 -z-10 hidden text-brand-600/[0.14] lg:block" size={290} />
+        <ShapeBioClover className="absolute -left-10 -bottom-10 -z-10 hidden text-brand-600/[0.10] sm:block" size={220} />
+        <div className="container-page">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+                Our Product Range
+              </h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">
+                Essential primary, secondary, and specialty nutrients formulated for sustainable agricultural yields.
+              </p>
+            </div>
+            <Link
+              href="/products"
+              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-brand-600 hover:text-brand-700"
+            >
+              View All Products <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+
+          <ul className="mt-7 sm:mt-8 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
+            {PRODUCT_CATEGORIES.map((cat) => (
+              <li key={cat.name} className="card-soft group overflow-hidden transition-shadow hover:shadow-md">
+                <Link href={cat.href} className="flex h-full flex-col">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-brand-50/40">
+                    <Image
+                      src={cat.src}
+                      alt={cat.name}
+                      fill
+                      sizes="(min-width: 1024px) 24vw, 48vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="p-3.5 sm:p-4 text-center">
+                    <h3 className="text-[15px] font-semibold text-ink group-hover:text-brand-700">
+                      {cat.name}
+                    </h3>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 5. Manufacturing & Unit II */}
+      <section className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-20 border-t border-line bg-brand-50/50">
+        <div className="container-page grid items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+              Manufacturing &amp; Unit II
+            </h2>
+            <p className="mt-3.5 sm:mt-4 text-[15px] leading-[1.7] text-muted">
+              Our Unit II facility integrates reaction, filtration, drying, and utility systems under strict process
+              controls to deliver dependable batch quality.
+            </p>
+            <div className="mt-5 sm:mt-6">
+              <Button href="/manufacturing">Explore Manufacturing</Button>
+            </div>
+          </div>
+          <div className="relative">
+            {/* Shapes Gallery technical precision pair framing equipment */}
+            <ShapeLabCompass className="absolute -left-8 -top-8 -z-10 hidden text-brand-600/[0.22] sm:block" size={190} />
+            <ShapeCrystalOctagon className="absolute -bottom-8 -right-8 -z-10 text-brand-500/[0.18]" size={210} />
+            <div className="relative z-10 aspect-[16/10] overflow-hidden rounded-md border border-line shadow-sm">
+              <Image
+                src="/images/hero-tank.jpg"
+                alt="Process reactors and utilities inside the Unit II facility"
+                fill
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Quality Management & Certification */}
+      <section className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-18 border-t border-line bg-white">
+        <ShapeCrystalOctagon className="absolute right-12 top-1/2 -z-10 hidden -translate-y-1/2 text-brand-600/[0.18] md:block" size={240} />
+        <div className="container-page flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div className="max-w-[680px]">
+            <div className="flex items-center gap-3">
+              <CertMark kind="iso" />
+              <h2 className="text-[22px] font-semibold text-brand-800 sm:text-[26px] lg:text-[28px]">
+                Quality Management &amp; Certification
+              </h2>
+            </div>
+            <p className="mt-2.5 text-[15px] leading-[1.65] text-muted">
+              Certified ISO 9001:2015 quality systems ensuring rigorous batch testing, raw material traceability, and international regulatory compliance.
+            </p>
+          </div>
+          <Button href="/quality" variant="outline" className="shrink-0">
+            Our Quality Process
+          </Button>
+        </div>
+      </section>
+
+      {/* 7. Final CTA */}
+      <section className="relative isolate overflow-hidden bg-brand-900 py-12 sm:py-16 lg:py-18 text-white border-b border-white/10">
+        <ShapeDualQuadrant className="absolute -bottom-16 -left-16 -z-10 text-white/[0.07]" size={340} />
         <div
-          aria-hidden
-          className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[56%]"
+          aria-hidden="true"
+          className="absolute inset-y-0 right-0 -z-10 w-full opacity-70 lg:w-[65%]"
           style={{
-            maskImage: "linear-gradient(to right, transparent 0%, #000 40%)",
-            WebkitMaskImage: "linear-gradient(to right, transparent 0%, #000 40%)",
+            maskImage: "linear-gradient(to right, transparent 0%, #000 50%)",
+            WebkitMaskImage: "linear-gradient(to right, transparent 0%, #000 50%)",
           }}
         >
           <Image
-            src="/images/hero-factory-mfg.jpg"
-            alt=""
+            src="/images/cta-field.jpg"
+            alt="Agricultural crop field at sunset"
             fill
-            priority
-            sizes="(min-width: 1024px) 62vw, 100vw"
-            className="object-cover object-[60%_30%]"
+            sizes="(min-width: 1024px) 65vw, 100vw"
+            className="object-cover object-center"
           />
-          <div aria-hidden className="absolute inset-0 bg-white/60 lg:hidden" />
         </div>
-        <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-brand-600/70 via-brand-600/25 to-transparent" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-brand-950/40" />
 
-        <div className="container-page relative flex min-h-[560px] flex-col justify-center py-14">
-          <h1 className="max-w-[580px] text-[38px] font-semibold leading-[1.12] text-brand-800 lg:text-[44px]">
-            Fertilizer Manufacturing with 50+ Years of Industry Experience
-          </h1>
-          <p className="mt-5 max-w-[560px] text-[15px] leading-[1.65] text-ink/85">
-            Manufacturing and supplying granulated fertilizers, water-soluble fertilizers, specialty liquid
-            fertilizers and value-added nutrient products for Domestic, Pan-India and International markets.
-          </p>
-          <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
-            {HERO_POINTS.map(({ icon: Icon, lines }) => (
-              <li key={lines.join()} className="flex items-center gap-3 text-[12px] font-medium leading-tight">
-                <span className="flex size-12 items-center justify-center rounded-full border border-brand-600 text-brand-600">
-                  <Icon aria-hidden className="size-6" strokeWidth={1.3} />
-                </span>
-                <span>
-                  {lines.map((l) => (
-                    <span key={l} className="block">
-                      {l}
-                    </span>
-                  ))}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Button href="/products">Explore Our Products</Button>
-            <Button href="/international-business" variant="outline">
-              International Enquiry
+        <div className="container-page flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-[620px]">
+            <h2 className="text-[26px] font-semibold leading-tight sm:text-[32px] lg:text-[34px]">
+              Let’s Grow Agriculture Together
+            </h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-white/90">
+              Delivering dependable fertilizer and specialty nutrient solutions that create lasting value for your business.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Button href="/contact#enquiry">Send an Enquiry</Button>
+            <Button href={downloadHref(DOWNLOADS[0])} variant="outline-light">
+              Download Company Profile
             </Button>
           </div>
         </div>
-
-        <p
-          aria-hidden
-          className="pointer-events-none absolute right-10 top-8 hidden -rotate-6 font-script text-[28px] leading-tight text-brand-800 xl:block"
-        >
-          For a Greener
-          <br />
-          <span className="ml-6">Healthier Tomorrow</span>
-        </p>
-        <div className="absolute bottom-6 right-10 hidden items-center gap-3 rounded-md bg-white/95 px-5 py-3 shadow-md xl:flex">
-          <Leaf aria-hidden className="size-7 fill-brand-600 text-brand-600" />
-          <p className="text-[14px] font-semibold leading-snug text-brand-800">
-            Nourishing Soil
-            <br />
-            Empowering Farmers
-            <br />
-            Growing a Better Tomorrow
-          </p>
-        </div>
       </section>
-
-      {/* Stats strip */}
-      <section aria-label="Company highlights" className="bg-brand-50">
-        <ul className="container-page grid grid-cols-2 gap-y-5 py-5 md:grid-cols-3 lg:flex lg:gap-y-0">
-          <li className="flex items-center gap-3 px-4 lg:flex-1 lg:justify-center">
-            <Leaf aria-hidden className="size-9 fill-brand-600 text-brand-600" />
-            <span className="font-display text-[38px] font-semibold leading-none text-brand-700">50+</span>
-            <span className="text-[12px] leading-tight">
-              Years of industry
-              <br />
-              Experience
-            </span>
-          </li>
-          {STATS.map(({ icon: Icon, lines }) => (
-            <li key={lines.join()} className="flex items-center gap-3 px-4 lg:flex-1 lg:justify-center lg:border-l lg:border-brand-100">
-              <Icon aria-hidden className="size-9 shrink-0 text-brand-600" strokeWidth={1.3} />
-              <span className="text-[12px] font-medium leading-tight">
-                {lines.map((l) => (
-                  <span key={l} className="block">
-                    {l}
-                  </span>
-                ))}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Welcome */}
-      <section className="container-page mt-10 grid items-stretch gap-6 lg:grid-cols-[1fr_0.95fr_0.7fr]">
-        <div className="self-center">
-          <Eyebrow>Welcome to Velmurugan Fertiliser Company</Eyebrow>
-          <h2 className="mt-2 text-[32px] font-semibold leading-[1.15] text-brand-800">
-            A Strong Legacy.
-            <br />A Healthier Tomorrow.
-          </h2>
-          <p className="mt-4 text-[14px] leading-[1.65] text-muted">
-            Velmurugan Fertiliser Company is an established fertilizer manufacturing enterprise based in Villupuram,
-            Tamil Nadu, with more than 50 years of experience in the fertilizer industry.
-          </p>
-          <p className="mt-3 text-[14px] leading-[1.65] text-muted">
-            With our Unit II manufacturing infrastructure and product development capabilities, we supply a wide
-            range of fertilizer and specialty nutrient products for domestic, Pan-India and international markets,
-            and we also work on customer-specific formulations.
-          </p>
-          <Button href="/about" className="mt-5">
-            Our Story
-          </Button>
-        </div>
-        <div className="relative min-h-[260px] overflow-hidden rounded-md">
-          <Image src="/images/about-soil.jpg" alt="Young seedling in soil" fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover" />
-        </div>
-        <ul className="flex flex-col justify-center gap-4 rounded-md bg-brand-900 px-6 py-6 text-white">
-          {STRENGTHS.map(({ icon: Icon, label }) => (
-            <li key={label} className="flex items-center gap-3 text-[13px]">
-              <Icon aria-hidden className="size-6 shrink-0 text-white" strokeWidth={1.3} />
-              {label}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Product range */}
-      <section className="container-page mt-10">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <Eyebrow>Nutrition for every crop</Eyebrow>
-            <h2 className="mt-1 text-[30px] font-semibold leading-tight">Our Product Range</h2>
-          </div>
-          <Link href="/products" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-brand-600 hover:underline">
-            View All Products <span aria-hidden>→</span>
-          </Link>
-        </div>
-        <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-          {PRODUCT_RANGE.map((p) => (
-            <li key={p.name} className="card-soft overflow-hidden">
-              <Link href="/products" className="block h-full">
-                <div className="relative aspect-[66/59]">
-                  <Image src={p.src} alt="" fill sizes="(min-width: 1024px) 14vw, 25vw" className="object-cover" />
-                </div>
-                <div className="p-3">
-                  <h3 className="text-[12.5px] font-semibold leading-tight">{p.name}</h3>
-                  <p className="mt-1 text-[11px] leading-snug text-muted">{p.text}</p>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Manufacturing */}
-      <section className="mt-10 bg-brand-50/80 py-9">
-        <div className="container-page grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <Eyebrow>Technology. Capability. Consistency.</Eyebrow>
-            <h2 className="mt-2 text-[32px] font-semibold leading-tight text-brand-800">Manufacturing &amp; Unit II</h2>
-            <p className="mt-4 text-[14px] leading-[1.65] text-muted">
-              Our Unit II facility provides an established process platform with reaction, filtration, drying,
-              formulation, storage and utility systems. With modern equipment and a dedicated team, we manufacture
-              and develop a wide range of fertilizer and specialty nutrient products.
-            </p>
-            <Button href="/manufacturing" className="mt-5">
-              Explore Our Manufacturing
-            </Button>
-          </div>
-          <div className="grid h-[290px] grid-cols-[1.35fr_1fr_1fr] grid-rows-2 gap-2">
-            <div className="relative row-span-2 overflow-hidden rounded-[3px]">
-              <Image src="/images/hero-factory-mfg.jpg" alt="Unit II process plant" fill sizes="(min-width: 1024px) 28vw, 100vw" className="object-cover" />
-            </div>
-            {MFG_PHOTOS.map((src) => (
-              <div key={src} className="relative overflow-hidden rounded-[3px]">
-                <Image src={src} alt="" fill sizes="(min-width: 1024px) 16vw, 50vw" className="object-cover" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* International */}
-      <section className="relative isolate overflow-hidden bg-brand-950 text-white">
-        <Image src="/images/hero-ship.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover object-[50%_60%] opacity-60" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-950/95 via-brand-950/70 to-brand-950/30" />
-        <div className="container-page grid items-center gap-8 py-10 lg:grid-cols-[1fr_1fr]">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-400">
-              Global opportunities. Stronger partnerships.
-            </p>
-            <h2 className="mt-2 text-[32px] font-semibold leading-tight">International Business</h2>
-            <p className="mt-3 max-w-[480px] text-[14px] leading-[1.65] text-white/90">
-              We are actively developing international business opportunities and welcoming enquiries from importers,
-              distributors, fertilizer companies and agricultural businesses worldwide.
-            </p>
-            <Button href="/international-business" className="mt-5">
-              International Enquiry
-            </Button>
-          </div>
-          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {INTL_POINTS.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex flex-col items-center gap-3 text-center text-[13px] font-medium leading-snug">
-                <Icon aria-hidden className="size-10 text-brand-400" strokeWidth={1.2} />
-                {label}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Why choose us */}
-      <section className="container-page mt-10">
-        <Eyebrow>Our strength</Eyebrow>
-        <h2 className="mt-1 text-[30px] font-semibold leading-tight">Why Choose Us</h2>
-        <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-          {WHY.map(({ icon: Icon, lines }) => (
-            <li key={lines.join()} className="card-soft flex flex-col items-center gap-2.5 px-2 py-5 text-center">
-              <Icon aria-hidden className="size-9 text-brand-600" strokeWidth={1.3} />
-              <span className="text-[12.5px] font-medium leading-snug">
-                {lines.map((l) => (
-                  <span key={l} className="block">
-                    {l}
-                  </span>
-                ))}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* OEM + Quality */}
-      <section className="container-page mb-10 mt-6 grid gap-4 lg:grid-cols-[1.05fr_1fr]">
-        <div className="relative isolate overflow-hidden rounded-md bg-brand-900 text-white">
-          <Image src="/images/hero-plant-about.jpg" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="-z-10 object-cover object-left" />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-transparent via-brand-950/70 to-brand-950/95" />
-          <div className="ml-auto flex min-h-[230px] max-w-[330px] flex-col justify-center gap-2 p-6 sm:max-w-[60%]">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-400">OEM / Private label</p>
-            <h2 className="text-[24px] font-semibold leading-tight">Your Brand. Our Manufacturing Capability.</h2>
-            <p className="text-[13px] leading-snug text-white/90">
-              We offer OEM and private-label manufacturing services for eligible products. From concept to final
-              product, we ensure quality, confidentiality and reliability.
-            </p>
-            <div className="mt-2">
-              <Button href="/contact#enquiry" size="sm">
-                Discuss Your Requirement
-              </Button>
-            </div>
-          </div>
-        </div>
-
-        <div className="card-soft grid gap-5 p-6 sm:grid-cols-[1fr_1fr]">
-          <div>
-            <Eyebrow>Quality in every step</Eyebrow>
-            <h2 className="mt-1 text-[24px] font-semibold leading-tight text-brand-800">Quality &amp; Certification</h2>
-            <p className="mt-3 text-[13px] leading-[1.6] text-muted">
-              Our Unit II is ISO 9001:2015 certified for specific products. We follow a robust quality control
-              process and provide COA, TDS and SDS support where applicable.
-            </p>
-            <Button href="/quality" size="sm" className="mt-4">
-              Our Quality Process
-            </Button>
-          </div>
-          <div className="rounded-md border border-line p-4">
-            <div className="flex items-center gap-3">
-              <CertMark kind="iso" />
-              <p className="font-display text-[13px] font-semibold leading-tight">
-                ISO 9001:2015
-                <span className="block text-[11px] font-medium tracking-wide text-brand-600">CERTIFIED</span>
-              </p>
-            </div>
-            <ul className="mt-3 space-y-1.5">
-              {CERTIFIED_SCOPE.map((s) => (
-                <li key={s} className="flex items-start gap-2 text-[11.5px] leading-snug">
-                  <Tag aria-hidden className="mt-0.5 size-3 shrink-0 text-brand-600" />
-                  {s}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-2 text-[10px] text-muted">(Certified Scope)</p>
-          </div>
-        </div>
-      </section>
-
-      <CtaBand
-        title="Let’s Grow Agriculture Together Around the World."
-        text="We are committed to delivering quality fertilizer and specialty nutrient solutions that create value for your business and the farmers you serve."
-        primary={{ label: "Send an Enquiry", href: "/contact#enquiry" }}
-        secondary={{ label: "Download Company Profile", href: downloadHref(DOWNLOADS[0]) }}
-      />
     </>
   );
 }

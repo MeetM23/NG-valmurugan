@@ -3,25 +3,90 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { NAV_GROUPS } from "@/constants/site";
 import type { NavGroup } from "@/types";
 
 export function Header() {
   const pathname = usePathname();
-  // Remember which path the menu was opened on so it closes itself on navigation.
-  const [openedOn, setOpenedOn] = useState<string | null>(null);
-  const open = openedOn === pathname;
+  const navRef = useRef<HTMLElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [mobileOpenedOn, setMobileOpenedOn] = useState<string | null>(null);
+  const [expandedMobile, setExpandedMobile] = useState<string | null>(null);
 
+  const mobileOpen = mobileOpenedOn === pathname;
+
+  const basePath = (href: string) => href.split("#")[0] || "/";
+  const isActive = (href: string) => {
+    const base = basePath(href);
+    return base === "/" ? pathname === "/" : pathname.startsWith(base);
+  };
   const isGroupActive = (item: NavGroup) =>
-    item.children ? item.children.some((c) => isActive(c.href)) : isActive(item.href);
+    item.children ? isActive(item.href) || item.children.some((c) => isActive(c.href)) : isActive(item.href);
+
+  const cancelCloseTimer = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const scheduleClose = () => {
+    cancelCloseTimer();
+    closeTimerRef.current = setTimeout(() => {
+      setOpenDropdown(null);
+    }, 120);
+  };
+
+  // Close desktop dropdown and mobile drawer on Escape or outside click.
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpenDropdown(null);
+        setMobileOpenedOn(null);
+      }
+    };
+    const handlePointerDown = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenDropdown(null);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handlePointerDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handlePointerDown);
+      cancelCloseTimer();
+    };
+  }, []);
+
+  // Lock background scroll when mobile menu is open.
+  useEffect(() => {
+    if (mobileOpen) {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = prev;
+      };
+    }
+  }, [mobileOpen]);
+
+  const toggleMobile = () => {
+    if (mobileOpen) {
+      setMobileOpenedOn(null);
+    } else {
+      const activeGroup = NAV_GROUPS.find((g) => g.children && isGroupActive(g));
+      setExpandedMobile(activeGroup?.label ?? null);
+      setMobileOpenedOn(pathname);
+    }
+  };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white">
-      <div className="container-page flex h-[72px] items-center justify-between gap-6">
+    <header className="sticky top-0 z-40 border-b border-line bg-white shadow-[0_1px_6px_rgba(2,42,32,0.04)]">
+      <div className="container-page flex h-[72px] items-center justify-between gap-4">
         <Link href="/" aria-label="Velmurugan Fertiliser Company – Home" className="shrink-0">
           <Image
             src="/images/logo-header.png"
@@ -29,101 +94,182 @@ export function Header() {
             width={360}
             height={104}
             priority
-            className="h-[52px] w-auto"
+            className="h-[46px] w-auto sm:h-[50px]"
           />
         </Link>
 
-        <nav aria-label="Primary" className="hidden xl:block">
-          <ul className="flex items-center gap-4 whitespace-nowrap text-[12.5px] font-medium text-ink">
+        {/* Desktop Navigation */}
+        <nav ref={navRef} aria-label="Primary" className="hidden xl:block">
+          <ul className="flex items-center gap-1 whitespace-nowrap text-[13px] font-medium text-ink">
             {NAV_GROUPS.map((item) => {
               const active = isGroupActive(item);
+              const isOpen = openDropdown === item.label;
+
+              if (!item.children) {
+                return (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setOpenDropdown(null)}
+                      className={`inline-flex items-center rounded-md px-3 py-2 transition-colors ${
+                        active
+                          ? "bg-brand-50 font-semibold text-brand-700"
+                          : "text-ink hover:bg-brand-50/50 hover:text-brand-700"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              }
+
               return (
-                <li key={item.label} className="group relative">
-                  <Link
-                    href={item.href}
-                    aria-current={active && !item.children ? "page" : undefined}
-                    className={`relative flex items-center gap-1 py-[26px] transition-colors hover:text-brand-600 ${
-                      active ? "font-semibold text-brand-600" : ""
+                <li
+                  key={item.label}
+                  className="relative"
+                  onMouseEnter={() => {
+                    cancelCloseTimer();
+                    setOpenDropdown(item.label);
+                  }}
+                  onMouseLeave={scheduleClose}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-haspopup="menu"
+                    onClick={() => setOpenDropdown(isOpen ? null : item.label)}
+                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-2 transition-colors ${
+                      active || isOpen
+                        ? "bg-brand-50 font-semibold text-brand-700"
+                        : "text-ink hover:bg-brand-50/50 hover:text-brand-700"
                     }`}
                   >
                     {item.label}
-                    {item.children && (
-                      <ChevronDown
-                        aria-hidden
-                        className="size-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180"
-                      />
-                    )}
-                    {active && <span aria-hidden className="absolute inset-x-0 bottom-[14px] h-[2px] bg-brand-600" />}
-                  </Link>
-                  {item.children && (
-                    <ul className="invisible absolute left-0 top-full z-50 min-w-[220px] rounded-b-[4px] border border-line bg-white py-2 opacity-0 shadow-lg transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                      {item.children.map((child) => (
-                        <li key={child.href}>
-                          <Link
-                            href={child.href}
-                            aria-current={pathname === child.href ? "page" : undefined}
-                            className={`block px-5 py-2.5 transition-colors hover:bg-brand-600/5 hover:text-brand-600 ${
-                              pathname === child.href ? "font-semibold text-brand-600" : ""
-                            }`}
-                          >
-                            {child.label}
-                          </Link>
-                        </li>
-                      ))}
+                    <ChevronDown
+                      aria-hidden
+                      className={`size-3.5 transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`}
+                    />
+                  </button>
+
+                  {/* Invisible bridge prevents accidental close while moving pointer down */}
+                  <div
+                    className={`absolute left-0 top-full z-50 max-w-[calc(100vw-2rem)] pt-2 transition-all duration-150 ease-out ${
+                      isOpen
+                        ? "pointer-events-auto translate-y-0 opacity-100"
+                        : "pointer-events-none -translate-y-1 opacity-0"
+                    }`}
+                  >
+                    <ul
+                      role="menu"
+                      aria-label={`${item.label} submenu`}
+                      className="min-w-[205px] rounded-md border border-line bg-white p-1.5 shadow-[0_8px_24px_rgba(2,42,32,0.08)]"
+                    >
+                      {item.children.map((child) => {
+                        const childActive = isActive(child.href);
+                        return (
+                          <li key={child.href} role="none">
+                            <Link
+                              role="menuitem"
+                              href={child.href}
+                              onClick={() => setOpenDropdown(null)}
+                              className={`flex items-center justify-between rounded-[4px] px-3 py-2 text-[13px] transition-colors hover:bg-brand-50/80 hover:text-brand-700 ${
+                                childActive ? "bg-brand-50 font-semibold text-brand-700" : "font-medium text-ink"
+                              }`}
+                            >
+                              <span>{child.label}</span>
+                            </Link>
+                          </li>
+                        );
+                      })}
                     </ul>
-                  )}
+                  </div>
                 </li>
               );
             })}
           </ul>
         </nav>
 
+        {/* Primary CTA & Mobile Menu Toggle */}
         <div className="flex items-center gap-3">
           <Link
             href="/contact#enquiry"
-            className="hidden h-11 items-center gap-2 whitespace-nowrap rounded-[4px] bg-brand-600 px-6 text-sm font-medium text-white transition-colors hover:bg-brand-700 sm:inline-flex"
+            className="hidden h-10 items-center gap-2 whitespace-nowrap rounded-[4px] bg-brand-600 px-5 text-[13.5px] font-medium text-white transition-colors hover:bg-brand-700 sm:inline-flex"
           >
             Enquire Now
             <ArrowRight aria-hidden className="size-4" />
           </Link>
+          {/* Standard 3-Line Hamburger with Smooth Cross-Fade to Close (X) */}
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded border border-line text-ink xl:hidden"
-            aria-expanded={open}
+            className="relative flex size-11 items-center justify-center rounded-lg text-brand-950 transition-colors hover:bg-brand-50/80 active:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 xl:hidden"
+            aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpenedOn(open ? null : pathname)}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            onClick={toggleMobile}
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            <span className="sr-only">{mobileOpen ? "Close navigation menu" : "Open navigation menu"}</span>
+            <div className="relative size-6 flex items-center justify-center" aria-hidden="true">
+              <Menu
+                className={`absolute inset-0 size-6 text-brand-950 transition-all duration-200 ease-in-out ${
+                  mobileOpen ? "opacity-0 rotate-90 scale-75 pointer-events-none" : "opacity-100 rotate-0 scale-100"
+                }`}
+                strokeWidth={2.25}
+              />
+              <X
+                className={`absolute inset-0 size-6 text-brand-950 transition-all duration-200 ease-in-out ${
+                  mobileOpen ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-75 pointer-events-none"
+                }`}
+                strokeWidth={2.25}
+              />
+            </div>
           </button>
         </div>
       </div>
 
-      {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-white xl:hidden">
-          <ul className="container-page flex flex-col py-2 text-sm font-medium">
+      {/* Dedicated Mobile Navigation Drawer */}
+      <div
+        id="mobile-nav"
+        aria-hidden={!mobileOpen}
+        className={`absolute left-0 right-0 top-full z-50 h-[calc(100dvh-100%)] overflow-y-auto border-t border-line bg-white shadow-xl transition-all duration-250 ease-out xl:hidden ${
+          mobileOpen ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
+        }`}
+      >
+        <nav aria-label="Mobile" className="container-page flex min-h-full flex-col justify-between py-5">
+          <ul className="divide-y divide-line/60 text-[15px] font-medium">
             {NAV_GROUPS.map((item) => {
               const active = isGroupActive(item);
+              const isExpanded = expandedMobile === item.label;
+
               if (item.children) {
                 return (
-                  <li key={item.label} className="border-b border-line/70">
-                    <details open={active} className="group">
-                      <summary
-                        className={`flex cursor-pointer list-none items-center justify-between py-3 [&::-webkit-details-marker]:hidden ${
-                          active ? "text-brand-600" : "text-ink"
+                  <li key={item.label}>
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() => setExpandedMobile(isExpanded ? null : item.label)}
+                      className={`flex w-full min-h-[48px] items-center justify-between py-3 text-left transition-colors ${
+                        active ? "font-semibold text-brand-700" : "text-brand-950"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        aria-hidden
+                        className={`size-4.5 text-muted transition-transform duration-250 ${
+                          isExpanded ? "rotate-180 text-brand-600" : ""
                         }`}
-                      >
-                        {item.label}
-                        <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" />
-                      </summary>
-                      <ul className="pb-2 pl-4">
+                        strokeWidth={2}
+                      />
+                    </button>
+                    {isExpanded && (
+                      <ul className="mb-2 space-y-1 rounded-lg bg-brand-50/60 p-2 border border-brand-100/50 pl-3">
                         {item.children.map((child) => (
                           <li key={child.href}>
                             <Link
                               href={child.href}
-                              aria-current={pathname === child.href ? "page" : undefined}
-                              className={`block py-2 text-[13px] ${
-                                pathname === child.href ? "text-brand-600" : "text-ink/80"
+                              onClick={() => setMobileOpenedOn(null)}
+                              className={`flex min-h-[42px] items-center rounded-md px-3 py-2 text-[14px] transition-colors hover:bg-white hover:text-brand-700 ${
+                                isActive(child.href) ? "bg-white font-semibold text-brand-700 shadow-xs" : "text-ink/90"
                               }`}
                             >
                               {child.label}
@@ -131,33 +277,40 @@ export function Header() {
                           </li>
                         ))}
                       </ul>
-                    </details>
+                    )}
                   </li>
                 );
               }
+
               return (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`block border-b border-line/70 py-3 ${active ? "text-brand-600" : "text-ink"}`}
+                    onClick={() => setMobileOpenedOn(null)}
+                    className={`flex min-h-[48px] items-center py-3 transition-colors ${
+                      active ? "font-semibold text-brand-700" : "text-brand-950"
+                    }`}
                   >
                     {item.label}
                   </Link>
                 </li>
               );
             })}
-            <li className="py-3">
-              <Link
-                href="/contact#enquiry"
-                className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-[4px] bg-brand-600 text-white"
-              >
-                Enquire Now <ArrowRight aria-hidden className="size-4" />
-              </Link>
-            </li>
           </ul>
+
+          <div className="mt-8 border-t border-line pt-5">
+            <Link
+              href="/contact#enquiry"
+              onClick={() => setMobileOpenedOn(null)}
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-brand-600 px-5 text-[14.5px] font-medium text-white shadow-sm transition-colors hover:bg-brand-700"
+            >
+              Enquire Now
+              <ArrowRight aria-hidden className="size-4" />
+            </Link>
+          </div>
         </nav>
-      )}
+      </div>
     </header>
   );
 }

@@ -3,13 +3,16 @@ import Link from "next/link";
 import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { FOOTER_LINKS, FOOTER_PRODUCTS, SITE } from "@/constants/site";
 import { SocialIcons } from "@/components/ui/SocialIcons";
+import { ShapeBioClover, ShapeQuarterCurve } from "@/components/ui/ShapesGallery";
 
 const heading = "mb-4 text-[15px] font-semibold text-white";
 const linkCls = "text-[13px] text-white/80 transition-colors hover:text-white";
 
 export function Footer() {
   return (
-    <footer className="overflow-x-clip bg-brand-900 text-white">
+    <footer className="relative isolate overflow-hidden bg-brand-900 text-white">
+      <ShapeQuarterCurve className="absolute right-0 top-0 -z-10 text-white/[0.04]" size={280} />
+      <ShapeBioClover className="absolute left-8 top-10 -z-10 hidden text-white/[0.05] lg:block" size={180} />
       <div className="container-page grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.45fr]">
         <div>
           <Image
@@ -78,18 +81,10 @@ export function Footer() {
           </ul>
           <Link
             href="/contact#enquiry"
-            className="mt-5 inline-flex h-11 items-center gap-2 rounded-[4px] bg-brand-600 px-5 text-sm font-medium text-white transition-colors hover:bg-brand-500"
+            className="mt-6 inline-flex h-11 items-center gap-2 rounded-[4px] bg-brand-600 px-5 text-sm font-medium text-white transition-colors hover:bg-brand-500"
           >
             Request a Call Back <ArrowRight aria-hidden className="size-4" />
           </Link>
-          <p aria-hidden className="relative mt-9 -rotate-3 whitespace-nowrap font-script text-[22px] leading-snug text-white/95">
-            Together for
-            <br />
-            <span className="ml-3">a Greener Tomorrow</span>
-            <svg viewBox="0 0 24 24" className="absolute -top-3 left-[210px] size-8 rotate-12 fill-brand-500">
-              <path d="M20 3c-9 0-15 4-15 11 0 1.4.3 2.7.9 3.7C7.4 14 11 11 15 9.5 11.5 12 8.5 15.5 7 19.4c1.3.9 2.9 1.4 4.6 1.4C18 20.8 20 12 20 3Z" />
-            </svg>
-          </p>
         </div>
       </div>
 

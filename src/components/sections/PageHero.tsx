@@ -3,6 +3,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { ShapeHeroPlant, ShapeOrbitalRings } from "@/components/ui/ShapesGallery";
+import { Crushed } from "next/font/google";
 
 export interface HeroImage {
   src: string;
@@ -10,7 +12,6 @@ export interface HeroImage {
   /** CSS object-position, e.g. "center 40%". */
   position?: string;
 }
-
 interface PageHeroProps {
   /** Current page name shown in the breadcrumb. */
   crumb: string;
@@ -19,21 +20,13 @@ interface PageHeroProps {
   description: string;
   cta?: { label: string; href: string };
   image: HeroImage;
-  /** Handwritten tagline displayed at the top right of the hero. */
+  /** @deprecated Kept for backwards compatibility; no longer rendered. */
   script?: string[];
   /** Extra content rendered inside the hero's text column, below the CTA. */
   extra?: ReactNode;
   /** Extra content rendered in the right-hand area (cards, etc.). */
   aside?: ReactNode;
   className?: string;
-}
-
-function Leaf({ className = "" }: { className?: string }) {
-  return (
-    <svg aria-hidden viewBox="0 0 24 24" className={className}>
-      <path d="M20 3c-9 0-15 4-15 11 0 1.4.3 2.7.9 3.7C7.4 14 11 11 15 9.5 11.5 12 8.5 15.5 7 19.4c1.3.9 2.9 1.4 4.6 1.4C18 20.8 20 12 20 3Z" />
-    </svg>
-  );
 }
 
 export function PageHero({
@@ -43,7 +36,6 @@ export function PageHero({
   description,
   cta,
   image,
-  script,
   extra,
   aside,
   className = "",
@@ -52,6 +44,10 @@ export function PageHero({
     <section
       className={`relative isolate overflow-hidden bg-gradient-to-r from-brand-950 via-brand-900 to-brand-800 text-white ${className}`}
     >
+      {/* Decorative Shapes from Shapes Gallery */}
+      <ShapeHeroPlant className="absolute -left-20 -top-20 -z-10 text-white/[0.08]" size={360} />
+      <ShapeOrbitalRings className="absolute -bottom-8 left-[38%] -z-10 hidden text-brand-400/[0.14] lg:block" size={260} />
+
       <div
         aria-hidden
         className="absolute inset-y-0 right-0 -z-10 w-full lg:right-[6%] lg:w-[50%]"
@@ -72,19 +68,19 @@ export function PageHero({
         <div className="absolute inset-0 bg-brand-950/55 lg:hidden" />
       </div>
 
-      <div className="container-page relative flex min-h-[300px] flex-col justify-center py-8">
-        <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-[12px] text-white/85">
+      <div className="container-page relative flex min-h-[260px] flex-col justify-center py-12">
+        <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-[12px] text-white/80">
           <Link href="/" className="hover:text-white">
             Home
           </Link>
           <ChevronRight aria-hidden className="size-3" />
           <span aria-current="page">{crumb}</span>
         </nav>
-        <h1 className="text-[38px] font-semibold leading-[1.1] lg:text-[42px]">{title}</h1>
-        {subtitle && <p className="mt-1 text-[19px] font-medium leading-snug lg:text-[21px]">{subtitle}</p>}
-        <p className="mt-3 max-w-[540px] text-[14px] leading-[1.55] text-white/90">{description}</p>
+        <h1 className="max-w-[680px] text-[34px] font-semibold leading-[1.12] sm:text-[38px] lg:text-[42px]">{title}</h1>
+        {subtitle && <p className="mt-2 max-w-[640px] text-[18px] font-medium leading-snug text-white/95 lg:text-[20px]">{subtitle}</p>}
+        <p className="mt-3 max-w-[560px] text-[14.5px] leading-[1.6] text-white/85">{description}</p>
         {cta && (
-          <div className="mt-5">
+          <div className="mt-6">
             <Button href={cta.href} size="md">
               {cta.label}
             </Button>
@@ -93,19 +89,6 @@ export function PageHero({
         {extra}
       </div>
 
-      {script && (
-        <p
-          aria-hidden
-          className="pointer-events-none absolute right-8 top-10 hidden -rotate-[8deg] font-script text-[26px] leading-[1.15] text-white xl:block"
-        >
-          {script.map((line, i) => (
-            <span key={line} className="block" style={{ marginLeft: i * 10 }}>
-              {line}
-            </span>
-          ))}
-          <Leaf className="absolute -right-8 -top-5 size-10 rotate-[20deg] fill-brand-500" />
-        </p>
-      )}
       {aside}
     </section>
   );

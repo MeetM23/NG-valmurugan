@@ -1,59 +1,68 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import {
-  BadgeCheck,
+  FileText,
   FlaskConical,
-  Gem,
-  Handshake,
-  Leaf,
+  Microscope,
   Package,
-  Settings,
   ShieldCheck,
-  Target,
   Truck,
-  Users,
+  Leaf,
 } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
-import { FeatureStrip } from "@/components/sections/FeatureStrip";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Button } from "@/components/ui/Button";
-import { SectionTitle } from "@/components/ui/SectionTitle";
 import { CertMark, type CertKind } from "@/components/ui/CertMark";
+import { ShapeOrbitalRings, ShapeLabCompass, ShapeCrystalOctagon } from "@/components/ui/ShapesGallery";
 
 export const metadata: Metadata = {
-  title: "Quality",
+  title: "Quality & Certification",
   description:
-    "Stringent quality control, advanced testing facilities and international standards behind every Velmurugan fertiliser.",
+    "Stringent quality control, certified testing facilities and international standards behind every Velmurugan fertiliser product.",
 };
 
-const STEPS = [
-  { icon: Leaf, label: "Raw Material Inspection" },
-  { icon: FlaskConical, label: "In-Process Testing" },
-  { icon: Settings, label: "Quality Control & Analysis" },
-  { icon: Package, label: "Final Product Approval" },
-  { icon: Truck, label: "Safe & Reliable Delivery" },
+const QUALITY_STEPS = [
+  { icon: Leaf, label: "Raw Material Inspection", note: "Incoming purity & moisture assays" },
+  { icon: FlaskConical, label: "In-Process Monitoring", note: "Continuous reaction control" },
+  { icon: Microscope, label: "Analytical Testing", note: "Batch-level nutrient assay" },
+  { icon: Package, label: "Product Approval", note: "Specification release sign-off" },
+  { icon: Truck, label: "Protected Dispatch", note: "Secure packing & transport" },
 ];
 
-const LAB = [
-  { src: "/images/lab-raw.jpg", label: "Raw Material Analysis" },
-  { src: "/images/lab-micro.jpg", label: "In-Process Quality Testing" },
-  { src: "/images/lab-nutrient.jpg", label: "Nutrient Content Analysis" },
-  { src: "/images/lab-instruments.jpg", label: "Advanced Analytical Instruments" },
-];
-
-const CERTS: { kind?: CertKind; icon?: typeof Leaf; title: string; sub: string }[] = [
+const CERTIFICATIONS: { kind?: CertKind; title: string; sub: string }[] = [
   { kind: "iso", title: "ISO 9001:2015", sub: "Quality Management System" },
-  { kind: "fco", title: "FCO Compliant", sub: "As per Government of India" },
-  { kind: "reach", title: "REACH Compliant", sub: "Meets EU Chemical Regulations" },
-  { icon: Leaf, title: "Environmentally Responsible", sub: "Sustainable Manufacturing" },
-  { icon: Package, title: "Customised Documentation", sub: "As per Importer Requirements" },
+  { kind: "fco", title: "FCO Compliant", sub: "Government of India Order" },
+  { kind: "reach", title: "REACH Compliant", sub: "EU Chemical Safety Standards" },
 ];
 
-const PROMISES = [
-  { icon: Gem, title: "Pure & Safe Products", text: "Free from harmful impurities and contaminants." },
-  { icon: Target, title: "Consistent Nutrient Content", text: "Reliable performance in every batch." },
-  { icon: Leaf, title: "Supports Sustainable Agriculture", text: "Environmentally responsible production." },
-  { icon: Handshake, title: "Trusted by Global Partners", text: "Meeting diverse international quality requirements." },
+const CERTIFIED_SCOPE = [
+  "Granulated NPK Fertilizers",
+  "PROM (Phosphate Rich Organic Manure)",
+  "CMS Soil Conditioner",
+  "Potash Derived from Molasses (PDM)",
+  "Water-Soluble Fertilizers",
+];
+
+const LAB_CAPABILITIES = [
+  {
+    icon: ShieldCheck,
+    title: "Raw Material Assay",
+    text: "Purity and moisture verification on all incoming raw chemicals before processing.",
+  },
+  {
+    icon: FlaskConical,
+    title: "Reaction Monitoring",
+    text: "Continuous parameter verification of pH, density, and solubility at each production stage.",
+  },
+  {
+    icon: Microscope,
+    title: "Nutrient Quantification",
+    text: "Precise assay of N, P, K, and secondary nutrients using calibrated analytical instruments.",
+  },
+  {
+    icon: FileText,
+    title: "Technical Documentation",
+    text: "Issuance of Certificate of Analysis (COA), TDS, and SDS for domestic and export consignments.",
+  },
 ];
 
 export default function QualityPage() {
@@ -61,138 +70,140 @@ export default function QualityPage() {
     <>
       <PageHero
         crumb="Quality"
-        title="Quality"
-        subtitle="Our Commitment to a Healthier Tomorrow"
-        description="At Velmurugan Fertiliser Company, quality is at the core of everything we do. From raw material sourcing to final product delivery, we follow strict quality control measures to ensure our products meet global standards and deliver consistent performance."
-        cta={{ label: "Our Quality Approach", href: "#quality-process" }}
-        image={{ src: "/images/hero-plant-quality.jpg", alt: "Seedling growing from soil", position: "center 40%" }}
-        script={["Quality Today", "Greener", "Tomorrow"]}
-      />
-      <FeatureStrip
-        items={[
-          { icon: BadgeCheck, lines: ["Stringent", "Quality Control"] },
-          { icon: FlaskConical, lines: ["Advanced", "Testing Facilities"] },
-          { icon: ShieldCheck, lines: ["International", "Standards"] },
-          { icon: Users, lines: ["Experienced", "QA Team"] },
-          { icon: Leaf, lines: ["Consistent", "Product Performance"] },
-        ]}
+        title="Quality & Certification"
+        subtitle="Standardized Process Controls"
+        description="From raw material qualification to final packaging, we apply certified quality management systems to ensure compliance with global agronomic standards."
+        cta={{ label: "View Certifications", href: "#certifications" }}
+        image={{
+          src: "/images/hero-plant-quality.jpg",
+          alt: "Quality control technician analysing samples in laboratory",
+          position: "center 40%",
+        }}
       />
 
-      <section id="quality-process" className="container-page mt-8 grid gap-5 lg:grid-cols-[0.45fr_1fr]">
-        <div className="rounded-md bg-brand-50 p-6">
-          <SectionTitle as="h2">Quality at Every Step</SectionTitle>
-          <p className="mt-3 text-[14px] leading-[1.6] text-muted">
-            We follow a comprehensive quality management system to ensure that our fertilizers and specialty
-            nutrient products are safe, effective and reliable for farmers across the world.
-          </p>
-          <Button href="/manufacturing#process" className="mt-5">
-            View Quality Process
-          </Button>
-        </div>
-        <ol className="flex flex-wrap items-center justify-between gap-y-6 rounded-md bg-brand-50 px-6 py-6 lg:flex-nowrap">
-          {STEPS.map(({ icon: Icon, label }, i) => (
-            <li key={label} className="flex items-center">
-              <div className="flex w-[120px] flex-col items-center gap-3 text-center">
-                <span className="flex size-[70px] items-center justify-center rounded-full border-2 border-brand-600 bg-white text-brand-600">
-                  <Icon aria-hidden className="size-8" strokeWidth={1.4} />
-                </span>
-                <span className="text-[13px] font-medium leading-snug">{label}</span>
-              </div>
-              {i < STEPS.length - 1 && (
-                <svg aria-hidden viewBox="0 0 24 12" className="mb-10 hidden h-3 w-6 shrink-0 text-brand-600 lg:block">
-                  <path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                </svg>
-              )}
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section id="laboratory" className="container-page mt-10">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <SectionTitle>State-of-the-Art Laboratory &amp; Testing</SectionTitle>
-          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6">
-            <p className="max-w-[400px] text-[13px] leading-snug text-muted">
-              Our in-house laboratory is equipped with modern instruments and qualified professionals to ensure
-              accurate and reliable testing.
-            </p>
-            <Button href="/infrastructure#infrastructure" variant="outline" size="sm" className="shrink-0">
-              Our Lab Facilities
-            </Button>
-          </div>
-        </div>
-        <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {LAB.map((item) => (
-            <li key={item.label} className="overflow-hidden rounded-[3px]">
-              <div className="relative aspect-[233/112]">
-                <Image src={item.src} alt={item.label} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
-              </div>
-              <p className="bg-brand-800 px-3 py-2.5 text-center text-[13px] font-medium text-white">{item.label}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="certifications" className="container-page mt-10">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <SectionTitle>Standards &amp; Certifications</SectionTitle>
-          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6">
-            <p className="text-[12px] text-muted">
-              Our products comply with national and international quality, safety and environmental standards.
-            </p>
-            <Button href="/downloads" variant="outline" size="sm" className="shrink-0">
-              View Certificates
-            </Button>
-          </div>
-        </div>
-        <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-[repeat(5,1fr)_1.45fr]">
-          {CERTS.map(({ kind, icon: Icon, title, sub }) => (
-            <li key={title} className="card-soft flex flex-col items-center px-3 py-5 text-center">
-              <div className="flex h-12 items-center justify-center">
-                {kind ? <CertMark kind={kind} /> : Icon && <Icon aria-hidden className="size-10 text-brand-600" strokeWidth={1.3} />}
-              </div>
-              <p className="mt-2 text-[15px] font-semibold leading-tight">{title}</p>
-              <p className="mt-2 text-[12px] leading-snug text-muted">{sub}</p>
-            </li>
-          ))}
-          <li className="relative col-span-2 min-h-[150px] overflow-hidden rounded-md bg-brand-900 text-white md:col-span-3 lg:col-span-1">
-            <Image
-              src="/images/hand-plant.jpg"
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 20vw, 100vw"
-              className="object-cover object-right"
-            />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-brand-950/90 via-brand-950/55 to-transparent" />
-            <div className="relative flex h-full items-center gap-3 p-4">
-              <Leaf aria-hidden className="size-5 shrink-0 fill-brand-500 text-brand-500" />
-              <p className="max-w-[140px] text-[18px] font-semibold leading-snug">
-                Quality Products for a Sustainable Future
+      {/* Quality Process Progression */}
+      <section id="process" className="relative isolate overflow-hidden section-padding bg-white">
+        <ShapeOrbitalRings className="absolute right-4 top-4 -z-10 text-brand-600/[0.14]" size={270} />
+        <div className="container-page">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+                Quality at Every Stage
+              </h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">
+                Our multi-point quality assurance protocol enforces rigorous specification checks across each production phase.
               </p>
             </div>
-          </li>
-        </ul>
+            <Button href="/manufacturing#process" variant="outline" size="sm" className="shrink-0">
+              Manufacturing Process
+            </Button>
+          </div>
+
+          <ol className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {QUALITY_STEPS.map(({ icon: Icon, label, note }, i) => (
+              <li key={label} className="card-soft flex flex-col items-start p-5">
+                <span className="flex size-10 items-center justify-center rounded-md bg-brand-50 text-brand-600">
+                  <Icon aria-hidden="true" className="size-5" strokeWidth={1.5} />
+                </span>
+                <p className="mt-3 text-[14.5px] font-semibold text-ink">
+                  <span className="mr-1 text-brand-600">{i + 1}.</span>
+                  {label}
+                </p>
+                <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{note}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
-      <section className="container-page mb-10 mt-10">
-        <SectionTitle>Our Quality Promise</SectionTitle>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {PROMISES.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="card-soft flex items-center gap-4 px-5 py-5">
-              <Icon aria-hidden className="size-11 shrink-0 text-brand-600" strokeWidth={1.3} />
-              <div>
-                <h3 className="text-[14px] font-semibold leading-snug">{title}</h3>
-                <p className="mt-1 text-[13px] leading-snug text-muted">{text}</p>
+      {/* Certifications and Certified Scope List */}
+      <section id="certifications" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50/40">
+        <ShapeLabCompass className="absolute right-10 top-6 -z-10 hidden text-brand-600/[0.16] sm:block" size={260} />
+        <div className="container-page">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+                Standards &amp; Certified Scope
+              </h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">
+                Our facilities operate under recognized certifications with full traceability across approved product lines.
+              </p>
+            </div>
+            <Button href="/downloads" variant="outline" size="sm" className="shrink-0">
+              Download Certificates
+            </Button>
+          </div>
+
+          <div className="mt-8 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {CERTIFICATIONS.map((c) => (
+                <div key={c.title} className="card-soft flex flex-col items-center justify-center p-6 text-center">
+                  <div className="flex h-12 items-center justify-center">
+                    {c.kind && <CertMark kind={c.kind} />}
+                  </div>
+                  <h3 className="mt-3 text-[15px] font-semibold text-ink">{c.title}</h3>
+                  <p className="mt-1 text-[12px] text-muted">{c.sub}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="rounded-md border border-line bg-white p-6 shadow-sm">
+              <h3 className="text-[16px] font-semibold text-brand-800">
+                ISO 9001:2015 Certified Scope
+              </h3>
+              <p className="mt-1 text-[13px] text-muted">
+                Quality Management System certified for the following product categories:
+              </p>
+              <ul className="mt-4 space-y-2.5">
+                {CERTIFIED_SCOPE.map((item) => (
+                  <li key={item} className="flex items-center gap-2.5 text-[14px] font-medium text-ink">
+                    <span aria-hidden="true" className="size-2 rounded-full bg-brand-600" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Laboratory & Testing Capabilities */}
+      <section id="laboratory" className="relative isolate overflow-hidden section-padding border-t border-line bg-white">
+        <ShapeCrystalOctagon className="absolute -left-8 -bottom-8 -z-10 hidden text-brand-600/[0.15] md:block" size={240} />
+        <div className="container-page">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+                Analytical Laboratory Capabilities
+              </h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">
+                In-house testing facility equipped with precision analytical instruments operated by qualified chemists.
+              </p>
+            </div>
+            <Button href="/contact#enquiry" size="sm" className="shrink-0">
+              Request Sample Analysis
+            </Button>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {LAB_CAPABILITIES.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="card-soft flex flex-col p-5">
+                <span className="flex size-10 items-center justify-center rounded-md bg-brand-50 text-brand-600">
+                  <Icon aria-hidden="true" className="size-5" strokeWidth={1.5} />
+                </span>
+                <h3 className="mt-3 text-[15px] font-semibold text-ink">{title}</h3>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{text}</p>
               </div>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </div>
+        </div>
       </section>
 
       <CtaBand
-        title="Quality Nutrition for a Better World"
-        text="Our commitment to quality helps farmers grow healthier crops and build a more sustainable future."
+        title="Quality Nutrition for Global Agriculture"
+        text="Experience consistent nutrient purity, batch reliability, and complete regulatory compliance."
         primary={{ label: "Partner with Us", href: "/contact#enquiry" }}
+        image="/images/cta-field-quality.jpg"
       />
     </>
   );
