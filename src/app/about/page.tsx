@@ -155,7 +155,7 @@ export default function AboutPage() {
       </section>
 
       <CtaBand
-        title="Let’s Grow Together"
+        title="Let’s Connect"
         text="We welcome enquiries from distributors, dealers, agricultural companies, importers and business partners."
         primary={{ label: "Enquire Now", href: "/contact#enquiry" }}
         image="/images/cta-field-about.jpg"

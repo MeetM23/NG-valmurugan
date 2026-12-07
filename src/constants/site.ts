@@ -3,8 +3,7 @@ import type { Download, NavGroup, NavItem } from "@/types";
 export const SITE = {
   name: "Velmurugan Fertilizer Company Firm",
   unitName: "Velmurugan Fertilizer Company Firm – Unit II",
-  copyrightYear: 2025,
-  tagline: "Nourishing Agriculture. Enriching Tomorrow.",
+  copyrightYear: 2026,
   phone: "+91 96262 47333",
   email: "vfc2018@gmail.com",
   website: "https://velmuruganfertilizerfirm.com/web/index.aspx",
@@ -42,7 +41,7 @@ export const NAV_GROUPS: NavGroup[] = [
   { label: "About Us", href: "/about" },
   { label: "Manufacturing", href: "/manufacturing" },
   { label: "Products", href: "/products" },
-  { label: "Domestic & International", href: "/international-business" },
+  { label: "Domestic & International Business", href: "/international-business" },
   { label: "Contact Us", href: "/contact" },
 ];
 
@@ -61,7 +60,7 @@ export const FOOTER_PRODUCTS: NavItem[] = [
  */
 export const DOWNLOADS: Download[] = [
   { title: "Company Profile", description: "Learn about our journey, vision and capabilities.", category: "Company Information", file: "/downloads/company-profile.pdf", available: false, tone: "green" },
-  { title: "Product Brochure", description: "Complete range of fertilisers and specialty products.", category: "Product Brochures", file: "/downloads/product-brochure.pdf", available: false, tone: "blue" },
+  { title: "Product Brochure", description: "Complete range of fertilizers and specialty products.", category: "Product Brochures", file: "/downloads/product-brochure.pdf", available: false, tone: "blue" },
   { title: "Technical Data Sheets", description: "Detailed product specifications and application guidelines.", category: "Technical Documents", file: "/downloads/technical-data-sheets.pdf", available: false, tone: "green" },
   { title: "Certifications", description: "Our quality, safety and compliance certificates.", category: "Certifications", file: "/downloads/certifications.pdf", available: false, tone: "red" },
   { title: "Other Resources", description: "Additional documents, presentations and updates.", category: "Other Resources", file: "/downloads/other-resources.pdf", available: false, tone: "orange" },

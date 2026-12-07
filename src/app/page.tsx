@@ -72,7 +72,7 @@ export default function HomePage() {
                   Explore Our Products
                 </Button>
                 <Button href="/international-business" variant="outline" className="border-line hover:border-brand-600 px-6 h-11 sm:h-12 text-[13.5px] sm:text-[14px] w-full sm:w-auto">
-                  International Enquiry
+                  Domestic &amp; International Business
                 </Button>
               </div>
             </div>
@@ -381,7 +381,7 @@ export default function HomePage() {
         <div className="container-page flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-[620px]">
             <h2 className="text-[26px] font-semibold leading-tight sm:text-[32px] lg:text-[34px]">
-              Let’s Grow Agriculture Together
+              Building Long-Term Business Partnerships
             </h2>
             <p className="mt-2 text-[15px] leading-relaxed text-white/90">
               We welcome enquiries from distributors, dealers, agricultural companies, importers and business partners.

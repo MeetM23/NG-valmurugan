@@ -5,23 +5,6 @@ import { useState, type FormEvent } from "react";
 import { AlertCircle, CheckCircle2, ChevronDown, Loader2, Send } from "lucide-react";
 import { INQUIRY_TYPES, SITE } from "@/constants/site";
 
-const COUNTRIES = [
-  "India",
-  "Sri Lanka",
-  "Bangladesh",
-  "Nepal",
-  "Myanmar",
-  "Kenya",
-  "Tanzania",
-  "Uganda",
-  "South Africa",
-  "United Arab Emirates",
-  "Saudi Arabia",
-  "Qatar",
-  "Oman",
-  "Other",
-];
-
 export { INQUIRY_TYPES };
 
 const MAX_MESSAGE = 500;
@@ -67,7 +50,7 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
       next.email = "Please enter a valid email address.";
     }
     if (!phone.trim()) next.phone = "Please enter your phone number.";
-    if (!inquiryType) next.inquiryType = "Please select an inquiry type.";
+    if (!inquiryType) next.inquiryType = "Please select an enquiry type.";
     if (!message.trim()) next.message = "Please enter your message.";
     if (!agreed) next.agreed = "Please accept the Terms & Conditions and Privacy Policy.";
     return next;
@@ -94,7 +77,7 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
       `Email: ${email.trim()}`,
       `Phone: ${phone.trim()}`,
       `Country: ${country || "-"}`,
-      `Inquiry type: ${type}`,
+      `Enquiry type: ${type}`,
       "",
       message.trim(),
     ].join("\n");
@@ -206,30 +189,21 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
           <label htmlFor="country" className={labelCls}>
             Country
           </label>
-          <div className="relative">
-            <select
-              id="country"
-              name="country"
-              value={country}
-              onChange={(e) => setCountry(e.target.value)}
-              className={`${fieldCls} appearance-none pr-9 ${country ? "text-ink" : "text-muted"}`}
-            >
-              <option value="" disabled>
-                Select your country
-              </option>
-              {COUNTRIES.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-            <ChevronDown aria-hidden className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
-          </div>
+          <input
+            id="country"
+            name="country"
+            type="text"
+            autoComplete="country-name"
+            value={country}
+            onChange={(e) => setCountry(e.target.value)}
+            placeholder="Enter your country"
+            className={fieldCls}
+          />
         </div>
 
         <div>
           <label htmlFor="inquiryType" className={labelCls}>
-            Inquiry Type <span aria-hidden className="text-brand-700">*</span>
+            Enquiry Type <span aria-hidden className="text-brand-700">*</span>
           </label>
           <div className="relative">
             <select
@@ -244,7 +218,7 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
               }`}
             >
               <option value="" disabled>
-                Select inquiry type
+                Select enquiry type
               </option>
               {INQUIRY_TYPES.map((t) => (
                 <option key={t} value={t}>
@@ -331,7 +305,7 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
         ) : (
           <>
             <Send aria-hidden className="size-4" />
-            Send Inquiry
+            Send Enquiry
           </>
         )}
       </button>
