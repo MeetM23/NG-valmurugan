@@ -42,7 +42,7 @@ export const NAV_GROUPS: NavGroup[] = [
   { label: "Manufacturing", href: "/manufacturing" },
   { label: "Products", href: "/products" },
   { label: "Domestic & International Business", href: "/international-business" },
-  { label: "Contact Us", href: "/contact" },
+  // { label: "Contact Us", href: "/contact" },
 ];
 
 export const FOOTER_LINKS: NavItem[] = NAV_ITEMS;

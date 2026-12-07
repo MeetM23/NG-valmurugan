@@ -16,8 +16,16 @@ export function Header() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpenedOn, setMobileOpenedOn] = useState<string | null>(null);
   const [expandedMobile, setExpandedMobile] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
 
   const mobileOpen = mobileOpenedOn === pathname;
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const basePath = (href: string) => href.split("#")[0] || "/";
   const isActive = (href: string) => {
@@ -85,7 +93,13 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white shadow-[0_1px_6px_rgba(2,42,32,0.04)]">
+    <header
+      className={`sticky top-0 z-40 border-b transition-all duration-300 ${
+        scrolled
+          ? "border-line/90 bg-white/95 shadow-[0_6px_24px_rgba(2,42,32,0.08)] backdrop-blur-md"
+          : "border-line bg-white shadow-[0_1px_6px_rgba(2,42,32,0.04)]"
+      }`}
+    >
       <div className="container-page flex h-[72px] items-center justify-between gap-4">
         <Link href="/" aria-label="Velmurugan Fertilizer Company Firm – Home" className="shrink-0">
           <Logo />

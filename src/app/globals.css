@@ -27,7 +27,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -35,7 +35,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1,
@@ -53,8 +53,78 @@ h4 {
     @apply py-16 lg:py-24;
   }
   .card-soft {
-    @apply rounded-md border border-line bg-white shadow-[0_1px_4px_rgba(2,42,32,0.06)];
+    @apply rounded-md border border-line bg-white shadow-[0_1px_4px_rgba(2,42,32,0.06)] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-brand-400/50 hover:shadow-[0_10px_28px_rgba(2,42,32,0.09)];
   }
+
+  /* Scroll-triggered reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+    transition:
+      opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Staggered grid children inside a Reveal */
+  .reveal .stagger-grid > * {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+    transition:
+      opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 540ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 300ms ease,
+      border-color 300ms ease;
+  }
+  .reveal-visible .stagger-grid > * {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .reveal-visible .stagger-grid > *:nth-child(1) { transition-delay: 40ms; }
+  .reveal-visible .stagger-grid > *:nth-child(2) { transition-delay: 95ms; }
+  .reveal-visible .stagger-grid > *:nth-child(3) { transition-delay: 150ms; }
+  .reveal-visible .stagger-grid > *:nth-child(4) { transition-delay: 205ms; }
+  .reveal-visible .stagger-grid > *:nth-child(5) { transition-delay: 260ms; }
+  .reveal-visible .stagger-grid > *:nth-child(6) { transition-delay: 315ms; }
+  .reveal-visible .stagger-grid > *:nth-child(7) { transition-delay: 370ms; }
+  .reveal-visible .stagger-grid > *:nth-child(8) { transition-delay: 425ms; }
+  .reveal-visible .stagger-grid > *:nth-child(n + 9) { transition-delay: 460ms; }
+
+  /* Hero entrance choreography */
+  .animate-fade-up {
+    animation: fadeUp 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .animate-fade-up-1 {
+    animation: fadeUp 620ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+  }
+  .animate-fade-up-2 {
+    animation: fadeUp 620ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+  }
+  .animate-fade-up-3 {
+    animation: fadeUp 620ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+  }
+  .animate-fade-up-delay {
+    animation: fadeUp 680ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
+  }
+
+  /* Ambient B2B motion */
+  .animate-float-slow {
+    animation: floatSlow 6s ease-in-out infinite;
+  }
+  .animate-float-delayed {
+    animation: floatSlow 6.5s ease-in-out -2.8s infinite;
+  }
+  .animate-drift-slow {
+    animation: driftSlow 16s ease-in-out infinite;
+  }
+  .animate-ken-burns {
+    animation: kenBurns 18s ease-out forwards;
+  }
+
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
@@ -64,8 +134,67 @@ h4 {
   }
 }
 
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes driftSlow {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  50% {
+    transform: translate(4px, -6px) rotate(1.5deg);
+  }
+}
+
+@keyframes kenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal .stagger-grid > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-fade-up,
+  .animate-fade-up-1,
+  .animate-fade-up-2,
+  .animate-fade-up-3,
+  .animate-fade-up-delay,
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-drift-slow,
+  .animate-ken-burns {
+    animation: none;
+  }
+  .card-soft {
+    transition: none;
+    transform: none;
   }
 }

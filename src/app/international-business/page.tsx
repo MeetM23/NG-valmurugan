@@ -4,6 +4,7 @@ import { CheckCircle2 } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Button } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
 import { ShapeOrbitalRings, ShapeArchGateway, ShapeDualQuadrant } from "@/components/ui/ShapesGallery";
 
 export const metadata: Metadata = {
@@ -41,7 +42,7 @@ const OPPORTUNITIES = [
 
 function CheckList({ items }: { items: string[] }) {
   return (
-    <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
+    <ul className="stagger-grid mt-5 grid gap-2.5 sm:grid-cols-2">
       {items.map((i) => (
         <li key={i} className="card-soft flex items-start gap-3 p-4 text-[14px] leading-snug text-ink">
           <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4.5 shrink-0 text-brand-600" strokeWidth={1.6} />
@@ -70,7 +71,8 @@ export default function InternationalBusinessPage() {
 
       {/* Intro + Domestic */}
       <section id="domestic" className="section-padding bg-white">
-        <div className="container-page grid items-start gap-10 lg:grid-cols-2">
+        <Reveal>
+          <div className="container-page grid items-start gap-10 lg:grid-cols-2">
           <div>
             <p className="text-[15px] leading-[1.7] text-muted">
               Velmurugan Fertilizer Company Firm builds on more than five decades of fertilizer industry experience,
@@ -111,12 +113,14 @@ export default function InternationalBusinessPage() {
             </div>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* International */}
       <section id="international" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50/40">
         <ShapeDualQuadrant className="absolute right-4 top-2 -z-10 hidden text-brand-600/[0.12] lg:block" size={280} />
-        <div className="container-page max-w-[960px]">
+        <Reveal>
+          <div className="container-page max-w-[960px]">
           <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
             International Business – Global Markets
           </h2>
@@ -130,11 +134,13 @@ export default function InternationalBusinessPage() {
             <strong className="font-semibold text-ink">RTV Exports Pvt Ltd</strong>.
           </p>
         </div>
+        </Reveal>
       </section>
 
       {/* Sourcing & Packaging */}
       <section id="sourcing" className="section-padding border-t border-line bg-white">
-        <div className="container-page grid gap-10 lg:grid-cols-2">
+        <Reveal>
+          <div className="container-page grid gap-10 lg:grid-cols-2">
           <div>
             <h2 className="text-[24px] font-semibold leading-tight text-brand-800 sm:text-[28px]">
               Product Sourcing &amp; Manufacturing
@@ -158,11 +164,13 @@ export default function InternationalBusinessPage() {
             </p>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* Opportunities */}
       <section id="opportunities" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50/40">
-        <div className="container-page max-w-[960px]">
+        <Reveal>
+          <div className="container-page max-w-[960px]">
           <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
             Business &amp; Manufacturing Opportunities
           </h2>
@@ -172,6 +180,7 @@ export default function InternationalBusinessPage() {
             <Button href="/contact#enquiry">Send an Enquiry</Button>
           </div>
         </div>
+        </Reveal>
       </section>
 
       <CtaBand

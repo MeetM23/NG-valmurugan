@@ -4,6 +4,7 @@ import { CheckCircle2 } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Button } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
 import { ShapeLabCompass, ShapeCrystalOctagon, ShapeOrbitalRings } from "@/components/ui/ShapesGallery";
 
 export const metadata: Metadata = {
@@ -75,12 +76,13 @@ export default function ManufacturingPage() {
       <section id="capabilities" className="relative isolate overflow-hidden section-padding bg-white">
         <ShapeLabCompass className="absolute right-6 top-4 -z-10 hidden text-brand-600/[0.18] sm:block" size={260} />
         <ShapeCrystalOctagon className="absolute -left-10 -bottom-10 -z-10 text-brand-500/[0.14]" size={220} />
-        <div className="container-page">
+        <Reveal>
+          <div className="container-page">
           <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
             Manufacturing Capabilities
           </h2>
 
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="stagger-grid mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {CAPABILITIES.map((c) => (
               <li key={c} className="card-soft flex items-start gap-3 p-5">
                 <CheckCircle2 aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-brand-600" strokeWidth={1.6} />
@@ -89,16 +91,16 @@ export default function ManufacturingPage() {
             ))}
           </ul>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="stagger-grid mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {EQUIPMENT_GRID.map((item) => (
-              <figure key={item.src} className="overflow-hidden rounded-md border border-line bg-white shadow-sm">
+              <figure key={item.src} className="card-soft group overflow-hidden">
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-brand-50/30">
                   <Image
                     src={item.src}
                     alt={item.alt}
                     fill
                     sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                 </div>
                 <figcaption className="p-3.5 text-center text-[13.5px] font-semibold text-ink">
@@ -108,12 +110,14 @@ export default function ManufacturingPage() {
             ))}
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* Raw Materials & Intermediate Sourcing */}
       <section id="sourcing" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50/40">
         <ShapeOrbitalRings className="absolute -left-12 -bottom-12 -z-10 text-brand-600/[0.12]" size={260} />
-        <div className="container-page max-w-[860px]">
+        <Reveal>
+          <div className="container-page max-w-[860px]">
           <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
             Raw Materials &amp; Intermediate Sourcing
           </h2>
@@ -127,11 +131,13 @@ export default function ManufacturingPage() {
             specifications and customer requirements.
           </p>
         </div>
+        </Reveal>
       </section>
 
       {/* Product Categories */}
       <section id="categories" className="relative isolate overflow-hidden section-padding border-t border-line bg-white">
-        <div className="container-page">
+        <Reveal>
+          <div className="container-page">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
@@ -146,7 +152,7 @@ export default function ManufacturingPage() {
             </Button>
           </div>
 
-          <ul className="mt-8 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="stagger-grid mt-8 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {PRODUCT_CATEGORIES.map((c) => (
               <li key={c} className="card-soft flex items-center gap-3 p-4 text-[14.5px] font-medium text-ink">
                 <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-brand-600" />
@@ -155,11 +161,13 @@ export default function ManufacturingPage() {
             ))}
           </ul>
         </div>
+        </Reveal>
       </section>
 
       {/* Our Manufacturing Approach */}
       <section id="approach" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50/40">
-        <div className="container-page max-w-[860px]">
+        <Reveal>
+          <div className="container-page max-w-[860px]">
           <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
             Our Manufacturing Approach
           </h2>
@@ -173,6 +181,7 @@ export default function ManufacturingPage() {
             customer-specific requirements to support our domestic and international business.
           </p>
         </div>
+        </Reveal>
       </section>
 
       <CtaBand

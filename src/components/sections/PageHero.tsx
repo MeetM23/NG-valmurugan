@@ -62,25 +62,25 @@ export function PageHero({
           fill
           priority
           sizes="(min-width: 1024px) 50vw, 100vw"
-          className="object-cover"
+          className="object-cover animate-ken-burns"
           style={{ objectPosition: image.position ?? "center" }}
         />
         <div className="absolute inset-0 bg-brand-950/55 lg:hidden" />
       </div>
 
       <div className="container-page relative flex min-h-[260px] flex-col justify-center py-12">
-        <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-[12px] text-white/80">
+        <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-[12px] text-white/80 animate-fade-up">
           <Link href="/" className="hover:text-white">
             Home
           </Link>
           <ChevronRight aria-hidden className="size-3" />
           <span aria-current="page">{crumb}</span>
         </nav>
-        <h1 className="max-w-[680px] text-[34px] font-semibold leading-[1.12] sm:text-[38px] lg:text-[42px]">{title}</h1>
-        {subtitle && <p className="mt-2 max-w-[640px] text-[18px] font-medium leading-snug text-white/95 lg:text-[20px]">{subtitle}</p>}
-        <p className="mt-3 max-w-[560px] text-[14.5px] leading-[1.6] text-white/85">{description}</p>
+        <h1 className="max-w-[680px] text-[34px] font-semibold leading-[1.12] sm:text-[38px] lg:text-[42px] animate-fade-up-1">{title}</h1>
+        {subtitle && <p className="mt-2 max-w-[640px] text-[18px] font-medium leading-snug text-white/95 lg:text-[20px] animate-fade-up-2">{subtitle}</p>}
+        <p className="mt-3 max-w-[560px] text-[14.5px] leading-[1.6] text-white/85 animate-fade-up-2">{description}</p>
         {cta && (
-          <div className="mt-6">
+          <div className="mt-6 animate-fade-up-3">
             <Button href={cta.href} size="md">
               {cta.label}
             </Button>
