@@ -62,7 +62,7 @@ export default function InternationalBusinessPage() {
         description="Building on more than five decades of fertilizer industry experience, we serve agricultural markets through our product portfolio, manufacturing capabilities, distribution network and customer-focused business approach."
         cta={{ label: "Domestic Business", href: "#domestic" }}
         image={{
-          src: "/images/world-map.jpg",
+          src: "/images/hero-world-map.jpg",
           alt: "World shipping and export connectivity map",
           position: "center",
         }}

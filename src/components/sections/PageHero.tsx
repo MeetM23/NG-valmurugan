@@ -41,7 +41,7 @@ export function PageHero({
 }: PageHeroProps) {
   return (
     <section className={`relative isolate overflow-hidden border-b border-line bg-brand-50 text-ink ${className}`}>
-      <div className="container-page relative flex min-h-[260px] flex-col justify-center py-12">
+      <div className="container-page relative z-10 flex min-h-[310px] flex-col justify-center py-10 sm:min-h-[350px] lg:h-[400px] lg:py-12">
         <nav data-icon-trigger aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-[12px] text-ink animate-fade-up">
           <Link href="/" className="hover:text-brand-600">
             Home
@@ -62,8 +62,11 @@ export function PageHero({
         {extra}
       </div>
 
-      {/* Below the text on small screens, right-hand column on large ones */}
-      <div aria-hidden className="relative h-52 sm:h-64 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[40%]">
+      {/* Full-bleed background behind content on mobile/tablet; right-hand column on desktop */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 lg:inset-y-0 lg:left-auto lg:right-0 lg:z-auto lg:h-auto lg:w-[40%]"
+      >
         <Image
           src={image.src}
           alt=""
@@ -73,6 +76,7 @@ export function PageHero({
           className="object-cover"
           style={{ objectPosition: image.position ?? "center" }}
         />
+        <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/70 to-white/45 lg:hidden" />
       </div>
 
       {aside}

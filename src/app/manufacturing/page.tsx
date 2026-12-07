@@ -65,7 +65,7 @@ export default function ManufacturingPage() {
         description="Our manufacturing facility is equipped with process infrastructure for reaction, mixing, filtration, separation, drying, liquid formulation and related manufacturing operations."
         cta={{ label: "Manufacturing Capabilities", href: "#capabilities" }}
         image={{
-          src: "/images/about-factory.jpg",
+          src: "/images/hero-manufacturing.jpg",
           alt: "Clean fertilizer production line and equipment",
           position: "center 40%",
         }}

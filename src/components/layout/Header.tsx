@@ -243,7 +243,7 @@ export function Header() {
           mobileOpen ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
         }`}
       >
-        <nav aria-label="Mobile" className="container-page flex min-h-full flex-col justify-between py-5">
+        <nav aria-label="Mobile" className="container-page flex flex-col py-5 pb-8">
           <ul className="divide-y divide-line/60 text-[15px] font-medium">
             {NAV_GROUPS.map((item) => {
               const active = isGroupActive(item);
@@ -307,7 +307,7 @@ export function Header() {
             })}
           </ul>
 
-          <div className="mt-8 border-t border-line pt-5">
+          <div className="mt-5 border-t border-line pt-5">
             <Link
               href="/contact#enquiry"
               onClick={() => setMobileOpenedOn(null)}
