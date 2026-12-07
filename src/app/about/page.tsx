@@ -4,6 +4,7 @@ import { Eye, Leaf, Target } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Button } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
 import {
   ShapeBotanicalBloom,
   ShapeLeafBlade,
@@ -46,7 +47,8 @@ export default function AboutPage() {
 
       {/* Who We Are */}
       <section id="overview" className="section-padding bg-white">
-        <div className="container-page grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+        <Reveal>
+          <div className="container-page grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="relative">
             <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
               Who We Are
@@ -84,12 +86,14 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* Our Experience */}
       <section id="journey" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50/40">
         <ShapeFieldWave className="absolute right-4 top-2 -z-10 hidden text-brand-600/[0.14] lg:block" size={290} />
-        <div className="container-page">
+        <Reveal>
+          <div className="container-page">
           <div className="max-w-[760px]">
             <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
               Our Experience
@@ -100,7 +104,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="stagger-grid mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {EXPERIENCE.map((text) => (
               <li key={text} className="card-soft flex items-start gap-3 p-5">
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-600">
@@ -111,13 +115,15 @@ export default function AboutPage() {
             ))}
           </ul>
         </div>
+        </Reveal>
       </section>
 
       {/* Vision & Mission */}
       <section id="values" className="relative isolate overflow-hidden section-padding border-t border-line bg-white">
         <ShapeOrganicPebble className="absolute right-12 top-6 -z-10 hidden text-brand-600/[0.18] md:block" size={240} />
         <ShapeRosetteBloom className="absolute -left-10 -bottom-10 -z-10 hidden text-brand-600/[0.12] sm:block" size={210} />
-        <div className="container-page">
+        <Reveal>
+          <div className="container-page">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
               Vision &amp; Mission
@@ -127,7 +133,7 @@ export default function AboutPage() {
             </Button>
           </div>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="stagger-grid mt-8 grid gap-6 md:grid-cols-2">
             <article className="card-soft p-6">
               <h3 className="flex items-center gap-3 text-[18px] font-semibold text-brand-800">
                 <Eye aria-hidden="true" className="size-5 text-brand-600" strokeWidth={1.6} />
@@ -152,6 +158,7 @@ export default function AboutPage() {
             </article>
           </div>
         </div>
+        </Reveal>
       </section>
 
       <CtaBand

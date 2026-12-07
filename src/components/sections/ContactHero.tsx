@@ -27,13 +27,13 @@ export function ContactHero() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center opacity-20"
+          className="object-cover object-center opacity-20 animate-ken-burns"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-brand-950/95 via-brand-950/80 to-brand-950/70" />
       </div>
 
       <div className="container-page relative grid items-start gap-10 py-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:py-16">
-        <div className="relative">
+        <div className="relative animate-fade-up">
           {/* Shapes Gallery shapes behind contact intro */}
           <ShapeHeroPlant className="absolute -left-16 -top-16 -z-10 text-white/[0.08]" size={340} />
           <ShapeOrbitalRings className="absolute -bottom-8 right-2 -z-10 hidden text-brand-400/[0.14] sm:block" size={220} />
@@ -49,7 +49,7 @@ export function ContactHero() {
           <p className="mt-7 text-[12px] font-medium uppercase tracking-wider text-white/70">
             Business Enquiries
           </p>
-          <ul className="mt-3 grid max-w-[520px] grid-cols-2 gap-3">
+          <ul className="mt-3 grid max-w-[520px] grid-cols-2 gap-3 animate-fade-up-2">
             {TOPICS.map(({ icon: Icon, label }) => {
               const active = selectedType === label;
               return (
@@ -76,7 +76,7 @@ export function ContactHero() {
           </ul>
         </div>
 
-        <div id="enquiry" className="scroll-mt-28">
+        <div id="enquiry" className="scroll-mt-28 animate-fade-up-delay">
           <EnquiryForm selectedType={selectedType} onTypeChange={setSelectedType} />
         </div>
       </div>

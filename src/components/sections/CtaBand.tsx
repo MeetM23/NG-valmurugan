@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
 
 interface CtaBandProps {
   title: string;
@@ -43,7 +44,8 @@ export function CtaBand({
       />
 
       <div className="container-page py-12 sm:py-14 lg:py-16">
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between lg:gap-12">
+        <Reveal>
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between lg:gap-12">
           {/* Left Column: Heading and supporting copy */}
           <div className="max-w-[620px]">
             <h2 className="text-[24px] font-bold tracking-tight text-white sm:text-[28px] lg:text-[32px] leading-[1.25]">
@@ -73,7 +75,8 @@ export function CtaBand({
               </Button>
             )}
           </div>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

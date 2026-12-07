@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { BotanicalLeafArc } from "@/components/ui/DecorativeShapes";
+import { Reveal } from "@/components/ui/Reveal";
 
 const TABS = [
   { id: "all", label: "All Products" },
@@ -59,7 +60,9 @@ function CategorySection({
             <ArrowRight aria-hidden className="size-4" />
           </Link>
         </div>
-        <div className="min-w-0">{children}</div>
+        <div className="min-w-0">
+          <Reveal>{children}</Reveal>
+        </div>
       </div>
     </section>
   );
@@ -74,7 +77,7 @@ interface Group {
 
 function GroupCard({ title, note, items, img }: Group) {
   return (
-    <li className="card-soft flex h-full flex-col overflow-hidden">
+    <li className="card-soft group flex h-full flex-col overflow-hidden">
       {img && (
         <div className="relative aspect-[16/8] w-full overflow-hidden bg-brand-50/40">
           <Image
@@ -82,7 +85,7 @@ function GroupCard({ title, note, items, img }: Group) {
             alt={title}
             fill
             sizes="(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 90vw"
-            className="object-cover"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           />
         </div>
       )}
@@ -257,7 +260,7 @@ export function ProductCatalog() {
         description="We offer liquid fertilizer formulations designed to meet different crop nutrient requirements and agricultural applications. Our range includes nutrient-based formulations, specialty nutrient products and customized liquid fertilizer solutions developed according to product specifications and customer requirements."
         cta="Enquire Liquid Fertilizers"
       >
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <ul className="stagger-grid grid grid-cols-1 gap-4 sm:grid-cols-2">
           {LIQUID_FERTILIZERS.map((g) => (
             <GroupCard key={g.title} {...g} />
           ))}
@@ -271,7 +274,7 @@ export function ProductCatalog() {
         description="Our biostimulant portfolio covers a broad range of product categories, sources and formulations for agricultural applications."
         cta="Enquire Biostimulants"
       >
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="stagger-grid grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {BIOSTIMULANTS.map((g) => (
             <GroupCard key={g.title} {...g} />
           ))}

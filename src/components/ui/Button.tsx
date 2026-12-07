@@ -29,10 +29,16 @@ export function Button({
   return (
     <Link
       {...props}
-      className={`inline-flex items-center justify-center gap-2 rounded-[4px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 ${sizing} ${VARIANTS[variant]} ${className}`}
+      className={`group inline-flex items-center justify-center gap-2 rounded-[4px] font-medium transition-all duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 ${sizing} ${VARIANTS[variant]} ${className}`}
     >
       {children}
-      {arrow && <ArrowRight aria-hidden className="size-4" strokeWidth={2} />}
+      {arrow && (
+        <ArrowRight
+          aria-hidden
+          className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+          strokeWidth={2}
+        />
+      )}
     </Link>
   );
 }

@@ -8,6 +8,8 @@ import {
   Layers,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { CountUp } from "@/components/ui/CountUp";
+import { Reveal } from "@/components/ui/Reveal";
 import {
   ShapeFieldWave,
   ShapeBotanicalBloom,
@@ -55,19 +57,19 @@ export default function HomePage() {
           <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-8">
             {/* Content Column (Below images on mobile, left on desktop) */}
             <div className="order-2 sm:order-1 lg:col-span-6">
-              <p className="mb-3 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-brand-700 sm:text-[12.5px]">
+              <p className="mb-3 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-brand-700 sm:text-[12.5px] animate-fade-up">
                 Velmurugan Fertilizer Company Firm – Unit II
               </p>
-              <h1 className="text-[26px] font-bold tracking-tight text-brand-950 sm:text-[42px] lg:text-[48px] xl:text-[52px] leading-[1.15] sm:leading-[1.12]">
+              <h1 className="text-[26px] font-bold tracking-tight text-brand-950 sm:text-[42px] lg:text-[48px] xl:text-[52px] leading-[1.15] sm:leading-[1.12] animate-fade-up-1">
                 Over 50 Years of Fertilizer Industry Experience
               </h1>
-              <p className="mt-3.5 sm:mt-5 max-w-[500px] text-[14.5px] sm:text-[16px] leading-[1.6] sm:leading-[1.65] text-muted">
+              <p className="mt-3.5 sm:mt-5 max-w-[500px] text-[14.5px] sm:text-[16px] leading-[1.6] sm:leading-[1.65] text-muted animate-fade-up-2">
                 Liquid Fertilizer &amp; Biostimulant Products Manufacturing. Building upon our established experience in
                 granulated fertilizer manufacturing, Velmurugan Fertilizer Company Firm – Unit II is expanding its
                 manufacturing capabilities into liquid fertilizers and biostimulant products for domestic, Pan-India
                 and international markets.
               </p>
-              <div className="mt-5 sm:mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-4">
+              <div className="mt-5 sm:mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-4 animate-fade-up-3">
                 <Button href="/products" className="bg-brand-950 hover:bg-brand-900 text-white border-brand-950 px-6 h-11 sm:h-12 text-[13.5px] sm:text-[14px] w-full sm:w-auto">
                   Explore Our Products
                 </Button>
@@ -78,7 +80,7 @@ export default function HomePage() {
             </div>
 
             {/* Collage Column (First on mobile, right on desktop) */}
-            <div className="order-1 sm:order-2 relative mx-auto w-full max-w-[380px] sm:max-w-[480px] lg:col-span-6 lg:max-w-none">
+            <div className="order-1 sm:order-2 relative mx-auto w-full max-w-[380px] sm:max-w-[480px] lg:col-span-6 lg:max-w-none animate-fade-up-delay">
               <div className="relative mx-auto h-[290px] w-full max-w-[340px] sm:h-[480px] sm:max-w-[460px]">
                 {/* Image 1 — Primary Visual: Modern Manufacturing Facility */}
                 <div className="absolute left-0 top-3 sm:top-0 z-10 w-[66%] sm:w-[58%] rounded-xl bg-[#d5e2d6] p-2 sm:p-3 shadow-md">
@@ -108,7 +110,7 @@ export default function HomePage() {
                 </div>
 
                 {/* Floating Element 1: Dark Information Card (Top-Right) */}
-                <div className="absolute top-0 right-0 sm:top-2 sm:right-3 z-20 rounded-lg bg-brand-950 p-2 sm:p-4 text-white shadow-xl border border-white/10 min-w-[100px] sm:min-w-[150px]">
+                <div className="animate-float-slow absolute top-0 right-0 sm:top-2 sm:right-3 z-20 rounded-lg bg-brand-950 p-2 sm:p-4 text-white shadow-xl border border-white/10 min-w-[100px] sm:min-w-[150px]">
                   <div className="text-[7.5px] sm:text-[11px] font-medium uppercase tracking-wider text-white/60">
                     Industry Legacy
                   </div>
@@ -122,7 +124,7 @@ export default function HomePage() {
                 </div>
 
                 {/* Floating Element 2: Horizontal Process Capabilities Badge (Bottom-Left) */}
-                <div className="absolute bottom-0 left-0 sm:top-[50%] sm:left-4 sm:bottom-auto z-20 flex items-center gap-1.5 sm:gap-3 rounded-lg border border-line bg-white/95 px-2 sm:px-3.5 py-1.5 sm:py-2.5 shadow-lg backdrop-blur-sm">
+                <div className="animate-float-delayed absolute bottom-0 left-0 sm:top-[50%] sm:left-4 sm:bottom-auto z-20 flex items-center gap-1.5 sm:gap-3 rounded-lg border border-line bg-white/95 px-2 sm:px-3.5 py-1.5 sm:py-2.5 shadow-lg backdrop-blur-sm">
                   <div className="flex size-5.5 sm:size-8 shrink-0 items-center justify-center rounded-md bg-brand-50 border border-brand-100 text-brand-700 shadow-xs">
                     <Layers className="size-3 sm:size-4" strokeWidth={2} />
                   </div>
@@ -137,7 +139,7 @@ export default function HomePage() {
                 </div>
 
                 {/* Floating Element 3: Circular Seal (Bottom-Right) */}
-                <div className="absolute bottom-0 right-0 sm:right-4 sm:-bottom-2 z-20 flex size-12.5 sm:size-22 flex-col items-center justify-center rounded-full border-2 sm:border-4 border-white bg-brand-800 p-0.5 sm:p-2 text-center text-white shadow-xl">
+                <div className="animate-float-slow absolute bottom-0 right-0 sm:right-4 sm:-bottom-2 z-20 flex size-12.5 sm:size-22 flex-col items-center justify-center rounded-full border-2 sm:border-4 border-white bg-brand-800 p-0.5 sm:p-2 text-center text-white shadow-xl">
                   <span className="text-[7.5px] sm:text-[11px] font-bold leading-tight">Domestic</span>
                   <span className="text-[7.5px] sm:text-[11px] font-bold leading-tight">&amp; Global</span>
                   <span className="mt-0.5 text-[6px] sm:text-[8.5px] font-semibold uppercase tracking-wider text-emerald-300">Markets</span>
@@ -188,23 +190,32 @@ export default function HomePage() {
 
       {/* Trust band */}
       <section aria-label="Company at a glance" className="bg-brand-900 text-white">
-        <div className="container-page grid grid-cols-1 divide-y divide-white/15 py-2 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {[
-            ["Since 1975", "Built on fertilizer manufacturing experience"],
-            ["50+ Years", "Of fertilizer industry experience"],
-            ["Domestic · Pan-India · International", "Markets we serve"],
-          ].map(([big, small]) => (
-            <div key={big} className="px-4 py-5 text-center sm:py-6">
-              <p className="text-[20px] font-bold tracking-tight sm:text-[22px]">{big}</p>
-              <p className="mt-1 text-[12.5px] text-white/75">{small}</p>
+        <Reveal>
+          <div className="container-page grid grid-cols-1 divide-y divide-white/15 py-2 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div className="px-4 py-5 text-center sm:py-6">
+              <p className="text-[20px] font-bold tracking-tight sm:text-[22px]">
+                Since <CountUp start={1950} end={1975} duration={1000} />
+              </p>
+              <p className="mt-1 text-[12.5px] text-white/75">Built on fertilizer manufacturing experience</p>
             </div>
-          ))}
-        </div>
+            <div className="px-4 py-5 text-center sm:py-6">
+              <p className="text-[20px] font-bold tracking-tight sm:text-[22px]">
+                <CountUp start={0} end={50} duration={1000} suffix="+ Years" />
+              </p>
+              <p className="mt-1 text-[12.5px] text-white/75">Of fertilizer industry experience</p>
+            </div>
+            <div className="px-4 py-5 text-center sm:py-6">
+              <p className="text-[20px] font-bold tracking-tight sm:text-[22px]">Domestic · Pan-India · International</p>
+              <p className="mt-1 text-[12.5px] text-white/75">Markets we serve</p>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* About */}
       <section className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-20 bg-white">
-        <div className="container-page grid items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-14">
+        <Reveal>
+          <div className="container-page grid items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
             <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
               About Our Company
@@ -242,13 +253,15 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* Key Highlights */}
       <section className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-18 border-t border-line bg-brand-50/50">
-        <div className="container-page">
+        <Reveal>
+          <div className="container-page">
           <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">Key Highlights</h2>
-          <ul className="mt-7 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="stagger-grid mt-7 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {KEY_HIGHLIGHTS.map((item) => (
               <li key={item} className="card-soft flex items-start gap-3 p-4 text-[14.5px] font-medium leading-snug text-ink">
                 <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full bg-brand-600" />
@@ -257,13 +270,15 @@ export default function HomePage() {
             ))}
           </ul>
         </div>
+        </Reveal>
       </section>
 
       {/* Product Range */}
       <section className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-20 border-t border-line bg-[#fbfdfb]">
         <ShapeFieldWave className="absolute right-4 top-2 -z-10 hidden text-brand-600/[0.14] lg:block" size={290} />
         <ShapeBioClover className="absolute -left-10 -bottom-10 -z-10 hidden text-brand-600/[0.10] sm:block" size={220} />
-        <div className="container-page">
+        <Reveal>
+          <div className="container-page">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
@@ -281,9 +296,9 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <ul className="mt-7 sm:mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-3 sm:gap-5">
+          <ul className="stagger-grid mt-7 sm:mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-3 sm:gap-5">
             {PRODUCT_CATEGORIES.map((cat) => (
-              <li key={cat.name} className="card-soft group overflow-hidden transition-shadow hover:shadow-md">
+              <li key={cat.name} className="card-soft group overflow-hidden">
                 <Link href={cat.href} className="flex h-full flex-col">
                   <div className="relative aspect-[4/3] overflow-hidden bg-brand-50/40">
                     <Image
@@ -291,11 +306,11 @@ export default function HomePage() {
                       alt={cat.name}
                       fill
                       sizes="(min-width: 1024px) 32vw, (min-width: 640px) 32vw, 100vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                   </div>
                   <div className="p-3.5 sm:p-4 text-center">
-                    <h3 className="text-[15px] font-semibold text-ink group-hover:text-brand-700">
+                    <h3 className="text-[15px] font-semibold text-ink transition-colors group-hover:text-brand-700">
                       {cat.name}
                     </h3>
                   </div>
@@ -304,11 +319,13 @@ export default function HomePage() {
             ))}
           </ul>
         </div>
+        </Reveal>
       </section>
 
       {/* Manufacturing */}
       <section className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-20 border-t border-line bg-brand-50/50">
-        <div className="container-page grid items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-14">
+        <Reveal>
+          <div className="container-page grid items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
             <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
               Manufacturing &amp; Unit II
@@ -323,7 +340,7 @@ export default function HomePage() {
           </div>
           <div className="relative">
             {/* Shapes Gallery technical precision pair framing equipment */}
-            <ShapeLabCompass className="absolute -left-8 -top-8 -z-10 hidden text-brand-600/[0.22] sm:block" size={190} />
+            <ShapeLabCompass className="animate-drift-slow absolute -left-8 -top-8 -z-10 hidden text-brand-600/[0.22] sm:block" size={190} />
             <ShapeCrystalOctagon className="absolute -bottom-8 -right-8 -z-10 text-brand-500/[0.18]" size={210} />
             <div className="relative z-10 aspect-[16/10] overflow-hidden rounded-md border border-line shadow-sm">
               <Image
@@ -336,12 +353,14 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* Domestic & International Business */}
       <section className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-18 border-t border-line bg-white">
         <ShapeCrystalOctagon className="absolute right-12 top-1/2 -z-10 hidden -translate-y-1/2 text-brand-600/[0.18] md:block" size={240} />
-        <div className="container-page flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+        <Reveal>
+          <div className="container-page flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div className="max-w-[680px]">
             <h2 className="text-[22px] font-semibold text-brand-800 sm:text-[26px] lg:text-[28px]">
               Serving Agricultural Markets in India and Abroad
@@ -355,6 +374,7 @@ export default function HomePage() {
             Domestic &amp; International Business
           </Button>
         </div>
+        </Reveal>
       </section>
 
       {/* Final CTA */}
@@ -378,19 +398,21 @@ export default function HomePage() {
         </div>
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-brand-950/40" />
 
-        <div className="container-page flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-[620px]">
-            <h2 className="text-[26px] font-semibold leading-tight sm:text-[32px] lg:text-[34px]">
-              Building Long-Term Business Partnerships
-            </h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-white/90">
-              We welcome enquiries from distributors, dealers, agricultural companies, importers and business partners.
-            </p>
+        <Reveal>
+          <div className="container-page flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-[620px]">
+              <h2 className="text-[26px] font-semibold leading-tight sm:text-[32px] lg:text-[34px]">
+                Building Long-Term Business Partnerships
+              </h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-white/90">
+                We welcome enquiries from distributors, dealers, agricultural companies, importers and business partners.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Button href="/contact#enquiry">Send an Enquiry</Button>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Button href="/contact#enquiry">Send an Enquiry</Button>
-          </div>
-        </div>
+        </Reveal>
       </section>
     </>
   );
