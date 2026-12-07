@@ -1,8 +1,9 @@
 "use client";
 
+import { InViewIcon } from "@/components/ui/InViewIcon";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { AlertCircle, CheckCircle2, ChevronDown, Loader2, Send } from "lucide-react";
+import { ChevronDown, Loader2, Send } from "@/components/ui/icons";
 import { INQUIRY_TYPES, SITE } from "@/constants/site";
 
 export { INQUIRY_TYPES };
@@ -10,7 +11,7 @@ export { INQUIRY_TYPES };
 const MAX_MESSAGE = 500;
 
 const fieldCls =
-  "h-11 w-full rounded-[4px] border border-line bg-white px-3.5 text-[13.5px] text-ink placeholder:text-muted/70 transition-colors focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20";
+  "h-11 w-full rounded-[4px] border border-line bg-white px-3.5 text-[13.5px] text-ink placeholder:text-muted/75 transition-colors focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20";
 const labelCls = "mb-1.5 block text-[12.5px] font-medium text-ink";
 
 interface EnquiryFormProps {
@@ -95,7 +96,7 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
       onSubmit={handleSubmit}
       noValidate
       aria-labelledby="enquiry-title"
-      className="rounded-md border border-line bg-white p-6 text-ink shadow-[0_12px_36px_rgba(0,0,0,0.2)] sm:p-7"
+      className="rounded-md border border-line bg-white p-6 text-ink sm:p-7"
     >
       <h2 id="enquiry-title" className="text-[22px] font-semibold leading-tight text-ink sm:text-[24px]">
         Send Us a Query
@@ -120,9 +121,9 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
             }}
             aria-invalid={Boolean(errors.name)}
             placeholder="Enter your name"
-            className={`${fieldCls} ${errors.name ? "border-red-500 focus:border-red-500 focus:ring-red-500/20" : ""}`}
+            className={`${fieldCls} ${errors.name ? "!border-ink ring-1 ring-ink" : ""}`}
           />
-          {errors.name && <p className="mt-1 text-[11.5px] text-red-600">{errors.name}</p>}
+          {errors.name && <p className="mt-1 text-[11.5px] font-semibold text-ink">{errors.name}</p>}
         </div>
 
         <div>
@@ -158,9 +159,9 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
             }}
             aria-invalid={Boolean(errors.email)}
             placeholder="Enter your email"
-            className={`${fieldCls} ${errors.email ? "border-red-500 focus:border-red-500 focus:ring-red-500/20" : ""}`}
+            className={`${fieldCls} ${errors.email ? "!border-ink ring-1 ring-ink" : ""}`}
           />
-          {errors.email && <p className="mt-1 text-[11.5px] text-red-600">{errors.email}</p>}
+          {errors.email && <p className="mt-1 text-[11.5px] font-semibold text-ink">{errors.email}</p>}
         </div>
 
         <div>
@@ -180,9 +181,9 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
             }}
             aria-invalid={Boolean(errors.phone)}
             placeholder="Enter your phone number"
-            className={`${fieldCls} ${errors.phone ? "border-red-500 focus:border-red-500 focus:ring-red-500/20" : ""}`}
+            className={`${fieldCls} ${errors.phone ? "!border-ink ring-1 ring-ink" : ""}`}
           />
-          {errors.phone && <p className="mt-1 text-[11.5px] text-red-600">{errors.phone}</p>}
+          {errors.phone && <p className="mt-1 text-[11.5px] font-semibold text-ink">{errors.phone}</p>}
         </div>
 
         <div>
@@ -205,7 +206,7 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
           <label htmlFor="inquiryType" className={labelCls}>
             Enquiry Type <span aria-hidden className="text-brand-700">*</span>
           </label>
-          <div className="relative">
+          <div data-icon-trigger className="relative">
             <select
               id="inquiryType"
               name="inquiryType"
@@ -214,7 +215,7 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
               onChange={(e) => setInquiryType(e.target.value)}
               aria-invalid={Boolean(errors.inquiryType)}
               className={`${fieldCls} appearance-none pr-9 ${inquiryType ? "text-ink" : "text-muted"} ${
-                errors.inquiryType ? "border-red-500 focus:border-red-500 focus:ring-red-500/20" : ""
+                errors.inquiryType ? "!border-ink ring-1 ring-ink" : ""
               }`}
             >
               <option value="" disabled>
@@ -228,7 +229,7 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
             </select>
             <ChevronDown aria-hidden className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
           </div>
-          {errors.inquiryType && <p className="mt-1 text-[11.5px] text-red-600">{errors.inquiryType}</p>}
+          {errors.inquiryType && <p className="mt-1 text-[11.5px] font-semibold text-ink">{errors.inquiryType}</p>}
         </div>
 
         <div className="sm:col-span-2">
@@ -254,10 +255,10 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
             aria-invalid={Boolean(errors.message)}
             placeholder="Tell us how we can help you…"
             className={`${fieldCls} h-auto resize-y py-2.5 ${
-              errors.message ? "border-red-500 focus:border-red-500 focus:ring-red-500/20" : ""
+              errors.message ? "!border-ink ring-1 ring-ink" : ""
             }`}
           />
-          {errors.message && <p className="mt-1 text-[11.5px] text-red-600">{errors.message}</p>}
+          {errors.message && <p className="mt-1 text-[11.5px] font-semibold text-ink">{errors.message}</p>}
         </div>
       </div>
 
@@ -274,19 +275,19 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
           />
           <span>
             I agree to the{" "}
-            <Link href="/terms" className="font-medium text-brand-600 underline hover:text-brand-800">
+            <Link href="/terms" className="font-medium text-brand-600 underline hover:text-ink">
               Terms &amp; Conditions
             </Link>{" "}
             and{" "}
-            <Link href="/privacy-policy" className="font-medium text-brand-600 underline hover:text-brand-800">
+            <Link href="/privacy-policy" className="font-medium text-brand-600 underline hover:text-ink">
               Privacy Policy
             </Link>
             .
           </span>
         </label>
         {errors.agreed && (
-          <p className="mt-1.5 flex items-center gap-1.5 text-[11.5px] text-red-600">
-            <AlertCircle aria-hidden className="size-3.5 shrink-0" />
+          <p className="mt-1.5 flex items-center gap-1.5 text-[11.5px] font-semibold text-ink">
+            <InViewIcon name="alert" aria-hidden className="size-3.5 shrink-0" />
             {errors.agreed}
           </p>
         )}
@@ -295,11 +296,11 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-brand-600 px-6 text-sm font-medium text-white transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+        className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-brand-600 px-6 text-sm font-medium text-white transition-colors hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
       >
         {status === "submitting" ? (
           <>
-            <Loader2 aria-hidden className="size-4 animate-spin" />
+            <Loader2 aria-hidden animated={false} className="size-4 animate-spin" />
             Opening Email…
           </>
         ) : (
@@ -315,7 +316,7 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
           role="status"
           className="mt-4 flex items-start gap-2 rounded-md border border-brand-100 bg-brand-50/70 p-3 text-[12.5px] leading-snug text-brand-800"
         >
-          <CheckCircle2 aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-600" />
+          <InViewIcon name="check" aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-600" />
           <span>Your email app should now open with this enquiry pre-filled. Please press send there to complete it.</span>
         </p>
       )}

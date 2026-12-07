@@ -1,11 +1,10 @@
+import { InViewIcon } from "@/components/ui/InViewIcon";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { CheckCircle2 } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { ShapeOrbitalRings, ShapeArchGateway, ShapeDualQuadrant } from "@/components/ui/ShapesGallery";
 
 export const metadata: Metadata = {
   title: "Domestic & International Business",
@@ -44,8 +43,8 @@ function CheckList({ items }: { items: string[] }) {
   return (
     <ul className="stagger-grid mt-5 grid gap-2.5 sm:grid-cols-2">
       {items.map((i) => (
-        <li key={i} className="card-soft flex items-start gap-3 p-4 text-[14px] leading-snug text-ink">
-          <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4.5 shrink-0 text-brand-600" strokeWidth={1.6} />
+        <li key={i} data-icon-trigger className="card-soft flex items-start gap-3 p-4 text-[14px] leading-snug text-ink">
+          <InViewIcon name="check" aria-hidden="true" className="mt-0.5 size-4.5 shrink-0 text-brand-600" strokeWidth={1.6} />
           <span>{i}</span>
         </li>
       ))}
@@ -100,9 +99,7 @@ export default function InternationalBusinessPage() {
           </div>
 
           <div className="relative">
-            <ShapeOrbitalRings className="absolute -bottom-10 -right-10 -z-10 text-brand-600/[0.20]" size={280} />
-            <ShapeArchGateway className="absolute -left-6 -top-6 -z-10 hidden text-brand-600/[0.16] sm:block" size={150} />
-            <div className="relative z-10 aspect-[16/10] overflow-hidden rounded-md border border-line shadow-sm">
+            <div className="art-frame aspect-[16/10]">
               <Image
                 src="/images/hand-plant.jpg"
                 alt="Hands holding a young plant"
@@ -117,8 +114,7 @@ export default function InternationalBusinessPage() {
       </section>
 
       {/* International */}
-      <section id="international" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50/40">
-        <ShapeDualQuadrant className="absolute right-4 top-2 -z-10 hidden text-brand-600/[0.12] lg:block" size={280} />
+      <section id="international" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50">
         <Reveal>
           <div className="container-page max-w-[960px]">
           <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
@@ -168,7 +164,7 @@ export default function InternationalBusinessPage() {
       </section>
 
       {/* Opportunities */}
-      <section id="opportunities" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50/40">
+      <section id="opportunities" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50">
         <Reveal>
           <div className="container-page max-w-[960px]">
           <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
@@ -186,8 +182,6 @@ export default function InternationalBusinessPage() {
       <CtaBand
         title="Building Long-Term Business Partnerships"
         text="We welcome enquiries from dealers, distributors, agricultural companies, institutional buyers, importers and business partners in India and overseas. Our objective is to build lasting business relationships through manufacturing experience, product development, flexible sourcing and customer-focused service."
-        primary={{ label: "Send an Enquiry", href: "/contact#enquiry" }}
-        image="/images/market-africa.jpg"
       />
     </>
   );

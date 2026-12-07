@@ -38,8 +38,6 @@ export default function ProductsPage() {
         className="mt-8"
         title="Developing Products. Building Partnerships."
         text="We are committed to expanding our product portfolio, strengthening manufacturing capabilities and building long-term business relationships with customers in India and international markets."
-        primary={{ label: "Enquire Now", href: "/contact#enquiry" }}
-        image="/images/sugarcane-plant.jpg"
       />
     </>
   );

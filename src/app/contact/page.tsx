@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { ArrowRight, Globe, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Globe, Mail, MapPin, Phone } from "@/components/ui/icons";
 import { ContactHero } from "@/components/sections/ContactHero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Eyebrow, SectionTitle } from "@/components/ui/SectionTitle";
 import { Reveal } from "@/components/ui/Reveal";
-import { ShapeOrganicPebble, ShapeQuarterCurve } from "@/components/ui/ShapesGallery";
 import { INQUIRY_TYPES, SITE } from "@/constants/site";
 
 export const metadata: Metadata = {
@@ -24,7 +23,6 @@ export default function ContactPage() {
       {/* Contact Information */}
       <Reveal>
       <section className="relative isolate overflow-hidden container-page mt-14 grid items-start gap-8 lg:grid-cols-[0.85fr_2fr]">
-        <ShapeOrganicPebble className="absolute -left-8 -top-8 -z-10 text-brand-600/[0.15]" size={240} />
         <div>
           <Eyebrow>Contact Us</Eyebrow>
           <SectionTitle className="mt-1">{SITE.name}</SectionTitle>
@@ -35,7 +33,7 @@ export default function ContactPage() {
         </div>
 
         <ul className="stagger-grid grid gap-4 sm:grid-cols-2">
-          <li className="card-soft flex h-full flex-col bg-[#f8faf8] p-6">
+          <li data-icon-trigger className="card-soft flex h-full flex-col bg-brand-50 p-6">
             <span className="flex size-10 items-center justify-center rounded-md bg-brand-50 text-brand-600">
               <MapPin aria-hidden className="size-5" strokeWidth={1.6} />
             </span>
@@ -43,7 +41,7 @@ export default function ContactPage() {
             <p className="mt-2 text-[13.5px] text-muted">{SITE.addressOneLine}</p>
           </li>
 
-          <li className="card-soft flex h-full flex-col bg-[#f8faf8] p-6">
+          <li data-icon-trigger className="card-soft flex h-full flex-col bg-brand-50 p-6">
             <span className="flex size-10 items-center justify-center rounded-md bg-brand-50 text-brand-600">
               <Phone aria-hidden className="size-5" strokeWidth={1.6} />
             </span>
@@ -55,7 +53,7 @@ export default function ContactPage() {
             </p>
           </li>
 
-          <li className="card-soft flex h-full flex-col bg-[#f8faf8] p-6">
+          <li data-icon-trigger className="card-soft flex h-full flex-col bg-brand-50 p-6">
             <span className="flex size-10 items-center justify-center rounded-md bg-brand-50 text-brand-600">
               <Mail aria-hidden className="size-5" strokeWidth={1.6} />
             </span>
@@ -67,7 +65,7 @@ export default function ContactPage() {
             </p>
           </li>
 
-          <li className="card-soft flex h-full flex-col bg-[#f8faf8] p-6">
+          <li data-icon-trigger className="card-soft flex h-full flex-col bg-brand-50 p-6">
             <span className="flex size-10 items-center justify-center rounded-md bg-brand-50 text-brand-600">
               <Globe aria-hidden className="size-5" strokeWidth={1.6} />
             </span>
@@ -90,17 +88,16 @@ export default function ContactPage() {
       {/* Location & Google Map */}
       <Reveal>
       <section className="container-page mt-10 grid gap-6 lg:grid-cols-[1fr_1.45fr]">
-        <div className="relative isolate overflow-hidden flex flex-col justify-between rounded-md bg-brand-900 p-7 text-white sm:p-8">
-          <ShapeQuarterCurve className="absolute -right-10 -top-10 -z-10 text-white/[0.08]" size={220} />
+        <div className="relative isolate overflow-hidden flex flex-col justify-between rounded-md bg-brand-600 p-7 text-white sm:p-8">
           <div>
-            <div className="flex items-start gap-3.5">
-              <MapPin aria-hidden className="mt-0.5 size-6 shrink-0 text-brand-400" strokeWidth={1.6} />
+            <div data-icon-trigger className="flex items-start gap-3.5">
+              <MapPin aria-hidden className="mt-0.5 size-6 shrink-0 text-white" strokeWidth={1.6} />
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-400">Location</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white">Location</p>
                 <h2 className="mt-1 text-[18px] font-semibold leading-snug">{SITE.unitName}</h2>
               </div>
             </div>
-            <address className="mt-4 pl-9 text-[14.5px] not-italic leading-[1.65] text-white/90">
+            <address className="mt-4 pl-9 text-[14.5px] not-italic leading-[1.65] text-white">
               {SITE.address.map((l) => (
                 <span key={l} className="block">
                   {l}
@@ -113,7 +110,7 @@ export default function ContactPage() {
               href={mapsDirections}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center gap-2 rounded-[4px] border border-white/40 bg-brand-800 px-5 text-[13.5px] font-medium text-white transition-colors hover:bg-brand-700"
+              className="inline-flex h-10 items-center gap-2 rounded-[4px] border border-white bg-white px-5 text-[13.5px] font-medium text-brand-600 transition-colors hover:bg-brand-50"
             >
               Get Directions <ArrowRight aria-hidden className="size-4" />
             </a>
@@ -153,8 +150,7 @@ export default function ContactPage() {
       <CtaBand
         title="Let’s Connect"
         text="We welcome enquiries from distributors, dealers, agricultural companies, importers and business partners."
-        primary={{ label: "Start a Conversation", href: "#enquiry" }}
-        image="/images/contact-export.jpg"
+        button={{ label: "Start a Conversation", href: "#enquiry" }}
       />
     </>
   );

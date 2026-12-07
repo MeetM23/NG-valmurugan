@@ -1,10 +1,10 @@
 "use client";
 
+import { InViewIcon } from "@/components/ui/InViewIcon";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { BotanicalLeafArc } from "@/components/ui/DecorativeShapes";
+import { ArrowRight } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 
 const TABS = [
@@ -38,23 +38,22 @@ function CategorySection({
   return (
     <section
       id={id}
-      className={`relative isolate overflow-hidden scroll-mt-[132px] border-t border-line py-12 lg:py-14 ${shaded ? "bg-[#f7f9f7]" : "bg-white"}`}
+      className={`relative isolate overflow-hidden scroll-mt-[132px] border-t border-line py-12 lg:py-14 ${shaded ? "bg-brand-50" : "bg-white"}`}
     >
       <div className="container-page grid gap-8 lg:grid-cols-[290px_1fr] lg:items-start">
         <div className="relative lg:sticky lg:top-[140px]">
-          <BotanicalLeafArc className="absolute -left-8 -top-8 -z-10 hidden text-brand-600/[0.14] lg:block" size={160} />
           <span aria-hidden className="block h-[2px] w-8 bg-brand-600" />
           <h2 className="mt-3 text-[22px] font-semibold leading-snug text-ink">{title}</h2>
           <p className="mt-2.5 text-[14px] leading-[1.65] text-muted">{description}</p>
           {benefit && (
-            <p className="mt-3.5 flex items-start gap-2 text-[13px] font-medium leading-snug text-brand-800">
-              <CheckCircle2 aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-600" />
+            <p data-icon-trigger className="mt-3.5 flex items-start gap-2 text-[13px] font-medium leading-snug text-brand-800">
+              <InViewIcon name="check" aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-600" />
               <span>{benefit}</span>
             </p>
           )}
           <Link
             href="/contact#enquiry"
-            className="mt-5 inline-flex h-10 items-center gap-2 rounded-[4px] bg-brand-600 px-4 text-[13px] font-medium text-white transition-colors hover:bg-brand-700"
+            className="mt-5 inline-flex h-10 items-center gap-2 rounded-[4px] bg-brand-600 px-4 text-[13px] font-medium text-white transition-colors hover:bg-brand-800"
           >
             {cta}
             <ArrowRight aria-hidden className="size-4" />
@@ -94,8 +93,8 @@ function GroupCard({ title, note, items, img }: Group) {
         {note && <p className="mt-1 text-[12.5px] leading-snug text-muted">{note}</p>}
         <ul className="mt-3 space-y-1.5 text-[13px] text-muted">
           {items.map((i) => (
-            <li key={i} className="flex items-start gap-2">
-              <CheckCircle2 aria-hidden className="mt-0.5 size-3.5 shrink-0 text-brand-600" />
+            <li key={i} data-icon-trigger className="flex items-start gap-2">
+              <InViewIcon name="check" aria-hidden className="mt-0.5 size-3.5 shrink-0 text-brand-600" />
               <span>{i}</span>
             </li>
           ))}
@@ -228,7 +227,7 @@ export function ProductCatalog() {
       {/* Sticky single-row category navigation */}
       <nav
         aria-label="Product categories"
-        className="sticky top-[72px] z-30 border-b border-line bg-white/95 backdrop-blur-sm"
+        className="sticky top-[72px] z-30 border-b border-line bg-white"
       >
         <div className="container-page">
           <div className="no-scrollbar flex items-center gap-2 overflow-x-auto py-3">
@@ -291,8 +290,8 @@ export function ProductCatalog() {
           <h3 className="text-[15px] font-semibold text-ink">Our Capabilities Include</h3>
           <ul className="mt-4 grid gap-2.5 text-[13.5px] text-muted sm:grid-cols-2">
             {SPECIALTY_CAPABILITIES.map((c) => (
-              <li key={c} className="flex items-start gap-2.5">
-                <CheckCircle2 aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-600" />
+              <li key={c} data-icon-trigger className="flex items-start gap-2.5">
+                <InViewIcon name="check" aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-600" />
                 <span>{c}</span>
               </li>
             ))}

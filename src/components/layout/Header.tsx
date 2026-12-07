@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "@/components/ui/icons";
 import { Logo } from "@/components/layout/Logo";
 import { NAV_GROUPS } from "@/constants/site";
 import type { NavGroup } from "@/types";
@@ -96,8 +96,8 @@ export function Header() {
     <header
       className={`sticky top-0 z-40 border-b transition-all duration-300 ${
         scrolled
-          ? "border-line/90 bg-white/95 shadow-[0_6px_24px_rgba(2,42,32,0.08)] backdrop-blur-md"
-          : "border-line bg-white shadow-[0_1px_6px_rgba(2,42,32,0.04)]"
+          ? "border-line bg-white"
+          : "border-line bg-white"
       }`}
     >
       <div className="container-page flex h-[72px] items-center justify-between gap-4">
@@ -170,7 +170,7 @@ export function Header() {
                     <ul
                       role="menu"
                       aria-label={`${item.label} submenu`}
-                      className="min-w-[205px] rounded-md border border-line bg-white p-1.5 shadow-[0_8px_24px_rgba(2,42,32,0.08)]"
+                      className="min-w-[205px] rounded-md border border-line bg-white p-1.5"
                     >
                       {item.children.map((child) => {
                         const childActive = isActive(child.href);
@@ -201,7 +201,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact#enquiry"
-            className="hidden h-10 items-center gap-2 whitespace-nowrap rounded-[4px] bg-brand-600 px-5 text-[13.5px] font-medium text-white transition-colors hover:bg-brand-700 sm:inline-flex"
+            className="hidden h-10 items-center gap-2 whitespace-nowrap rounded-[4px] bg-brand-600 px-5 text-[13.5px] font-medium text-white transition-colors hover:bg-brand-800 sm:inline-flex"
           >
             Enquire Now
             <ArrowRight aria-hidden className="size-4" />
@@ -224,6 +224,7 @@ export function Header() {
                 strokeWidth={2.25}
               />
               <X
+                play={mobileOpen}
                 className={`absolute inset-0 size-6 text-brand-950 transition-all duration-200 ease-in-out ${
                   mobileOpen ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-75 pointer-events-none"
                 }`}
@@ -238,7 +239,7 @@ export function Header() {
       <div
         id="mobile-nav"
         aria-hidden={!mobileOpen}
-        className={`absolute left-0 right-0 top-full z-50 h-[calc(100dvh-100%)] overflow-y-auto border-t border-line bg-white shadow-xl transition-all duration-250 ease-out xl:hidden ${
+        className={`absolute left-0 right-0 top-full z-50 h-[calc(100dvh-100%)] overflow-y-auto border-t border-line bg-white transition-all duration-250 ease-out xl:hidden ${
           mobileOpen ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
         }`}
       >
@@ -276,7 +277,7 @@ export function Header() {
                               href={child.href}
                               onClick={() => setMobileOpenedOn(null)}
                               className={`flex min-h-[42px] items-center rounded-md px-3 py-2 text-[14px] transition-colors hover:bg-white hover:text-brand-700 ${
-                                isActive(child.href) ? "bg-white font-semibold text-brand-700 shadow-xs" : "text-ink/90"
+                                isActive(child.href) ? "bg-white font-semibold text-brand-700" : "text-ink/90"
                               }`}
                             >
                               {child.label}
@@ -310,7 +311,7 @@ export function Header() {
             <Link
               href="/contact#enquiry"
               onClick={() => setMobileOpenedOn(null)}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-brand-600 px-5 text-[14.5px] font-medium text-white shadow-sm transition-colors hover:bg-brand-700"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-brand-600 px-5 text-[14.5px] font-medium text-white transition-colors hover:bg-brand-800"
             >
               Enquire Now
               <ArrowRight aria-hidden className="size-4" />

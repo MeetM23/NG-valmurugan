@@ -2,9 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Factory, FlaskConical, Globe, Handshake, Leaf, Package } from "lucide-react";
+import { Factory, FlaskConical, Globe, Handshake, Leaf, Package } from "@/components/ui/icons";
 import { EnquiryForm, INQUIRY_TYPES } from "@/components/sections/EnquiryForm";
-import { ShapeHeroPlant, ShapeOrbitalRings } from "@/components/ui/ShapesGallery";
 
 const TOPICS = [
   { icon: Leaf, label: INQUIRY_TYPES[0] },
@@ -19,7 +18,7 @@ export function ContactHero() {
   const [selectedType, setSelectedType] = useState<string>("");
 
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-br from-brand-950 via-brand-900 to-brand-950 text-white">
+    <section className="relative isolate overflow-hidden border-b border-line bg-brand-50 text-ink">
       <div aria-hidden className="absolute inset-0 -z-10">
         <Image
           src="/images/hero-plant-contact.jpg"
@@ -27,26 +26,22 @@ export function ContactHero() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center opacity-20 animate-ken-burns"
+          className="object-cover object-center opacity-10"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-950/95 via-brand-950/80 to-brand-950/70" />
       </div>
 
       <div className="container-page relative grid items-start gap-10 py-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:py-16">
         <div className="relative animate-fade-up">
-          {/* Shapes Gallery shapes behind contact intro */}
-          <ShapeHeroPlant className="absolute -left-16 -top-16 -z-10 text-white/[0.08]" size={340} />
-          <ShapeOrbitalRings className="absolute -bottom-8 right-2 -z-10 hidden text-brand-400/[0.14] sm:block" size={220} />
 
-          <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-brand-400">Contact Us</p>
+          <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-brand-600">Contact Us</p>
           <h1 className="mt-2.5 text-[36px] font-semibold leading-[1.1] sm:text-[42px] lg:text-[46px]">
             Let’s Connect
           </h1>
-          <p className="mt-4 max-w-[440px] text-[15px] leading-[1.65] text-white/85">
+          <p className="mt-4 max-w-[440px] text-[15px] leading-[1.65] text-ink">
             We welcome enquiries from fertilizer distributors, dealers, agricultural companies, importers, institutional buyers and business partners interested in our products and manufacturing capabilities.
           </p>
 
-          <p className="mt-7 text-[12px] font-medium uppercase tracking-wider text-white/70">
+          <p className="mt-7 text-[12px] font-medium uppercase tracking-wider text-ink">
             Business Enquiries
           </p>
           <ul className="mt-3 grid max-w-[520px] grid-cols-2 gap-3 animate-fade-up-2">
@@ -63,11 +58,11 @@ export function ContactHero() {
                     aria-pressed={active}
                     className={`flex w-full items-center gap-3 rounded-md border px-3.5 py-3 text-left text-[12.5px] font-medium leading-tight transition-colors ${
                       active
-                        ? "border-brand-400 bg-brand-800/80 text-white"
-                        : "border-white/15 bg-white/5 text-white/90 hover:border-white/35 hover:bg-white/10"
+                        ? "border-brand-600 bg-brand-600 text-white"
+                        : "border-line bg-white text-ink hover:border-brand-600"
                     }`}
                   >
-                    <Icon aria-hidden className="size-4 shrink-0 text-brand-400" strokeWidth={1.6} />
+                    <Icon aria-hidden play={active} className={`size-4 shrink-0 ${active ? "text-white" : "text-brand-600"}`} strokeWidth={1.6} />
                     <span>{label}</span>
                   </button>
                 </li>

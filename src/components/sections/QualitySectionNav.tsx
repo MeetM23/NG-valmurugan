@@ -40,7 +40,7 @@ export function QualitySectionNav() {
   return (
     <nav
       aria-label="Quality page sections"
-      className="sticky top-[72px] z-20 mt-6 border-y border-line bg-[#f8faf8]/95 backdrop-blur-sm"
+      className="sticky top-[72px] z-20 mt-6 border-y border-line bg-white"
     >
       <div className="container-page">
         <div className="no-scrollbar flex items-center gap-6 overflow-x-auto py-3">

@@ -2,18 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Download as DownloadIcon } from "lucide-react";
+import { Download as DownloadIcon } from "@/components/ui/icons";
 import { downloadHref } from "@/constants/site";
 import type { Download } from "@/types";
 
 const TABS = ["All", "Company Information", "Product Brochures", "Technical Documents", "Certifications"] as const;
-
-const TONES: Record<Download["tone"], string> = {
-  green: "bg-brand-600",
-  blue: "bg-[#2563eb]",
-  red: "bg-[#dc2626]",
-  orange: "bg-[#f97316]",
-};
 
 export function DownloadsGrid({ docs }: { docs: Download[] }) {
   const [tab, setTab] = useState<(typeof TABS)[number]>("All");
@@ -48,7 +41,7 @@ export function DownloadsGrid({ docs }: { docs: Download[] }) {
             <li key={d.title} className="card-soft flex flex-col p-4">
               <span
                 aria-hidden
-                className={`flex h-9 w-8 items-end justify-center rounded-[3px] pb-1 text-[9px] font-bold text-white ${TONES[d.tone]}`}
+                className={`flex h-9 w-8 items-end justify-center rounded-[3px] pb-1 text-[9px] font-bold text-white bg-brand-600`}
               >
                 PDF
               </span>

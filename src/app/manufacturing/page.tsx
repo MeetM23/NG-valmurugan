@@ -1,11 +1,10 @@
+import { InViewIcon } from "@/components/ui/InViewIcon";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { CheckCircle2 } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { ShapeLabCompass, ShapeCrystalOctagon, ShapeOrbitalRings } from "@/components/ui/ShapesGallery";
 
 export const metadata: Metadata = {
   title: "Manufacturing",
@@ -74,8 +73,6 @@ export default function ManufacturingPage() {
 
       {/* Manufacturing Capabilities */}
       <section id="capabilities" className="relative isolate overflow-hidden section-padding bg-white">
-        <ShapeLabCompass className="absolute right-6 top-4 -z-10 hidden text-brand-600/[0.18] sm:block" size={260} />
-        <ShapeCrystalOctagon className="absolute -left-10 -bottom-10 -z-10 text-brand-500/[0.14]" size={220} />
         <Reveal>
           <div className="container-page">
           <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
@@ -84,8 +81,8 @@ export default function ManufacturingPage() {
 
           <ul className="stagger-grid mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {CAPABILITIES.map((c) => (
-              <li key={c} className="card-soft flex items-start gap-3 p-5">
-                <CheckCircle2 aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-brand-600" strokeWidth={1.6} />
+              <li key={c} data-icon-trigger className="card-soft flex items-start gap-3 p-5">
+                <InViewIcon name="check" aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-brand-600" strokeWidth={1.6} />
                 <span className="text-[14px] leading-relaxed text-ink">{c}</span>
               </li>
             ))}
@@ -114,8 +111,7 @@ export default function ManufacturingPage() {
       </section>
 
       {/* Raw Materials & Intermediate Sourcing */}
-      <section id="sourcing" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50/40">
-        <ShapeOrbitalRings className="absolute -left-12 -bottom-12 -z-10 text-brand-600/[0.12]" size={260} />
+      <section id="sourcing" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50">
         <Reveal>
           <div className="container-page max-w-[860px]">
           <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
@@ -154,7 +150,7 @@ export default function ManufacturingPage() {
 
           <ul className="stagger-grid mt-8 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {PRODUCT_CATEGORIES.map((c) => (
-              <li key={c} className="card-soft flex items-center gap-3 p-4 text-[14.5px] font-medium text-ink">
+              <li key={c} data-icon-trigger className="card-soft flex items-center gap-3 p-4 text-[14.5px] font-medium text-ink">
                 <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-brand-600" />
                 {c}
               </li>
@@ -165,7 +161,7 @@ export default function ManufacturingPage() {
       </section>
 
       {/* Our Manufacturing Approach */}
-      <section id="approach" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50/40">
+      <section id="approach" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50">
         <Reveal>
           <div className="container-page max-w-[860px]">
           <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
@@ -187,8 +183,6 @@ export default function ManufacturingPage() {
       <CtaBand
         title="Discuss Your Manufacturing Requirement"
         text="Contact us for customized formulations, private label manufacturing or contract manufacturing."
-        primary={{ label: "Contact Us", href: "/contact#enquiry" }}
-        image="/images/cta-manufacturing.jpg"
       />
     </>
   );

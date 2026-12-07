@@ -30,9 +30,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${poppins.variable} ${script.variable} h-full bg-brand-950`}
+      className={`${inter.variable} ${poppins.variable} ${script.variable} h-full bg-white`}
     >
-      <body className="flex min-h-full flex-col bg-brand-950 text-ink">
+      <body className="flex min-h-full flex-col bg-white text-ink">
         <TopBar />
         <Header />
         <main className="flex-1 bg-white">{children}</main>

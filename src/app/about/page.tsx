@@ -1,17 +1,10 @@
+import { InViewIcon } from "@/components/ui/InViewIcon";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Eye, Leaf, Target } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import {
-  ShapeBotanicalBloom,
-  ShapeLeafBlade,
-  ShapeFieldWave,
-  ShapeOrganicPebble,
-  ShapeRosetteBloom,
-} from "@/components/ui/ShapesGallery";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -72,10 +65,7 @@ export default function AboutPage() {
           </div>
 
           <div className="relative">
-            {/* Shapes Gallery botanical pair framing team photography */}
-            <ShapeBotanicalBloom className="absolute -bottom-10 -right-10 -z-10 text-brand-500/[0.22] sm:text-brand-600/[0.18]" size={270} />
-            <ShapeLeafBlade className="absolute -left-7 -top-7 -z-10 hidden text-brand-600/[0.20] sm:block" size={150} />
-            <div className="relative z-10 aspect-[16/10] overflow-hidden rounded-md border border-line shadow-sm">
+            <div className="art-frame aspect-[16/10]">
               <Image
                 src="/images/about-team.jpg"
                 alt="Velmurugan technical and management team in discussions"
@@ -90,8 +80,7 @@ export default function AboutPage() {
       </section>
 
       {/* Our Experience */}
-      <section id="journey" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50/40">
-        <ShapeFieldWave className="absolute right-4 top-2 -z-10 hidden text-brand-600/[0.14] lg:block" size={290} />
+      <section id="journey" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50">
         <Reveal>
           <div className="container-page">
           <div className="max-w-[760px]">
@@ -106,9 +95,9 @@ export default function AboutPage() {
 
           <ul className="stagger-grid mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {EXPERIENCE.map((text) => (
-              <li key={text} className="card-soft flex items-start gap-3 p-5">
+              <li key={text} data-icon-trigger className="card-soft flex items-start gap-3 p-5">
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-600">
-                  <Leaf aria-hidden="true" className="size-4" strokeWidth={1.6} />
+                  <InViewIcon name="leaf" aria-hidden="true" className="size-4" strokeWidth={1.6} />
                 </span>
                 <p className="text-[14px] leading-relaxed text-ink">{text}</p>
               </li>
@@ -120,8 +109,6 @@ export default function AboutPage() {
 
       {/* Vision & Mission */}
       <section id="values" className="relative isolate overflow-hidden section-padding border-t border-line bg-white">
-        <ShapeOrganicPebble className="absolute right-12 top-6 -z-10 hidden text-brand-600/[0.18] md:block" size={240} />
-        <ShapeRosetteBloom className="absolute -left-10 -bottom-10 -z-10 hidden text-brand-600/[0.12] sm:block" size={210} />
         <Reveal>
           <div className="container-page">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -134,9 +121,9 @@ export default function AboutPage() {
           </div>
 
           <div className="stagger-grid mt-8 grid gap-6 md:grid-cols-2">
-            <article className="card-soft p-6">
+            <article data-icon-trigger className="card-soft p-6">
               <h3 className="flex items-center gap-3 text-[18px] font-semibold text-brand-800">
-                <Eye aria-hidden="true" className="size-5 text-brand-600" strokeWidth={1.6} />
+                <InViewIcon name="eye" aria-hidden="true" className="size-5 text-brand-600" strokeWidth={1.6} />
                 Our Vision
               </h3>
               <p className="mt-3 text-[14.5px] leading-[1.65] text-muted">
@@ -145,9 +132,9 @@ export default function AboutPage() {
               </p>
             </article>
 
-            <article className="card-soft p-6">
+            <article data-icon-trigger className="card-soft p-6">
               <h3 className="flex items-center gap-3 text-[18px] font-semibold text-brand-800">
-                <Target aria-hidden="true" className="size-5 text-brand-600" strokeWidth={1.6} />
+                <InViewIcon name="target" aria-hidden="true" className="size-5 text-brand-600" strokeWidth={1.6} />
                 Our Mission
               </h3>
               <p className="mt-3 text-[14.5px] leading-[1.65] text-muted">
@@ -164,8 +151,6 @@ export default function AboutPage() {
       <CtaBand
         title="Let’s Connect"
         text="We welcome enquiries from distributors, dealers, agricultural companies, importers and business partners."
-        primary={{ label: "Enquire Now", href: "/contact#enquiry" }}
-        image="/images/cta-field-about.jpg"
       />
     </>
   );

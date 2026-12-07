@@ -1,7 +1,7 @@
-import type { LucideIcon } from "lucide-react";
+import type { PulsoIcon } from "pulsoicon-react";
 
 export interface FeatureItem {
-  icon: LucideIcon;
+  icon: PulsoIcon;
   /** Label lines as set in the reference; rendered on s
    * eparate lines. */
   lines: string[];
@@ -19,9 +19,10 @@ export function FeatureStrip({ items, layout = "inline", className = "" }: Featu
   const stacked = layout === "stacked";
   return (
     <div className={`container-page relative z-10 -mt-4 ${className}`}>
-      <ul className="grid grid-cols-2 gap-y-5 rounded-md border border-line bg-white py-5 shadow-[0_4px_14px_rgba(2,42,32,0.08)] lg:flex lg:gap-y-0">
+      <ul className="grid grid-cols-2 gap-y-5 rounded-md border border-line bg-white py-5 lg:flex lg:gap-y-0">
         {items.map(({ icon: Icon, lines }) => (
           <li
+            data-icon-trigger
             key={lines.join(" ")}
             className={`flex px-4 lg:flex-1 lg:border-l lg:border-line lg:first:border-l-0 ${
               stacked
