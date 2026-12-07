@@ -10,7 +10,7 @@ export interface HeroImage {
   src: string;
   alt: string;
   /** CSS object-position, e.g. "center 40%". */
-  position?: string;
+  position?: string; 
 }
 interface PageHeroProps {
   /** Current page name shown in the breadcrumb. */

@@ -1,14 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import {
-  ChartNoAxesColumn,
-  Eye,
-  Factory,
-  Globe,
-  Leaf,
-  Settings,
-  Target,
-} from "lucide-react";
+import { Eye, Leaf, Target } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Button } from "@/components/ui/Button";
@@ -23,15 +15,17 @@ import {
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Velmurugan Fertiliser Company is an established fertiliser manufacturer in Villupuram, Tamil Nadu with more than 50 years of industry experience.",
+    "Velmurugan Fertilizer Company Firm is a fertilizer manufacturing company based in Villupuram, Tamil Nadu, India, with more than 50 years of experience in the fertilizer industry.",
 };
 
-const JOURNEY = [
-  { icon: Leaf, years: "1970+", text: "Foundations in Fertilizer Trading" },
-  { icon: Factory, years: "1980-1990", text: "Manufacturing Plant Commissioning" },
-  { icon: Settings, years: "2000-2010", text: "Product Portfolio Expansion" },
-  { icon: Globe, years: "2010-2020", text: "Pan-India Distribution Network" },
-  { icon: ChartNoAxesColumn, years: "2020+", text: "Unit II & Specialty Formulations" },
+const EXPERIENCE = [
+  "More than 50 years in the fertilizer industry.",
+  "Established experience in granulated fertilizer manufacturing.",
+  "Knowledge of fertilizer raw materials and manufacturing processes.",
+  "Product development based on market and customer requirements.",
+  "Expansion into liquid fertilizer manufacturing.",
+  "Biostimulant product formulation and manufacturing.",
+  "Serving domestic and international market requirements.",
 ];
 
 export default function AboutPage() {
@@ -40,9 +34,9 @@ export default function AboutPage() {
       <PageHero
         crumb="About Us"
         title="About Us"
-        subtitle="A Strong Legacy. A Healthier Tomorrow."
-        description="Velmurugan Fertiliser Company combines 50+ years of agronomic expertise with modern manufacturing to supply high-performance crop nutrition."
-        cta={{ label: "Our Journey", href: "#journey" }}
+        subtitle="Who We Are"
+        description="A fertilizer manufacturing company based in Villupuram, Tamil Nadu, India, with more than 50 years of experience in the fertilizer industry."
+        cta={{ label: "Our Experience", href: "#journey" }}
         image={{
           src: "/images/hero-plant-about.jpg",
           alt: "Aerial view of manufacturing complex and farmland",
@@ -50,18 +44,28 @@ export default function AboutPage() {
         }}
       />
 
-      {/* Company Overview */}
+      {/* Who We Are */}
       <section id="overview" className="section-padding bg-white">
         <div className="container-page grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="relative">
             <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
-              Company Overview
+              Who We Are
             </h2>
             <p className="mt-4 text-[15px] leading-[1.7] text-muted">
-              Headquartered in Villupuram, Tamil Nadu, we engineer crop nutrition solutions supporting domestic agricultural growth alongside emerging international markets.
+              Velmurugan Fertilizer Company Firm is a fertilizer manufacturing company based in Villupuram, Tamil Nadu,
+              India, with more than 50 years of experience in the fertilizer industry.
+            </p>
+            <p className="mt-3 text-[15px] leading-[1.7] text-muted">
+              Since 1975, we have built our foundation through our experience in fertilizer manufacturing,
+              understanding agricultural requirements, product development and serving the fertilizer market.
+            </p>
+            <p className="mt-3 text-[15px] leading-[1.7] text-muted">
+              Building on our established experience, we continue to expand our product portfolio in fertilizers,
+              specialty nutrient products, liquid fertilizers and biostimulant products to meet the evolving
+              requirements of agriculture and our customers.
             </p>
             <div className="mt-6">
-              <Button href="/infrastructure">Explore Infrastructure</Button>
+              <Button href="/manufacturing">Explore Manufacturing</Button>
             </div>
           </div>
 
@@ -82,35 +86,30 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Journey */}
+      {/* Our Experience */}
       <section id="journey" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50/40">
         <ShapeFieldWave className="absolute right-4 top-2 -z-10 hidden text-brand-600/[0.14] lg:block" size={290} />
         <div className="container-page">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
-                Our Journey
-              </h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">
-                Five decades of continuous agronomic research, plant modernization, and dedicated partnership with growers.
-              </p>
-            </div>
-            <Button href="/manufacturing" variant="outline" size="sm" className="shrink-0">
-              Explore Manufacturing
-            </Button>
+          <div className="max-w-[760px]">
+            <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+              Our Experience
+            </h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-muted">
+              Our long-standing experience in the fertilizer industry has given us practical knowledge of
+              manufacturing processes, raw materials, product quality and market requirements. Our experience includes:
+            </p>
           </div>
 
-          <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {JOURNEY.map(({ icon: Icon, years, text }) => (
-              <li key={years} className="card-soft flex flex-col p-5">
-                <span className="flex size-10 items-center justify-center rounded-md bg-brand-50 text-brand-600">
-                  <Icon aria-hidden="true" className="size-5" strokeWidth={1.5} />
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {EXPERIENCE.map((text) => (
+              <li key={text} className="card-soft flex items-start gap-3 p-5">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-600">
+                  <Leaf aria-hidden="true" className="size-4" strokeWidth={1.6} />
                 </span>
-                <p className="mt-3 text-[16px] font-semibold text-brand-800">{years}</p>
-                <p className="mt-1 text-[13px] leading-relaxed text-muted">{text}</p>
+                <p className="text-[14px] leading-relaxed text-ink">{text}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
@@ -120,14 +119,9 @@ export default function AboutPage() {
         <ShapeRosetteBloom className="absolute -left-10 -bottom-10 -z-10 hidden text-brand-600/[0.12] sm:block" size={210} />
         <div className="container-page">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
-                Vision &amp; Mission
-              </h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">
-                Dedicated to sustainable farming through scientifically balanced nutrient formulations and dependable corporate governance.
-              </p>
-            </div>
+            <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+              Vision &amp; Mission
+            </h2>
             <Button href="/contact" size="sm" className="shrink-0">
               Get in Touch
             </Button>
@@ -140,7 +134,8 @@ export default function AboutPage() {
                 Our Vision
               </h3>
               <p className="mt-3 text-[14.5px] leading-[1.65] text-muted">
-                To be a reliable and technically capable fertilizer manufacturing partner, known for quality products and customer-focused solutions.
+                To become a trusted fertilizer manufacturing company recognized for our industry experience,
+                manufacturing capabilities, quality products, biostimulant solutions and long-term business relationships.
               </p>
             </article>
 
@@ -150,7 +145,9 @@ export default function AboutPage() {
                 Our Mission
               </h3>
               <p className="mt-3 text-[14.5px] leading-[1.65] text-muted">
-                To manufacture and supply quality nutrient products with clear specifications, reliable delivery, and a commitment to farmer success.
+                To develop and manufacture reliable fertilizer and biostimulant products by combining our industry
+                experience, manufacturing capabilities and customer-focused approach, while continuously adapting to
+                the evolving needs of agriculture and fertilizer markets.
               </p>
             </article>
           </div>
@@ -158,8 +155,8 @@ export default function AboutPage() {
       </section>
 
       <CtaBand
-        title="Let’s Grow a Healthier Tomorrow"
-        text="Partner with us for proven fertilizer solutions and long-term agricultural sustainability."
+        title="Let’s Grow Together"
+        text="We welcome enquiries from distributors, dealers, agricultural companies, importers and business partners."
         primary={{ label: "Enquire Now", href: "/contact#enquiry" }}
         image="/images/cta-field-about.jpg"
       />

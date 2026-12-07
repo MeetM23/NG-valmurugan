@@ -19,11 +19,11 @@ const script = Kaushan_Script({
 
 export const metadata: Metadata = {
   title: {
-    default: "Velmurugan Fertiliser Company | Fertiliser Manufacturing, 50+ Years",
-    template: "%s | Velmurugan Fertiliser Company",
+    default: "Velmurugan Fertilizer Company Firm – Unit II | Liquid Fertilizer & Biostimulant Manufacturing",
+    template: "%s | Velmurugan Fertilizer Company Firm",
   },
   description:
-    "Established fertiliser manufacturer in Villupuram, Tamil Nadu with 50+ years of experience. Granulated, water-soluble and specialty liquid fertilisers for Domestic, Pan-India and International markets.",
+    "Fertilizer manufacturer in Villupuram, Tamil Nadu with 50+ years of industry experience, expanding into liquid fertilizers and biostimulant products for domestic, Pan-India and international markets.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

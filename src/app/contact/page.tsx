@@ -1,24 +1,15 @@
 import type { Metadata } from "next";
-import {
-  ArrowRight,
-  Building2,
-  Clock,
-  Factory,
-  Mail,
-  MapPin,
-  Phone,
-  Ship,
-} from "lucide-react";
+import { ArrowRight, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { ContactHero } from "@/components/sections/ContactHero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Eyebrow, SectionTitle } from "@/components/ui/SectionTitle";
 import { ShapeOrganicPebble, ShapeQuarterCurve } from "@/components/ui/ShapesGallery";
-import { SITE } from "@/constants/site";
+import { INQUIRY_TYPES, SITE } from "@/constants/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact Velmurugan Fertiliser Company for product enquiries, business partnerships, export opportunities and general queries.",
+    "Contact Velmurugan Fertilizer Company Firm for product enquiries, distribution opportunities, export enquiries, customized product development, private label and contract manufacturing.",
 };
 
 const mapsEmbed = `https://www.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&output=embed`;
@@ -33,64 +24,67 @@ export default function ContactPage() {
       <section className="relative isolate overflow-hidden container-page mt-14 grid items-start gap-8 lg:grid-cols-[0.85fr_2fr]">
         <ShapeOrganicPebble className="absolute -left-8 -top-8 -z-10 text-brand-600/[0.15]" size={240} />
         <div>
-          <Eyebrow>Get in Touch</Eyebrow>
-          <SectionTitle className="mt-1">Direct Contact</SectionTitle>
+          <Eyebrow>Contact Us</Eyebrow>
+          <SectionTitle className="mt-1">{SITE.name}</SectionTitle>
           <p className="mt-3 text-[14.5px] leading-[1.65] text-muted">
-            Whether you are a farmer, distributor, importer, or business partner, our team is ready to assist you.
+            Whether you are looking for fertilizer products, biostimulant solutions, customized formulations, private
+            label manufacturing or contract manufacturing opportunities, we welcome the opportunity to connect with you.
           </p>
         </div>
 
-        <ul className="grid gap-4 sm:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2">
+          <li className="card-soft flex h-full flex-col bg-[#f8faf8] p-6">
+            <span className="flex size-10 items-center justify-center rounded-md bg-brand-50 text-brand-600">
+              <MapPin aria-hidden className="size-5" strokeWidth={1.6} />
+            </span>
+            <h3 className="mt-4 text-[16px] font-semibold text-ink">Location</h3>
+            <p className="mt-2 text-[13.5px] text-muted">{SITE.addressOneLine}</p>
+          </li>
+
           <li className="card-soft flex h-full flex-col bg-[#f8faf8] p-6">
             <span className="flex size-10 items-center justify-center rounded-md bg-brand-50 text-brand-600">
               <Phone aria-hidden className="size-5" strokeWidth={1.6} />
             </span>
-            <h3 className="mt-4 text-[16px] font-semibold text-ink">Call Us</h3>
-            <div className="mt-2 space-y-1 text-[13.5px] text-muted">
-              {SITE.phones.map((p) => (
-                <p key={p}>
-                  <a href={`tel:${p.replace(/\s/g, "")}`} className="transition-colors hover:text-brand-700">
-                    {p}
-                  </a>
-                </p>
-              ))}
-            </div>
+            <h3 className="mt-4 text-[16px] font-semibold text-ink">Phone</h3>
+            <p className="mt-2 text-[13.5px] text-muted">
+              <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="transition-colors hover:text-brand-700">
+                {SITE.phone}
+              </a>
+            </p>
           </li>
 
           <li className="card-soft flex h-full flex-col bg-[#f8faf8] p-6">
             <span className="flex size-10 items-center justify-center rounded-md bg-brand-50 text-brand-600">
               <Mail aria-hidden className="size-5" strokeWidth={1.6} />
             </span>
-            <h3 className="mt-4 text-[16px] font-semibold text-ink">Email Us</h3>
-            <div className="mt-2 space-y-1 text-[13.5px] text-muted">
-              <p className="break-all">
-                <a href={`mailto:${SITE.exportEmail}`} className="transition-colors hover:text-brand-700">
-                  {SITE.exportEmail}
-                </a>
-              </p>
-              <p className="break-all">
-                <a href={`mailto:${SITE.infoEmail}`} className="transition-colors hover:text-brand-700">
-                  {SITE.infoEmail}
-                </a>
-              </p>
-            </div>
+            <h3 className="mt-4 text-[16px] font-semibold text-ink">Email</h3>
+            <p className="mt-2 break-all text-[13.5px] text-muted">
+              <a href={`mailto:${SITE.email}`} className="transition-colors hover:text-brand-700">
+                {SITE.email}
+              </a>
+            </p>
           </li>
 
           <li className="card-soft flex h-full flex-col bg-[#f8faf8] p-6">
             <span className="flex size-10 items-center justify-center rounded-md bg-brand-50 text-brand-600">
-              <Clock aria-hidden className="size-5" strokeWidth={1.6} />
+              <Globe aria-hidden className="size-5" strokeWidth={1.6} />
             </span>
-            <h3 className="mt-4 text-[16px] font-semibold text-ink">Business Hours</h3>
-            <div className="mt-2 space-y-1 text-[13.5px] text-muted">
-              <p>Monday – Saturday</p>
-              <p>9:00 AM – 6:00 PM (IST)</p>
-              <p>Sunday – Closed</p>
-            </div>
+            <h3 className="mt-4 text-[16px] font-semibold text-ink">Website</h3>
+            <p className="mt-2 break-all text-[13.5px] text-muted">
+              <a
+                href={SITE.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-brand-700"
+              >
+                {SITE.website}
+              </a>
+            </p>
           </li>
         </ul>
       </section>
 
-      {/* Registered Office & Google Map */}
+      {/* Location & Google Map */}
       <section className="container-page mt-10 grid gap-6 lg:grid-cols-[1fr_1.45fr]">
         <div className="relative isolate overflow-hidden flex flex-col justify-between rounded-md bg-brand-900 p-7 text-white sm:p-8">
           <ShapeQuarterCurve className="absolute -right-10 -top-10 -z-10 text-white/[0.08]" size={220} />
@@ -98,10 +92,8 @@ export default function ContactPage() {
             <div className="flex items-start gap-3.5">
               <MapPin aria-hidden className="mt-0.5 size-6 shrink-0 text-brand-400" strokeWidth={1.6} />
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-400">Headquarters</p>
-                <h2 className="mt-1 text-[18px] font-semibold leading-snug">
-                  Registered Office &amp; Manufacturing Unit I
-                </h2>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-400">Location</p>
+                <h2 className="mt-1 text-[18px] font-semibold leading-snug">{SITE.unitName}</h2>
               </div>
             </div>
             <address className="mt-4 pl-9 text-[14.5px] not-italic leading-[1.65] text-white/90">
@@ -126,7 +118,7 @@ export default function ContactPage() {
 
         <div className="min-h-[280px] overflow-hidden rounded-md border border-line bg-brand-50/30 lg:min-h-[320px]">
           <iframe
-            title="Map showing the Velmurugan Fertiliser Company location near Arasur, Villupuram"
+            title="Map showing the location of Velmurugan Fertilizer Company Firm in Villupuram"
             src={mapsEmbed}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
@@ -135,52 +127,25 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Additional Business Locations */}
-      <section className="container-page mb-16 mt-8 grid gap-4 md:grid-cols-3">
-        <article className="card-soft flex h-full gap-4 p-6">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-600">
-            <Factory aria-hidden className="size-5" strokeWidth={1.6} />
-          </span>
-          <div>
-            <h3 className="text-[15.5px] font-semibold text-ink">Manufacturing Unit II</h3>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
-              Asur Village, Thiruvennainallur Taluk, Villupuram District – 607 107, Tamil Nadu, India.
-            </p>
-          </div>
-        </article>
-
-        <article className="card-soft flex h-full gap-4 p-6">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-600">
-            <Building2 aria-hidden className="size-5" strokeWidth={1.6} />
-          </span>
-          <div>
-            <h3 className="text-[15.5px] font-semibold text-ink">Corporate Office (Chennai)</h3>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
-              New No. 45, Old No. 21, 2nd Floor, 3rd Main Road, R.A. Puram, Chennai – 600 028, Tamil Nadu, India.
-            </p>
-          </div>
-        </article>
-
-        <article className="card-soft flex h-full gap-4 p-6">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-600">
-            <Ship aria-hidden className="size-5" strokeWidth={1.6} />
-          </span>
-          <div>
-            <h3 className="text-[15.5px] font-semibold text-ink">Export Division</h3>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
-              For international enquiries, contact the export team at{" "}
-              <a href={`mailto:${SITE.exportEmail}`} className="break-all font-medium text-brand-600 hover:underline">
-                {SITE.exportEmail}
-              </a>
-              .
-            </p>
-          </div>
-        </article>
+      {/* Business Enquiries */}
+      <section className="container-page mb-16 mt-12">
+        <h2 className="text-[24px] font-semibold leading-tight text-brand-800 sm:text-[28px]">Business Enquiries</h2>
+        <ul className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          {INQUIRY_TYPES.map((t) => (
+            <li key={t} className="card-soft flex items-center gap-3 p-4 text-[14.5px] font-medium text-ink">
+              <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-brand-600" />
+              {t}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 text-[13px] font-semibold uppercase tracking-[0.1em] text-brand-700">
+          We look forward to building long-term business relationships.
+        </p>
       </section>
 
       <CtaBand
-        title="Partner with Us for a Greener Tomorrow"
-        text="Together, we can create a healthier, more productive and sustainable world."
+        title="Let’s Connect"
+        text="We welcome enquiries from distributors, dealers, agricultural companies, importers and business partners."
         primary={{ label: "Start a Conversation", href: "#enquiry" }}
         image="/images/contact-export.jpg"
       />

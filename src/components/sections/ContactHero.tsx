@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Globe, Handshake, Leaf, MessageCircle } from "lucide-react";
+import { Factory, FlaskConical, Globe, Handshake, Leaf, Package } from "lucide-react";
 import { EnquiryForm, INQUIRY_TYPES } from "@/components/sections/EnquiryForm";
 import { ShapeHeroPlant, ShapeOrbitalRings } from "@/components/ui/ShapesGallery";
 
@@ -10,7 +10,9 @@ const TOPICS = [
   { icon: Leaf, label: INQUIRY_TYPES[0] },
   { icon: Handshake, label: INQUIRY_TYPES[1] },
   { icon: Globe, label: INQUIRY_TYPES[2] },
-  { icon: MessageCircle, label: INQUIRY_TYPES[3] },
+  { icon: FlaskConical, label: INQUIRY_TYPES[3] },
+  { icon: Package, label: INQUIRY_TYPES[4] },
+  { icon: Factory, label: INQUIRY_TYPES[5] },
 ];
 
 export function ContactHero() {
@@ -38,16 +40,16 @@ export function ContactHero() {
 
           <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-brand-400">Contact Us</p>
           <h1 className="mt-2.5 text-[36px] font-semibold leading-[1.1] sm:text-[42px] lg:text-[46px]">
-            Let’s Grow a Greener Tomorrow
+            Let’s Connect
           </h1>
           <p className="mt-4 max-w-[440px] text-[15px] leading-[1.65] text-white/85">
-            We are here to answer your queries, explore new opportunities, and build lasting agricultural partnerships.
+            We welcome enquiries from fertilizer distributors, dealers, agricultural companies, importers, institutional buyers and business partners interested in our products and manufacturing capabilities.
           </p>
 
           <p className="mt-7 text-[12px] font-medium uppercase tracking-wider text-white/70">
-            Select an enquiry category
+            Business Enquiries
           </p>
-          <ul className="mt-3 grid max-w-[480px] grid-cols-2 gap-3">
+          <ul className="mt-3 grid max-w-[520px] grid-cols-2 gap-3">
             {TOPICS.map(({ icon: Icon, label }) => {
               const active = selectedType === label;
               return (

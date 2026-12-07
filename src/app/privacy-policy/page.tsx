@@ -7,8 +7,8 @@ export const metadata: Metadata = { title: "Privacy Policy" };
 
 const h2 = "pt-4 text-[18px] font-semibold text-brand-800";
 const mail = (
-  <a href={`mailto:${SITE.infoEmail}`} className="text-brand-600 underline">
-    {SITE.infoEmail}
+  <a href={`mailto:${SITE.email}`} className="text-brand-600 underline">
+    {SITE.email}
   </a>
 );
 

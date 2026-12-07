@@ -3,12 +3,11 @@ import Link from "next/link";
 import {
   Award,
   Factory,
-  Globe,
+  FlaskConical,
+  Handshake,
   Layers,
-  ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { CertMark } from "@/components/ui/CertMark";
 import {
   ShapeFieldWave,
   ShapeBotanicalBloom,
@@ -18,29 +17,33 @@ import {
   ShapeCrystalOctagon,
   ShapeDualQuadrant,
 } from "@/components/ui/ShapesGallery";
-import { DOWNLOADS, downloadHref } from "@/constants/site";
 
 const PRODUCT_CATEGORIES = [
   {
-    src: "/images/home-granulated.jpg",
-    name: "Granulated",
-    href: "/products#granulated",
-  },
-  {
-    src: "/images/home-water-soluble.jpg",
-    name: "Water-Soluble",
-    href: "/products#water-soluble",
-  },
-  {
     src: "/images/home-liquid.jpg",
-    name: "Specialty Liquid",
-    href: "/products#liquids",
+    name: "Liquid Fertilizers",
+    href: "/products#liquid-fertilizers",
   },
   {
-    src: "/images/home-organic.jpg",
-    name: "Organic & Bio-Stimulants",
-    href: "/products#organic",
+    src: "/images/home-bio.jpg",
+    name: "Biostimulant Products",
+    href: "/products#biostimulants",
   },
+  {
+    src: "/images/home-custom.jpg",
+    name: "Specialty & Customized Products",
+    href: "/products#specialty",
+  },
+];
+
+const KEY_HIGHLIGHTS = [
+  "50+ Years of Fertilizer Industry Experience",
+  "Established Granulated Fertilizer Manufacturing Experience",
+  "Expansion into Liquid Fertilizer Manufacturing",
+  "Biostimulant Products Manufacturing",
+  "Specialty Fertilizer & Nutrient Products",
+  "Product Development & Customer-Specific Requirements",
+  "Domestic, Pan-India & International Markets",
 ];
 
 export default function HomePage() {
@@ -52,11 +55,17 @@ export default function HomePage() {
           <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-8">
             {/* Content Column (Below images on mobile, left on desktop) */}
             <div className="order-2 sm:order-1 lg:col-span-6">
+              <p className="mb-3 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-brand-700 sm:text-[12.5px]">
+                Velmurugan Fertilizer Company Firm – Unit II
+              </p>
               <h1 className="text-[26px] font-bold tracking-tight text-brand-950 sm:text-[42px] lg:text-[48px] xl:text-[52px] leading-[1.15] sm:leading-[1.12]">
-                Advancing Agricultural Nutrition Through Precision Manufacturing
+                Over 50 Years of Fertilizer Industry Experience
               </h1>
               <p className="mt-3.5 sm:mt-5 max-w-[500px] text-[14.5px] sm:text-[16px] leading-[1.6] sm:leading-[1.65] text-muted">
-                Delivering high-quality granular, water-soluble and specialty liquid fertilizers through advanced manufacturing and agricultural expertise.
+                Liquid Fertilizer &amp; Biostimulant Products Manufacturing. Building upon our established experience in
+                granulated fertilizer manufacturing, Velmurugan Fertilizer Company Firm – Unit II is expanding its
+                manufacturing capabilities into liquid fertilizers and biostimulant products for domestic, Pan-India
+                and international markets.
               </p>
               <div className="mt-5 sm:mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-4">
                 <Button href="/products" className="bg-brand-950 hover:bg-brand-900 text-white border-brand-950 px-6 h-11 sm:h-12 text-[13.5px] sm:text-[14px] w-full sm:w-auto">
@@ -108,7 +117,7 @@ export default function HomePage() {
                   </div>
                   <div className="mt-0.5 sm:mt-1 flex items-center gap-1.5 text-[7.5px] sm:text-[11px] font-medium text-emerald-400">
                     <span className="size-1 sm:size-1.5 rounded-full bg-emerald-400" />
-                    <span>Est. 1970s • Tamil Nadu</span>
+                    <span>Since 1975 • Villupuram</span>
                   </div>
                 </div>
 
@@ -158,35 +167,61 @@ export default function HomePage() {
             <div className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4 items-center justify-items-start pl-2 sm:justify-items-center sm:pl-0">
               <div className="flex items-center gap-2 sm:gap-2.5 text-muted">
                 <Award className="size-4 sm:size-5 text-brand-700/70 shrink-0" strokeWidth={1.75} />
-                <span className="text-[11.5px] sm:text-[13px] font-semibold tracking-tight">50+ Years Experience</span>
+                <span className="text-[11.5px] sm:text-[13px] font-semibold tracking-tight">Established Experience</span>
               </div>
               <div className="flex items-center gap-2 sm:gap-2.5 text-muted">
                 <Factory className="size-4 sm:size-5 text-brand-700/70 shrink-0" strokeWidth={1.75} />
                 <span className="text-[11.5px] sm:text-[13px] font-semibold tracking-tight">Manufacturing Infrastructure</span>
               </div>
               <div className="flex items-center gap-2 sm:gap-2.5 text-muted">
-                <ShieldCheck className="size-4 sm:size-5 text-brand-700/70 shrink-0" strokeWidth={1.75} />
-                <span className="text-[11.5px] sm:text-[13px] font-semibold tracking-tight">Quality Focused</span>
+                <FlaskConical className="size-4 sm:size-5 text-brand-700/70 shrink-0" strokeWidth={1.75} />
+                <span className="text-[11.5px] sm:text-[13px] font-semibold tracking-tight">Product Development</span>
               </div>
               <div className="flex items-center gap-2 sm:gap-2.5 text-muted">
-                <Globe className="size-4 sm:size-5 text-brand-700/70 shrink-0" strokeWidth={1.75} />
-                <span className="text-[11.5px] sm:text-[13px] font-semibold tracking-tight">Domestic &amp; International</span>
+                <Handshake className="size-4 sm:size-5 text-brand-700/70 shrink-0" strokeWidth={1.75} />
+                <span className="text-[11.5px] sm:text-[13px] font-semibold tracking-tight">Customer-Focused Approach</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. About */}
+      {/* Trust band */}
+      <section aria-label="Company at a glance" className="bg-brand-900 text-white">
+        <div className="container-page grid grid-cols-1 divide-y divide-white/15 py-2 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {[
+            ["Since 1975", "Built on fertilizer manufacturing experience"],
+            ["50+ Years", "Of fertilizer industry experience"],
+            ["Domestic · Pan-India · International", "Markets we serve"],
+          ].map(([big, small]) => (
+            <div key={big} className="px-4 py-5 text-center sm:py-6">
+              <p className="text-[20px] font-bold tracking-tight sm:text-[22px]">{big}</p>
+              <p className="mt-1 text-[12.5px] text-white/75">{small}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* About */}
       <section className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-20 bg-white">
         <div className="container-page grid items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
             <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
-              A Strong Legacy. A Healthier Tomorrow.
+              About Our Company
             </h2>
             <p className="mt-3.5 sm:mt-4 text-[15px] leading-[1.7] text-muted">
-              Based in Villupuram, Tamil Nadu, we combine agronomic expertise with modern manufacturing to supply
-              standard nutrient grades and custom formulations tailored to regional crop requirements.
+              Velmurugan Fertilizer Company Firm – Unit II, based in Villupuram, Tamil Nadu, India, builds upon our
+              long-standing experience in the fertilizer industry and represents our expanding manufacturing
+              capabilities and product portfolio.
+            </p>
+            <p className="mt-3 text-[15px] leading-[1.7] text-muted">
+              With an established foundation in granulated fertilizer manufacturing, we are expanding into liquid
+              fertilizer manufacturing and biostimulant products, focusing on specialty products, manufacturing
+              capabilities and evolving customer requirements.
+            </p>
+            <p className="mt-3 text-[15px] leading-[1.7] text-muted">
+              Our objective is to combine our industry experience, manufacturing infrastructure and product
+              development capabilities to serve agricultural and fertilizer markets in India and internationally.
             </p>
             <div className="mt-5 sm:mt-6">
               <Button href="/about">Our Story</Button>
@@ -209,7 +244,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Product Range */}
+      {/* Key Highlights */}
+      <section className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-18 border-t border-line bg-brand-50/50">
+        <div className="container-page">
+          <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">Key Highlights</h2>
+          <ul className="mt-7 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            {KEY_HIGHLIGHTS.map((item) => (
+              <li key={item} className="card-soft flex items-start gap-3 p-4 text-[14.5px] font-medium leading-snug text-ink">
+                <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full bg-brand-600" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Product Range */}
       <section className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-20 border-t border-line bg-[#fbfdfb]">
         <ShapeFieldWave className="absolute right-4 top-2 -z-10 hidden text-brand-600/[0.14] lg:block" size={290} />
         <ShapeBioClover className="absolute -left-10 -bottom-10 -z-10 hidden text-brand-600/[0.10] sm:block" size={220} />
@@ -217,10 +267,10 @@ export default function HomePage() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
-                Our Product Range
+                Our Products
               </h2>
               <p className="mt-2 text-[15px] leading-relaxed text-muted">
-                Essential primary, secondary, and specialty nutrients formulated for sustainable agricultural yields.
+                Liquid fertilizers, biostimulants and specialty products for agricultural applications and evolving market requirements.
               </p>
             </div>
             <Link
@@ -231,7 +281,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <ul className="mt-7 sm:mt-8 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
+          <ul className="mt-7 sm:mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-3 sm:gap-5">
             {PRODUCT_CATEGORIES.map((cat) => (
               <li key={cat.name} className="card-soft group overflow-hidden transition-shadow hover:shadow-md">
                 <Link href={cat.href} className="flex h-full flex-col">
@@ -240,7 +290,7 @@ export default function HomePage() {
                       src={cat.src}
                       alt={cat.name}
                       fill
-                      sizes="(min-width: 1024px) 24vw, 48vw"
+                      sizes="(min-width: 1024px) 32vw, (min-width: 640px) 32vw, 100vw"
                       className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </div>
@@ -256,7 +306,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Manufacturing & Unit II */}
+      {/* Manufacturing */}
       <section className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-20 border-t border-line bg-brand-50/50">
         <div className="container-page grid items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
@@ -264,8 +314,8 @@ export default function HomePage() {
               Manufacturing &amp; Unit II
             </h2>
             <p className="mt-3.5 sm:mt-4 text-[15px] leading-[1.7] text-muted">
-              Our Unit II facility integrates reaction, filtration, drying, and utility systems under strict process
-              controls to deliver dependable batch quality.
+              Our manufacturing facility is equipped with process infrastructure for reaction, mixing, filtration,
+              separation, drying, liquid formulation and related manufacturing operations.
             </p>
             <div className="mt-5 sm:mt-6">
               <Button href="/manufacturing">Explore Manufacturing</Button>
@@ -288,28 +338,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Quality Management & Certification */}
+      {/* Domestic & International Business */}
       <section className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-18 border-t border-line bg-white">
         <ShapeCrystalOctagon className="absolute right-12 top-1/2 -z-10 hidden -translate-y-1/2 text-brand-600/[0.18] md:block" size={240} />
         <div className="container-page flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div className="max-w-[680px]">
-            <div className="flex items-center gap-3">
-              <CertMark kind="iso" />
-              <h2 className="text-[22px] font-semibold text-brand-800 sm:text-[26px] lg:text-[28px]">
-                Quality Management &amp; Certification
-              </h2>
-            </div>
+            <h2 className="text-[22px] font-semibold text-brand-800 sm:text-[26px] lg:text-[28px]">
+              Serving Agricultural Markets in India and Abroad
+            </h2>
             <p className="mt-2.5 text-[15px] leading-[1.65] text-muted">
-              Certified ISO 9001:2015 quality systems ensuring rigorous batch testing, raw material traceability, and international regulatory compliance.
+              We aim to strengthen our presence across India while expanding our business opportunities in
+              international markets.
             </p>
           </div>
-          <Button href="/quality" variant="outline" className="shrink-0">
-            Our Quality Process
+          <Button href="/international-business" variant="outline" className="shrink-0">
+            Domestic &amp; International Business
           </Button>
         </div>
       </section>
 
-      {/* 7. Final CTA */}
+      {/* Final CTA */}
       <section className="relative isolate overflow-hidden bg-brand-900 py-12 sm:py-16 lg:py-18 text-white border-b border-white/10">
         <ShapeDualQuadrant className="absolute -bottom-16 -left-16 -z-10 text-white/[0.07]" size={340} />
         <div
@@ -336,14 +384,11 @@ export default function HomePage() {
               Let’s Grow Agriculture Together
             </h2>
             <p className="mt-2 text-[15px] leading-relaxed text-white/90">
-              Delivering dependable fertilizer and specialty nutrient solutions that create lasting value for your business.
+              We welcome enquiries from distributors, dealers, agricultural companies, importers and business partners.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Button href="/contact#enquiry">Send an Enquiry</Button>
-            <Button href={downloadHref(DOWNLOADS[0])} variant="outline-light">
-              Download Company Profile
-            </Button>
           </div>
         </div>
       </section>

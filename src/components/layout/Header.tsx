@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { Logo } from "@/components/layout/Logo";
 import { NAV_GROUPS } from "@/constants/site";
 import type { NavGroup } from "@/types";
 
@@ -87,15 +87,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white shadow-[0_1px_6px_rgba(2,42,32,0.04)]">
       <div className="container-page flex h-[72px] items-center justify-between gap-4">
-        <Link href="/" aria-label="Velmurugan Fertiliser Company – Home" className="shrink-0">
-          <Image
-            src="/images/logo-header.png"
-            alt="Velmurugan Fertiliser Company – Nourishing Agriculture. Enriching Tomorrow."
-            width={360}
-            height={104}
-            priority
-            className="h-[46px] w-auto sm:h-[50px]"
-          />
+        <Link href="/" aria-label="Velmurugan Fertilizer Company Firm – Home" className="shrink-0">
+          <Logo />
         </Link>
 
         {/* Desktop Navigation */}

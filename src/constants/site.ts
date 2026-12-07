@@ -1,20 +1,16 @@
 import type { Download, NavGroup, NavItem } from "@/types";
 
 export const SITE = {
-  name: "Velmurugan Fertiliser Company",
+  name: "Velmurugan Fertilizer Company Firm",
+  unitName: "Velmurugan Fertilizer Company Firm – Unit II",
   copyrightYear: 2025,
   tagline: "Nourishing Agriculture. Enriching Tomorrow.",
-  phones: ["+91 4582 235 666", "+91 4582 235 777"],
-  exportEmail: "export@velmuruganfertiliser.com",
-  infoEmail: "info@velmuruganfertiliser.com",
-  address: [
-    "RS No. 193/862, Arasur Village,",
-    "Thiruvennainallur Taluk, Villupuram District – 607 107,",
-    "Tamil Nadu, India.",
-  ],
-  addressOneLine:
-    "RS No. 193/862, Arasur Village, Thiruvennainallur Taluk, Villupuram District – 607 107, Tamil Nadu, India",
-  mapQuery: "Arasur, Thiruvennainallur, Villupuram, Tamil Nadu 607107",
+  phone: "+91 96262 47333",
+  email: "vfc2018@gmail.com",
+  website: "https://velmuruganfertilizerfirm.com/web/index.aspx",
+  address: ["Villupuram,", "Tamil Nadu, India."],
+  addressOneLine: "Villupuram, Tamil Nadu, India",
+  mapQuery: "Villupuram, Tamil Nadu, India",
   social: {
     linkedin: "https://www.linkedin.com/",
     youtube: "https://www.youtube.com/",
@@ -22,67 +18,40 @@ export const SITE = {
   },
 } as const;
 
+export const INQUIRY_TYPES = [
+  "Product Enquiries",
+  "Domestic Distribution Opportunities",
+  "International Business & Export Enquiries",
+  "Customized Product Development",
+  "Private Label Manufacturing",
+  "Contract Manufacturing",
+] as const;
+
 export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Manufacturing", href: "/manufacturing" },
   { label: "Products", href: "/products" },
-  { label: "International Business", href: "/international-business" },
-  { label: "Quality", href: "/quality" },
-  { label: "Infrastructure", href: "/infrastructure" },
-  { label: "Markets", href: "/markets" },
-  { label: "Downloads", href: "/downloads" },
+  { label: "Domestic & International Business", href: "/international-business" },
   { label: "Contact Us", href: "/contact" },
 ];
 
 /** Grouped structure used by the header; NAV_ITEMS stays flat for the footer and sitemap. */
 export const NAV_GROUPS: NavGroup[] = [
   { label: "Home", href: "/" },
-  {
-    label: "About Us",
-    href: "/about",
-    children: [
-      { label: "Company Profile", href: "/about" },
-      { label: "Infrastructure", href: "/infrastructure" },
-    ],
-  },
+  { label: "About Us", href: "/about" },
+  { label: "Manufacturing", href: "/manufacturing" },
   { label: "Products", href: "/products" },
-  {
-    label: "Manufacturing & Quality",
-    href: "/manufacturing",
-    children: [
-      { label: "Manufacturing", href: "/manufacturing" },
-      { label: "Quality", href: "/quality" },
-    ],
-  },
-  {
-    label: "Markets",
-    href: "/markets",
-    children: [
-      { label: "Domestic Markets", href: "/markets" },
-      { label: "International Markets", href: "/international-business" },
-    ],
-  },
-  { label: "Downloads", href: "/downloads" },
+  { label: "Domestic & International", href: "/international-business" },
   { label: "Contact Us", href: "/contact" },
 ];
 
-/** Only the key pages; everything else is reachable from the header menu and the sitemap. */
-export const FOOTER_LINKS: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Products", href: "/products" },
-  { label: "Manufacturing", href: "/manufacturing" },
-  { label: "International Business", href: "/international-business" },
-  { label: "Downloads", href: "/downloads" },
-  { label: "Contact Us", href: "/contact" },
-];
+export const FOOTER_LINKS: NavItem[] = NAV_ITEMS;
 
 export const FOOTER_PRODUCTS: NavItem[] = [
-  { label: "Granulated Fertilizers", href: "/products#granulated" },
-  { label: "Water-Soluble Fertilizers", href: "/products#water-soluble" },
-  { label: "Specialty Liquid Fertilizers", href: "/products#liquids" },
-  { label: "Organic & Bio-Stimulants", href: "/products#organic" },
+  { label: "Liquid Fertilizers", href: "/products#liquid-fertilizers" },
+  { label: "Biostimulant Products", href: "/products#biostimulants" },
+  { label: "Specialty & Customized Products", href: "/products#specialty" },
   { label: "All Products", href: "/products" },
 ];
 

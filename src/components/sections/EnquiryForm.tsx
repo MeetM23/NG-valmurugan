@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { AlertCircle, CheckCircle2, ChevronDown, Loader2, Send } from "lucide-react";
-import { SITE } from "@/constants/site";
+import { INQUIRY_TYPES, SITE } from "@/constants/site";
 
 const COUNTRIES = [
   "India",
@@ -22,12 +22,7 @@ const COUNTRIES = [
   "Other",
 ];
 
-export const INQUIRY_TYPES = [
-  "Product Enquiries",
-  "Business Partnerships",
-  "Export Opportunities",
-  "General Queries",
-] as const;
+export { INQUIRY_TYPES };
 
 const MAX_MESSAGE = 500;
 
@@ -91,8 +86,8 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
     setErrors({});
     setStatus("submitting");
 
-    const type = inquiryType || "General Queries";
-    const to = type === "Export Opportunities" ? SITE.exportEmail : SITE.infoEmail;
+    const type = inquiryType || "Product Enquiries";
+    const to = SITE.email;
     const body = [
       `Name: ${name.trim()}`,
       `Company: ${company.trim() || "-"}`,

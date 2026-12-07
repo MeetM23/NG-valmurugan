@@ -1,63 +1,69 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { CheckCircle2 } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Button } from "@/components/ui/Button";
-import { ShapeLabCompass, ShapeCrystalOctagon, ShapeArchGateway, ShapeOrbitalRings } from "@/components/ui/ShapesGallery";
+import { ShapeLabCompass, ShapeCrystalOctagon, ShapeOrbitalRings } from "@/components/ui/ShapesGallery";
 
 export const metadata: Metadata = {
-  title: "Manufacturing & Unit II",
+  title: "Manufacturing",
   description:
-    "Unit II in Villupuram, Tamil Nadu: reactors, filtration, drying, steam, DM water and storage utilities for granulated, water-soluble and liquid fertilisers.",
+    "Unit II manufacturing facility in Villupuram, Tamil Nadu: reaction, mixing, filtration, separation, drying, liquid formulation and biostimulant manufacturing.",
 };
 
 const EQUIPMENT_GRID = [
   {
     src: "/images/eq-glr.jpg",
-    alt: "Glass-lined reactor vessel",
-    caption: "Glass-Lined Reaction System",
+    alt: "Reaction vessel",
+    caption: "Reaction & Mixing",
   },
   {
     src: "/images/eq-filterpress.jpg",
-    alt: "Plate and frame filter press",
-    caption: "Plate Filter Press",
+    alt: "Filtration and separation equipment",
+    caption: "Filtration & Separation",
   },
   {
     src: "/images/eq-rvpd.jpg",
-    alt: "Rotary vacuum paddle dryer",
-    caption: "Rotary Vacuum Paddle Dryer",
+    alt: "Drying equipment",
+    caption: "Drying & Moisture Control",
   },
 ];
 
-const PROCESS_STEPS = [
-  "1. Reaction",
-  "2. Filtration",
-  "3. Drying",
-  "4. Formulation",
-  "5. Storage",
-  "6. Utilities",
+const CAPABILITIES = [
+  "Controlled reaction and mixing operations.",
+  "Filtration and separation.",
+  "Drying and moisture control.",
+  "Liquid fertilizer formulation and blending.",
+  "Biostimulant product formulation and manufacturing.",
+  "Batch processing and product development.",
+  "Product-specific manufacturing processes.",
+  "Quality control and product documentation support.",
 ];
 
-const MAJOR_EQUIPMENT = [
-  ["Filter Press (Teflon Plate & Frame)", "500 GPM", "40"],
-  ["Glass-Lined Reactor (GLR)", "5 KL", "1"],
-  ["Stainless Steel Reactor (SSR)", "4.5 KL", "1"],
-  ["Agitated Nutsche Filter Dryer (ANFD)", "3 KL", "1"],
-  ["Rotary Vacuum Paddle Dryer (RVPD)", "1000 kg", "1"],
-  ["Steam Boiler", "1.5 Ton", "1"],
-  ["DM Water Unit", "1,000 L/hr", "1"],
-  ["Acid Storage Tank (SS)", "10 KL", "1"],
-] as const;
+const PRODUCT_CATEGORIES = [
+  "Humic & Fulvic Acid and Their Derivatives",
+  "Seaweed Extract",
+  "Botanical Extract",
+  "Mixed Formulations of Biostimulants",
+  "Protein Hydrolysates & Amino Acids",
+  "Cell-Free Microbial Products",
+  "Live Microorganisms",
+  "Biochemicals",
+  "Vitamins",
+  "Antioxidants",
+  "Anti-Transpirants",
+];
 
 export default function ManufacturingPage() {
   return (
     <>
       <PageHero
         crumb="Manufacturing"
-        title="Manufacturing Capabilities"
-        subtitle="Technology & Process Consistency"
-        description="Our Unit II facility houses integrated reaction, filtration, drying, formulation, and utility systems engineered for precision fertilizer production."
-        cta={{ label: "View Equipment", href: "#equipment" }}
+        title="Manufacturing"
+        subtitle="Unit II – Manufacturing Facility"
+        description="Our manufacturing facility is equipped with process infrastructure for reaction, mixing, filtration, separation, drying, liquid formulation and related manufacturing operations."
+        cta={{ label: "Manufacturing Capabilities", href: "#capabilities" }}
         image={{
           src: "/images/about-factory.jpg",
           alt: "Clean fertilizer production line and equipment",
@@ -65,24 +71,23 @@ export default function ManufacturingPage() {
         }}
       />
 
-      {/* Equipment Section with 3 eq-* images in clean 3-column grid */}
-      <section id="equipment" className="relative isolate overflow-hidden section-padding bg-white">
+      {/* Manufacturing Capabilities */}
+      <section id="capabilities" className="relative isolate overflow-hidden section-padding bg-white">
         <ShapeLabCompass className="absolute right-6 top-4 -z-10 hidden text-brand-600/[0.18] sm:block" size={260} />
         <ShapeCrystalOctagon className="absolute -left-10 -bottom-10 -z-10 text-brand-500/[0.14]" size={220} />
         <div className="container-page">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
-                Key Process Equipment
-              </h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">
-                Precision chemical process equipment supporting batch synthesis, solid-liquid separation, and thermal drying.
-              </p>
-            </div>
-            <Button href="/downloads" variant="outline" size="sm" className="shrink-0">
-              Technical Documentation
-            </Button>
-          </div>
+          <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+            Manufacturing Capabilities
+          </h2>
+
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {CAPABILITIES.map((c) => (
+              <li key={c} className="card-soft flex items-start gap-3 p-5">
+                <CheckCircle2 aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-brand-600" strokeWidth={1.6} />
+                <span className="text-[14px] leading-relaxed text-ink">{c}</span>
+              </li>
+            ))}
+          </ul>
 
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {EQUIPMENT_GRID.map((item) => (
@@ -105,84 +110,75 @@ export default function ManufacturingPage() {
         </div>
       </section>
 
-      {/* Process Flow: short plain text list, not cards */}
-      <section id="process" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50/40">
+      {/* Raw Materials & Intermediate Sourcing */}
+      <section id="sourcing" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50/40">
         <ShapeOrbitalRings className="absolute -left-12 -bottom-12 -z-10 text-brand-600/[0.12]" size={260} />
-        <div className="container-page">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
-                Manufacturing Process Flow
-              </h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">
-                Our production sequence follows an integrated flow from raw synthesis to final packaging under continuous monitoring.
-              </p>
-            </div>
-            <Button href="/quality" size="sm" className="shrink-0">
-              Quality Assurance
-            </Button>
-          </div>
-
-          <div className="mt-8 rounded-md border border-line bg-white p-6 shadow-sm">
-            <ol className="grid grid-cols-2 gap-4 text-[15px] font-medium text-ink sm:grid-cols-3 lg:grid-cols-6">
-              {PROCESS_STEPS.map((step) => (
-                <li key={step} className="flex items-center gap-2 border-l-2 border-brand-600 pl-3">
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
+        <div className="container-page max-w-[860px]">
+          <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+            Raw Materials &amp; Intermediate Sourcing
+          </h2>
+          <p className="mt-4 text-[15px] leading-[1.7] text-muted">
+            We source selected raw materials, intermediates and semi-finished materials from reliable suppliers in
+            India and international markets, as required.
+          </p>
+          <p className="mt-3 text-[15px] leading-[1.7] text-muted">
+            These materials undergo further processing, formulation, blending, reaction or other manufacturing
+            operations at our facility to develop finished products in accordance with applicable product
+            specifications and customer requirements.
+          </p>
         </div>
       </section>
 
-      {/* Installed Capacity Table */}
-      <section id="capacity" className="relative isolate overflow-hidden section-padding border-t border-line bg-white">
-        <ShapeArchGateway className="absolute right-8 top-1/2 -translate-y-1/2 -z-10 hidden text-brand-600/[0.12] md:block" size={260} />
+      {/* Product Categories */}
+      <section id="categories" className="relative isolate overflow-hidden section-padding border-t border-line bg-white">
         <div className="container-page">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
-                Installed Equipment Capacity
+                Product Categories
               </h2>
               <p className="mt-2 text-[15px] leading-relaxed text-muted">
-                Summary of major reactor, filtration, and drying capacities operating under established process controls.
+                Our biostimulant product portfolio includes the following categories:
               </p>
             </div>
-            <Button href="/contact#enquiry" size="sm" className="shrink-0">
-              Capacity Enquiry
+            <Button href="/products" variant="outline" size="sm" className="shrink-0">
+              View Products
             </Button>
           </div>
 
-          <div className="mt-8 overflow-x-auto rounded-md border border-line shadow-sm">
-            <table className="w-full min-w-[500px] border-collapse text-left text-[13.5px]">
-              <caption className="sr-only">Major equipment and installed capacity</caption>
-              <thead>
-                <tr className="bg-brand-50 text-ink">
-                  <th scope="col" className="w-16 border-b border-line px-4 py-3 font-semibold">S.No</th>
-                  <th scope="col" className="border-b border-line px-4 py-3 font-semibold">Equipment / System</th>
-                  <th scope="col" className="border-b border-line px-4 py-3 font-semibold">Specification</th>
-                  <th scope="col" className="w-20 border-b border-line px-4 py-3 text-center font-semibold">Units</th>
-                </tr>
-              </thead>
-              <tbody>
-                {MAJOR_EQUIPMENT.map(([name, capacity, nos], i) => (
-                  <tr key={`${name}-${capacity}`} className="odd:bg-white even:bg-brand-50/30">
-                    <td className="border-b border-line/60 px-4 py-2.5 text-muted">{i + 1}</td>
-                    <td className="border-b border-line/60 px-4 py-2.5 font-medium text-ink">{name}</td>
-                    <td className="border-b border-line/60 px-4 py-2.5 text-muted">{capacity}</td>
-                    <td className="border-b border-line/60 px-4 py-2.5 text-center font-medium text-ink">{nos}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ul className="mt-8 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            {PRODUCT_CATEGORIES.map((c) => (
+              <li key={c} className="card-soft flex items-center gap-3 p-4 text-[14.5px] font-medium text-ink">
+                <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-brand-600" />
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Our Manufacturing Approach */}
+      <section id="approach" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50/40">
+        <div className="container-page max-w-[860px]">
+          <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+            Our Manufacturing Approach
+          </h2>
+          <p className="mt-4 text-[15px] leading-[1.7] text-muted">
+            Our manufacturing infrastructure and sourcing capabilities enable us to develop and manufacture
+            fertilizer, specialty nutrient and biostimulant products based on technical feasibility, product
+            specifications, sourcing requirements and customer needs.
+          </p>
+          <p className="mt-3 text-[15px] leading-[1.7] text-muted">
+            We focus on appropriate manufacturing processes, material selection, product consistency and
+            customer-specific requirements to support our domestic and international business.
+          </p>
         </div>
       </section>
 
       <CtaBand
-        title="Scale Your Production With Us"
-        text="Discuss contract manufacturing, custom formulations, or bulk fertilizer supply with our technical team."
-        primary={{ label: "Contact Manufacturing Team", href: "/contact#enquiry" }}
+        title="Discuss Your Manufacturing Requirement"
+        text="Contact us for customized formulations, private label manufacturing or contract manufacturing."
+        primary={{ label: "Contact Us", href: "/contact#enquiry" }}
         image="/images/cta-manufacturing.jpg"
       />
     </>

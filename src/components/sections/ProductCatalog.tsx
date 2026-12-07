@@ -3,27 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import {
-  ArrowRight,
-  Blend,
-  CheckCircle2,
-  Droplets,
-  FlaskConical,
-  Package,
-  Sprout,
-  TrendingUp,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { BotanicalLeafArc } from "@/components/ui/DecorativeShapes";
 
 const TABS = [
   { id: "all", label: "All Products" },
-  { id: "granulated", label: "Granulated NPK" },
-  { id: "organic", label: "Organic & Soil Conditioners" },
-  { id: "potash", label: "Potash & Value Added" },
-  { id: "water-soluble", label: "Water-Soluble" },
-  { id: "liquids", label: "Specialty Liquids" },
-  { id: "bio-stimulants", label: "Bio-Stimulants" },
-  { id: "custom", label: "Custom Formulations" },
+  { id: "liquid-fertilizers", label: "Liquid Fertilizers" },
+  { id: "biostimulants", label: "Biostimulant Products" },
+  { id: "specialty", label: "Specialty & Customized" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -43,7 +30,7 @@ function CategorySection({
   shaded?: boolean;
   title: string;
   description: string;
-  benefit: string;
+  benefit?: string;
   cta: string;
   children: ReactNode;
 }) {
@@ -58,10 +45,12 @@ function CategorySection({
           <span aria-hidden className="block h-[2px] w-8 bg-brand-600" />
           <h2 className="mt-3 text-[22px] font-semibold leading-snug text-ink">{title}</h2>
           <p className="mt-2.5 text-[14px] leading-[1.65] text-muted">{description}</p>
-          <p className="mt-3.5 flex items-start gap-2 text-[13px] font-medium leading-snug text-brand-800">
-            <CheckCircle2 aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-600" />
-            <span>{benefit}</span>
-          </p>
+          {benefit && (
+            <p className="mt-3.5 flex items-start gap-2 text-[13px] font-medium leading-snug text-brand-800">
+              <CheckCircle2 aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-600" />
+              <span>{benefit}</span>
+            </p>
+          )}
           <Link
             href="/contact#enquiry"
             className="mt-5 inline-flex h-10 items-center gap-2 rounded-[4px] bg-brand-600 px-4 text-[13px] font-medium text-white transition-colors hover:bg-brand-700"
@@ -76,99 +65,129 @@ function CategorySection({
   );
 }
 
-function ProductCard({
-  img,
-  title,
-  text,
-  pack,
-  cover = false,
-}: {
-  img: string;
+interface Group {
   title: string;
-  text: string;
-  pack?: string;
-  cover?: boolean;
-}) {
+  note?: string;
+  items: string[];
+  img?: string;
+}
+
+function GroupCard({ title, note, items, img }: Group) {
   return (
-    <li className="card-soft group flex h-full flex-col overflow-hidden transition-shadow hover:shadow-md">
-      <div className={`relative w-full overflow-hidden ${cover ? "aspect-[16/10] bg-brand-50/40" : "h-[140px] bg-white p-3"}`}>
-        <Image
-          src={img}
-          alt={title}
-          fill
-          sizes="(min-width: 1280px) 18vw, (min-width: 640px) 45vw, 90vw"
-          className={cover ? "object-cover transition-transform duration-300 group-hover:scale-[1.03]" : "object-contain p-2"}
-        />
-      </div>
-      <div className="flex flex-1 flex-col border-t border-line/70 p-4">
-        <h3 className="text-[14.5px] font-semibold leading-snug text-ink">{title}</h3>
-        <p className="mt-1.5 flex-1 text-[13px] leading-snug text-muted">{text}</p>
-        <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-line/60 pt-2.5">
-          <span className="text-[12px] font-medium text-ink/80">{pack ?? "Standard Packaging"}</span>
-          <Link
-            href="/contact#enquiry"
-            aria-label={`Enquire about ${title}`}
-            className="inline-flex items-center gap-1 text-[12px] font-medium text-brand-600 transition-colors hover:text-brand-800"
-          >
-            Enquire
-            <ArrowRight aria-hidden className="size-3.5" />
-          </Link>
+    <li className="card-soft flex h-full flex-col overflow-hidden">
+      {img && (
+        <div className="relative aspect-[16/8] w-full overflow-hidden bg-brand-50/40">
+          <Image
+            src={img}
+            alt={title}
+            fill
+            sizes="(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 90vw"
+            className="object-cover"
+          />
         </div>
+      )}
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="text-[15px] font-semibold leading-snug text-ink">{title}</h3>
+        {note && <p className="mt-1 text-[12.5px] leading-snug text-muted">{note}</p>}
+        <ul className="mt-3 space-y-1.5 text-[13px] text-muted">
+          {items.map((i) => (
+            <li key={i} className="flex items-start gap-2">
+              <CheckCircle2 aria-hidden className="mt-0.5 size-3.5 shrink-0 text-brand-600" />
+              <span>{i}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </li>
   );
 }
 
-const NPK = [
-  { img: "/images/npk-1.jpg", title: "NPK 17:17:17", text: "Balanced nutrition for better yield." },
-  { img: "/images/npk-2.jpg", title: "NPK 12:12:12", text: "Essential nutrients for all crops." },
-  { img: "/images/npk-3.jpg", title: "NPK 20:20:0", text: "High nitrogen & phosphorous for vigorous growth." },
-  { img: "/images/npk-4.jpg", title: "NPK 20:0:10", text: "High nitrogen & potassium for enhanced crop quality." },
+const LIQUID_FERTILIZERS: Group[] = [
+  {
+    title: "Product Categories",
+    items: [
+      "Primary Nutrient Fertilizers",
+      "Secondary Nutrient Fertilizers",
+      "Micronutrient Fertilizers",
+      "Specialty Nutrient Formulations",
+      "NPK Liquid Fertilizer Formulations",
+      "Customized Liquid Fertilizer Products",
+    ],
+  },
 ];
 
-const ORGANIC = [
-  { img: "/images/org-prom.jpg", title: "PROM", text: "Phosphate Rich Organic Manure" },
-  { img: "/images/org-cms.jpg", title: "CMS", text: "Calcium Magnesium Soil Conditioner" },
-  { img: "/images/org-manure.jpg", title: "Organic Manure", text: "For healthier soil and sustainable growth." },
-  { img: "/images/org-neem.jpg", title: "Neem Cake", text: "Natural soil enhancer and pest deterrent." },
-  { img: "/images/org-npk-natural.jpg", title: "NPK Natural Fertilizer", text: "Organic enriched fertilizer for improved soil health." },
+const BIOSTIMULANTS: Group[] = [
+  {
+    title: "Humic & Fulvic Acid Products",
+    note: "Available in different formulations and product forms.",
+    img: "/images/bio-humic.jpg",
+    items: ["Humic Acid", "Fulvic Acid", "Humic & Fulvic Acid Combinations", "Humates", "Humalite", "Potassium Humate"],
+  },
+  {
+    title: "Seaweed Extract Products",
+    note: "Available in liquid, powder, granule and other product forms.",
+    img: "/images/bio-seaweed.jpg",
+    items: ["Ascophyllum nodosum", "Kappaphycus alvarezii", "Sargassum Species", "Other Seaweed Extract Formulations"],
+  },
+  {
+    title: "Botanical Extract Products",
+    items: ["Plant Extract Formulations", "Botanical-Based Agricultural Products", "Selected Plant-Derived Extracts"],
+  },
+  {
+    title: "Amino Acids & Protein Hydrolysates",
+    img: "/images/bio-amino.jpg",
+    items: [
+      "Plant-Based Protein Hydrolysates",
+      "Animal-Based Protein Hydrolysates",
+      "Microbial-Origin Amino Acid Products",
+      "Amino Acid Formulations",
+      "Specialty Protein Hydrolysate Products",
+    ],
+  },
+  {
+    title: "Combined Biostimulant Formulations",
+    items: [
+      "Humic Acid & Seaweed Extract Combinations",
+      "Humic Acid & Protein Hydrolysate Combinations",
+      "Seaweed & Protein Hydrolysate Combinations",
+      "Humic, Fulvic & Seaweed Combinations",
+      "Botanical & Seaweed Combinations",
+      "Multi-Component Biostimulant Formulations",
+    ],
+  },
+  {
+    title: "Cell-Free Microbial & Enzyme Products",
+    items: ["Cell-Free Microbial Extracts", "Microbial-Derived Products", "Enzyme-Based Formulations", "Specialty Biochemical Products"],
+  },
+  {
+    title: "Live Microbial Products",
+    items: ["Microbial-Based Products", "Microbial Consortia", "Beneficial Microorganism Formulations", "Yeast-Based Products"],
+  },
+  {
+    title: "Specialty Biochemical Products",
+    items: ["Specialty Biochemicals", "Plant-Related Biochemical Formulations", "Selected Agricultural Biochemical Products"],
+  },
+  {
+    title: "Vitamin Products",
+    items: ["Vitamin-Based Formulations", "Specialty Vitamin Products for Agricultural Applications"],
+  },
+  {
+    title: "Antioxidant Products",
+    items: ["Antioxidant-Based Formulations", "Specialty Antioxidant Products"],
+  },
+  {
+    title: "Anti-Transpirant Products",
+    items: ["Anti-Transpirant Formulations", "Specialty Plant Care Products"],
+  },
 ];
 
-const LIQUIDS = [
-  { img: "/images/liq-primary.jpg", title: "Primary Nutrient Liquids", text: "Balanced N, P, K liquid formulations for rapid uptake." },
-  { img: "/images/liq-secondary.jpg", title: "Secondary Nutrient Liquids", text: "Calcium, Magnesium, and Sulphur (Ca, Mg, S) nutrition." },
-  { img: "/images/liq-micro.jpg", title: "Micronutrient Liquids", text: "Essential Fe, Zn, Mn, Cu, B, and Mo trace elements." },
-  { img: "/images/liq-specialty.jpg", title: "Specialty NPK Liquids", text: "Crop-stage custom liquid formulations." },
-];
-
-const BIO = [
-  { img: "/images/bio-humic.jpg", title: "Humic-Based Products", text: "Enhances root development and nutrient availability." },
-  { img: "/images/bio-seaweed.jpg", title: "Seaweed Products", text: "Natural marine extracts for plant vitality and resilience." },
-  { img: "/images/bio-amino.jpg", title: "Amino Acid / Protein Hydrolysates", text: "Supports stress recovery and active crop growth." },
-  { img: "/images/bio-other.jpg", title: "Other Plant Support Solutions", text: "Targeted bio-support for improved crop quality." },
-];
-
-const CUSTOM = [
-  {
-    icon: FlaskConical,
-    title: "Custom Nutrient Formulations",
-    text: "Tailor-made nutrient ratios developed to your exact specification.",
-  },
-  {
-    icon: Package,
-    title: "OEM / Private Label Manufacturing",
-    text: "Confidential contract manufacturing under your own brand.",
-  },
-  {
-    icon: Sprout,
-    title: "Crop & Soil Specific Solutions",
-    text: "Formulations adapted to regional soil profiles and crop stages.",
-  },
-  {
-    icon: Blend,
-    title: "Flexible Packaging Options",
-    text: "Bulk, commercial, and retail pack sizes for domestic or export.",
-  },
+const SPECIALTY_CAPABILITIES = [
+  "Specialty Nutrient Products",
+  "Customized Fertilizer Formulations",
+  "Customized Bio stimulant Formulations",
+  "Customer-Specific Product Development",
+  "Contract Manufacturing",
+  "Private Label Manufacturing",
 ];
 
 export function ProductCatalog() {
@@ -233,168 +252,53 @@ export function ProductCatalog() {
       </nav>
 
       <CategorySection
-        id="granulated"
-        title="Granulated NPK Fertilizers"
-        description="Balanced granulated NPK fertilisers designed to enhance soil fertility, promote healthy growth, and deliver consistent yields."
-        benefit="Uniform granule size for even field application."
-        cta="Enquire NPK Products"
+        id="liquid-fertilizers"
+        title="1. Liquid Fertilizers"
+        description="We offer liquid fertilizer formulations designed to meet different crop nutrient requirements and agricultural applications. Our range includes nutrient-based formulations, specialty nutrient products and customized liquid fertilizer solutions developed according to product specifications and customer requirements."
+        cta="Enquire Liquid Fertilizers"
       >
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {NPK.map((p) => (
-            <ProductCard key={p.title} {...p} pack="50 kg (HDPE Bag)" />
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {LIQUID_FERTILIZERS.map((g) => (
+            <GroupCard key={g.title} {...g} />
           ))}
         </ul>
       </CategorySection>
 
       <CategorySection
-        id="organic"
+        id="biostimulants"
         shaded
-        title="Organic Fertilizers & Soil Conditioners"
-        description="Organic fertilisers and soil conditioners that improve soil structure, enhance nutrient availability, and support long-term soil health."
-        benefit="Improves organic matter and soil microbial activity."
-        cta="Enquire Organic Products"
+        title="2. Biostimulant Products"
+        description="Our biostimulant portfolio covers a broad range of product categories, sources and formulations for agricultural applications."
+        cta="Enquire Biostimulants"
       >
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {ORGANIC.map((p) => (
-            <ProductCard key={p.title} {...p} />
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {BIOSTIMULANTS.map((g) => (
+            <GroupCard key={g.title} {...g} />
           ))}
         </ul>
       </CategorySection>
 
       <CategorySection
-        id="potash"
-        title="Potash & Value-Added Fertilizers"
-        description="Value-added potash products to strengthen crop structure, improve produce quality, and increase stress tolerance."
-        benefit="Supports higher yields under varying field conditions."
-        cta="Enquire Potash Products"
-      >
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <ul className="contents">
-            <ProductCard
-              img="/images/pdm.jpg"
-              title="Potash Derived from Molasses (PDM)"
-              text="Potassium 14.5% (Min) — enhances plant strength and crop quality."
-              pack="50 kg (Woven Bag)"
-            />
-          </ul>
-          <div className="card-soft flex flex-col justify-center p-5">
-            <div className="flex items-center gap-2.5 text-[14px] font-semibold text-ink">
-              <TrendingUp aria-hidden className="size-5 text-brand-600" />
-              Key Agronomic Benefits
-            </div>
-            <ul className="mt-4 space-y-2.5 text-[13px] text-muted">
-              <li className="flex items-center gap-2.5">
-                <CheckCircle2 aria-hidden className="size-4 shrink-0 text-brand-600" />
-                Improves plant strength and root vigour
-              </li>
-              <li className="flex items-center gap-2.5">
-                <CheckCircle2 aria-hidden className="size-4 shrink-0 text-brand-600" />
-                Enhances produce quality and weight
-              </li>
-              <li className="flex items-center gap-2.5">
-                <CheckCircle2 aria-hidden className="size-4 shrink-0 text-brand-600" />
-                Better tolerance to drought and weather stress
-              </li>
-              <li className="flex items-center gap-2.5">
-                <CheckCircle2 aria-hidden className="size-4 shrink-0 text-brand-600" />
-                Derived from natural molasses resources
-              </li>
-            </ul>
-          </div>
-        </div>
-      </CategorySection>
-
-      <CategorySection
-        id="water-soluble"
-        shaded
-        title="Water-Soluble Fertilizers"
-        description="High-purity water-soluble fertilisers engineered for drip fertigation and foliar application in high-value crops."
-        benefit="100% water-soluble for rapid nutrient uptake."
-        cta="Enquire Water-Soluble"
-      >
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <ul className="contents">
-            <ProductCard
-              img="/images/potassium-nitrate.jpg"
-              title="Potassium Nitrate 13:0:45"
-              text="High-purity water-soluble fertilizer for fertigation and foliar spray."
-              pack="1 kg & 25 kg Bags"
-            />
-          </ul>
-          <div className="card-soft flex flex-col justify-center p-5">
-            <div className="flex items-center gap-2.5 text-[14px] font-semibold text-ink">
-              <Droplets aria-hidden className="size-5 text-brand-600" />
-              Specifications &amp; Highlights
-            </div>
-            <ul className="mt-4 space-y-2.5 text-[13px] text-muted">
-              <li className="flex items-center gap-2.5">
-                <CheckCircle2 aria-hidden className="size-4 shrink-0 text-brand-600" />
-                100% water soluble — zero clogging in drip systems
-              </li>
-              <li className="flex items-center gap-2.5">
-                <CheckCircle2 aria-hidden className="size-4 shrink-0 text-brand-600" />
-                High purity grade for fertigation and foliar use
-              </li>
-              <li className="flex items-center gap-2.5">
-                <CheckCircle2 aria-hidden className="size-4 shrink-0 text-brand-600" />
-                Ideal for horticulture, fruits, and greenhouse crops
-              </li>
-              <li className="flex items-center gap-2.5">
-                <CheckCircle2 aria-hidden className="size-4 shrink-0 text-brand-600" />
-                Available in 1 kg and 25 kg moisture-barrier packs
-              </li>
-            </ul>
-          </div>
-        </div>
-      </CategorySection>
-
-      <CategorySection
-        id="liquids"
-        title="Specialty Liquid Fertilizers"
-        description="Targeted liquid nutrient formulations designed to meet specific crop-stage requirements and improve nutrient efficiency."
-        benefit="Fast absorption for foliar and fertigation programmes."
-        cta="Explore Liquid Products"
-      >
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {LIQUIDS.map((p) => (
-            <ProductCard key={p.title} {...p} pack="Liquid Formulation" cover />
-          ))}
-        </ul>
-      </CategorySection>
-
-      <CategorySection
-        id="bio-stimulants"
-        shaded
-        title="Bio-Stimulants & Plant Support"
-        description="Natural bio-stimulant and plant support solutions that improve nutrient uptake, boost stress tolerance, and enhance yield."
-        benefit="Supports stronger root growth and abiotic stress resilience."
-        cta="Explore Bio-Stimulants"
-      >
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {BIO.map((p) => (
-            <ProductCard key={p.title} {...p} pack="Bio-Support Range" cover />
-          ))}
-        </ul>
-      </CategorySection>
-
-      <CategorySection
-        id="custom"
-        title="Custom Formulations / OEM & Private Label"
-        description="We develop tailor-made fertiliser and nutrient solutions as per your crop, soil, and market requirements, with OEM and private label support."
-        benefit="Confidential formulation, testing, and flexible packaging."
+        id="specialty"
+        title="3. Specialty & Customized Products"
+        description="We undertake specialty product development and customized formulation opportunities to address specific customer requirements and emerging market needs. Our manufacturing and product development capabilities enable us to explore customized formulations, processing requirements and product specifications, subject to technical feasibility and manufacturing capabilities."
         cta="Discuss Your Requirement"
       >
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {CUSTOM.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="card-soft flex h-full flex-col p-5">
-              <span className="flex size-11 items-center justify-center rounded-md bg-brand-50 text-brand-600">
-                <Icon aria-hidden className="size-5" strokeWidth={1.6} />
-              </span>
-              <h3 className="mt-4 text-[14.5px] font-semibold leading-snug text-ink">{title}</h3>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{text}</p>
-            </li>
-          ))}
-        </ul>
+        <div className="card-soft p-6">
+          <h3 className="text-[15px] font-semibold text-ink">Our Capabilities Include</h3>
+          <ul className="mt-4 grid gap-2.5 text-[13.5px] text-muted sm:grid-cols-2">
+            {SPECIALTY_CAPABILITIES.map((c) => (
+              <li key={c} className="flex items-start gap-2.5">
+                <CheckCircle2 aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-600" />
+                <span>{c}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-[13.5px] leading-relaxed text-muted">
+            We welcome enquiries from distributors, agricultural companies, international buyers and business
+            partners seeking product development and manufacturing collaboration.
+          </p>
+        </div>
       </CategorySection>
     </div>
   );

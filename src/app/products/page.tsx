@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 export const metadata: Metadata = {
   title: "Our Products",
   description:
-    "Granulated NPK, organic and soil conditioners, potash, water-soluble and specialty liquid fertilisers, bio-stimulants and custom formulations.",
+    "Liquid fertilizers, biostimulant products and specialty & customized products, including private label and contract manufacturing.",
 };
 
 export default function ProductsPage() {
@@ -15,15 +15,29 @@ export default function ProductsPage() {
       <PageHero
         crumb="Products"
         title="Our Products"
-        subtitle="Trusted Nutrition for a Greener Tomorrow"
-        description="A comprehensive range of high-quality fertilisers, specialty nutrients, and custom solutions for healthier soil, stronger crops, and higher yields."
-        image={{ src: "/images/hero-plant-products.jpg", alt: "Granulated fertiliser, nutrient bottles, and green crop rows", position: "center 45%" }}
+        subtitle="Liquid Fertilizers • Biostimulants • Specialty Products"
+        description="Velmurugan Fertilizer Company Firm offers a range of fertilizer formulations, specialty nutrient products and bio stimulant solutions for agricultural applications and evolving market requirements."
+        image={{ src: "/images/hero-plant-products.jpg", alt: "Nutrient bottles and green crop rows", position: "center 45%" }}
       />
+
+      <section className="bg-white py-10 sm:py-12">
+        <div className="container-page max-w-[860px]">
+          <p className="text-[15px] leading-[1.7] text-muted">
+            Our product portfolio includes nutrient-based formulations, plant-origin products, seaweed extracts,
+            humic substances, amino acid products and specialty formulations in different product forms.
+          </p>
+          <p className="mt-3 text-[15px] leading-[1.7] text-muted">
+            We focus on product development, formulation, manufacturing and customized solutions to serve domestic
+            and international customers.
+          </p>
+        </div>
+      </section>
+
       <ProductCatalog />
       <CtaBand
         className="mt-8"
-        title="Let’s Grow a Healthier Tomorrow"
-        text="Partner with us for reliable products and a more sustainable future."
+        title="Developing Products. Building Partnerships."
+        text="We are committed to expanding our product portfolio, strengthening manufacturing capabilities and building long-term business relationships with customers in India and international markets."
         primary={{ label: "Enquire Now", href: "/contact#enquiry" }}
         image="/images/sugarcane-plant.jpg"
       />

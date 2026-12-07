@@ -12,20 +12,20 @@ export function TopBar() {
           </span>
           <span className="hidden items-center gap-2 md:flex">
             <Globe aria-hidden className="size-3.5 text-brand-400" />
-            Domestic | Pan-India | International Markets
+            Export partner: RTV Exports Pvt Ltd
           </span>
         </div>
         <div className="flex items-center gap-5">
           <a
-            href={`tel:${SITE.phones[0].replace(/\s/g, "")}`}
+            href={`tel:${SITE.phone.replace(/\s/g, "")}`}
             className="hidden items-center gap-2 hover:text-white sm:flex"
           >
             <Phone aria-hidden className="size-3.5 text-brand-400" />
-            {SITE.phones[0]}
+            {SITE.phone}
           </a>
-          <a href={`mailto:${SITE.exportEmail}`} className="hidden items-center gap-2 hover:text-white lg:flex">
+          <a href={`mailto:${SITE.email}`} className="hidden items-center gap-2 hover:text-white lg:flex">
             <Mail aria-hidden className="size-3.5 text-brand-400" />
-            {SITE.exportEmail}
+            {SITE.email}
           </a>
         </div>
       </div>
