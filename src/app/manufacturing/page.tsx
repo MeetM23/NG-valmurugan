@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const EQUIPMENT_GRID = [
   {
-    src: "/images/eq-glr.jpg",
+    src: "/images/eq-glr-real.jpg",
     alt: "Reaction vessel",
     caption: "Reaction & Mixing",
   },

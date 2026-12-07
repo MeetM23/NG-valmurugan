@@ -107,7 +107,7 @@ export function Header() {
 
         {/* Desktop Navigation */}
         <nav ref={navRef} aria-label="Primary" className="hidden xl:block">
-          <ul className="flex items-center gap-1 whitespace-nowrap text-[13px] font-medium text-ink">
+          <ul className="flex items-center gap-2 whitespace-nowrap text-[13px] font-medium text-ink">
             {NAV_GROUPS.map((item) => {
               const active = isGroupActive(item);
               const isOpen = openDropdown === item.label;
@@ -119,13 +119,17 @@ export function Header() {
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       onClick={() => setOpenDropdown(null)}
-                      className={`inline-flex items-center rounded-md px-3 py-2 transition-colors ${
-                        active
-                          ? "bg-brand-50 font-semibold text-brand-700"
-                          : "text-ink hover:bg-brand-50/50 hover:text-brand-700"
+                      className={`group relative inline-flex items-center px-3 py-2 transition-colors ${
+                        active ? "font-semibold text-brand-700" : "text-ink hover:text-brand-700"
                       }`}
                     >
-                      {item.label}
+                      <span>{item.label}</span>
+                      <span
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-x-3 bottom-0.5 h-[2px] origin-left rounded-full bg-brand-600 transition-transform duration-300 ease-out ${
+                          active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                        }`}
+                      />
                     </Link>
                   </li>
                 );
@@ -146,16 +150,20 @@ export function Header() {
                     aria-expanded={isOpen}
                     aria-haspopup="menu"
                     onClick={() => setOpenDropdown(isOpen ? null : item.label)}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-2 transition-colors ${
-                      active || isOpen
-                        ? "bg-brand-50 font-semibold text-brand-700"
-                        : "text-ink hover:bg-brand-50/50 hover:text-brand-700"
+                    className={`group relative inline-flex items-center gap-1.5 px-3 py-2 transition-colors ${
+                      active || isOpen ? "font-semibold text-brand-700" : "text-ink hover:text-brand-700"
                     }`}
                   >
-                    {item.label}
+                    <span>{item.label}</span>
                     <ChevronDown
                       aria-hidden
                       className={`size-3.5 transition-transform duration-150 ${isOpen ? "rotate-180" : ""}`}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-x-3 bottom-0.5 h-[2px] origin-left rounded-full bg-brand-600 transition-transform duration-300 ease-out ${
+                        active || isOpen ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                      }`}
                     />
                   </button>
 
