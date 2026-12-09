@@ -62,21 +62,18 @@ export function PageHero({
         {extra}
       </div>
 
-      {/* Full-bleed background behind content on mobile/tablet; right-hand column on desktop */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 lg:inset-y-0 lg:left-auto lg:right-0 lg:z-auto lg:h-auto lg:w-[40%]"
-      >
+      {/* Full-bleed background with a white fade from the left so the text stays readable */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <Image
           src={image.src}
           alt=""
           fill
           priority
-          sizes="(min-width: 1024px) 40vw, 100vw"
+          sizes="100vw"
           className="object-cover"
           style={{ objectPosition: image.position ?? "center" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/70 to-white/45 lg:hidden" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/70 to-white/45 lg:from-white lg:from-[28%] lg:via-white/75 lg:via-[48%] lg:to-white/0" />
       </div>
 
       {aside}
