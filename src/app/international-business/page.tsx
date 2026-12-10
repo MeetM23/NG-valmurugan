@@ -62,9 +62,9 @@ export default function InternationalBusinessPage() {
         description="Building on more than five decades of fertilizer industry experience, we serve agricultural markets through our product portfolio, manufacturing capabilities, distribution network and customer-focused business approach."
         cta={{ label: "Domestic Business", href: "#domestic" }}
         image={{
-          src: "/images/hero-world-map.jpg",
-          alt: "World shipping and export connectivity map",
-          position: "center",
+          src: "/images/hero-international.jpg",
+          alt: "Fertilizer pallets being loaded into a shipping container at an Indian port",
+          position: "center 60%",
         }}
       />
 
@@ -73,26 +73,26 @@ export default function InternationalBusinessPage() {
         <Reveal>
           <div className="container-page grid items-start gap-10 lg:grid-cols-2">
           <div>
-            <p className="text-[15px] leading-[1.7] text-muted">
+            <p className="t-body">
               Velmurugan Fertilizer Company Firm builds on more than five decades of fertilizer industry experience,
               serving agricultural markets through its product portfolio, manufacturing capabilities, distribution
               network and customer-focused business approach.
             </p>
-            <p className="mt-3 text-[15px] leading-[1.7] text-muted">
+            <p className="mt-3 t-body">
               We aim to strengthen our presence across India while expanding our business opportunities in
               international markets.
             </p>
 
-            <h2 className="mt-8 text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+            <h2 className="mt-8 t-h2">
               Domestic Business – India
             </h2>
-            <p className="mt-4 text-[15px] leading-[1.7] text-muted">
+            <p className="mt-4 t-body">
               We serve the Indian fertilizer and agricultural input markets through our product offerings, dealer and
               distributor relationships, institutional business opportunities and customer requirements. Our domestic
               business focus includes:
             </p>
             <CheckList items={DOMESTIC} />
-            <p className="mt-5 text-[15px] leading-[1.7] text-muted">
+            <p className="mt-5 t-body">
               We continue to explore opportunities to expand our market reach across India and develop long-term
               relationships with dealers, distributors, agricultural companies and institutional customers.
             </p>
@@ -116,16 +116,16 @@ export default function InternationalBusinessPage() {
       {/* International */}
       <section id="international" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50">
         <Reveal>
-          <div className="container-page max-w-[960px]">
-          <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+          <div className="container-page [&>*]:max-w-[860px]">
+          <h2 className="t-h2">
             International Business – Global Markets
           </h2>
-          <p className="mt-4 text-[15px] leading-[1.7] text-muted">
+          <p className="mt-4 t-body">
             We are developing our international business by offering fertilizer, specialty nutrient and biostimulant
             products to overseas customers. Our international product portfolio includes:
           </p>
           <CheckList items={INTERNATIONAL} />
-          <p className="mt-6 text-[15px] leading-[1.7] text-muted">
+          <p className="mt-6 t-body">
             Our international business and export activities are supported through our associate export partner,{" "}
             <strong className="font-semibold text-ink">RTV Exports Pvt Ltd</strong>.
           </p>
@@ -138,23 +138,23 @@ export default function InternationalBusinessPage() {
         <Reveal>
           <div className="container-page grid gap-10 lg:grid-cols-2">
           <div>
-            <h2 className="text-[24px] font-semibold leading-tight text-brand-800 sm:text-[28px]">
+            <h2 className="text-[24px] font-semibold leading-[1.15] tracking-[-0.022em] text-brand-800 sm:text-[28px] lg:text-[32px]">
               Product Sourcing &amp; Manufacturing
             </h2>
-            <p className="mt-4 text-[15px] leading-[1.7] text-muted">
+            <p className="mt-4 t-body">
               We source selected raw materials, intermediates and semi-finished materials from reliable suppliers in
               India and international markets, as required.
             </p>
-            <p className="mt-3 text-[15px] leading-[1.7] text-muted">
+            <p className="mt-3 t-body">
               These materials undergo further processing, formulation, blending and other manufacturing operations to
               develop finished products according to product specifications and customer requirements.
             </p>
           </div>
           <div>
-            <h2 className="text-[24px] font-semibold leading-tight text-brand-800 sm:text-[28px]">
+            <h2 className="text-[24px] font-semibold leading-[1.15] tracking-[-0.022em] text-brand-800 sm:text-[28px] lg:text-[32px]">
               Packaging &amp; Supply Solutions
             </h2>
-            <p className="mt-4 text-[15px] leading-[1.7] text-muted">
+            <p className="mt-4 t-body">
               We work towards meeting customer requirements for packaging, packing sizes, labeling and supply
               arrangements, subject to product nature, destination market regulations and order requirements.
             </p>
@@ -166,11 +166,11 @@ export default function InternationalBusinessPage() {
       {/* Opportunities */}
       <section id="opportunities" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50">
         <Reveal>
-          <div className="container-page max-w-[960px]">
-          <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+          <div className="container-page [&>*]:max-w-[860px]">
+          <h2 className="t-h2">
             Business &amp; Manufacturing Opportunities
           </h2>
-          <p className="mt-4 text-[15px] leading-[1.7] text-muted">We welcome enquiries for:</p>
+          <p className="mt-4 t-body">We welcome enquiries for:</p>
           <CheckList items={OPPORTUNITIES} />
           <div className="mt-7">
             <Button href="/contact#enquiry">Send an Enquiry</Button>

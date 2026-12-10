@@ -11,8 +11,8 @@ export { INQUIRY_TYPES };
 const MAX_MESSAGE = 500;
 
 const fieldCls =
-  "h-11 w-full rounded-[4px] border border-line bg-white px-3.5 text-[13.5px] text-ink placeholder:text-muted/75 transition-colors focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20";
-const labelCls = "mb-1.5 block text-[12.5px] font-medium text-ink";
+  "h-12 w-full rounded-xl border border-line bg-white px-4 text-[16px] text-ink placeholder:text-muted/70 transition-colors hover:border-ink/25 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15 sm:text-[14.5px]";
+const labelCls = "mb-2 block text-[13px] font-medium text-ink";
 
 interface EnquiryFormProps {
   selectedType?: string;
@@ -96,9 +96,9 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
       onSubmit={handleSubmit}
       noValidate
       aria-labelledby="enquiry-title"
-      className="rounded-md border border-line bg-white p-6 text-ink sm:p-7"
+      className="rounded-[20px] border border-line bg-white p-6 text-ink shadow-[0_24px_48px_-28px_rgba(12,31,21,0.25)] sm:p-8"
     >
-      <h2 id="enquiry-title" className="text-[22px] font-semibold leading-tight text-ink sm:text-[24px]">
+      <h2 id="enquiry-title" className="text-[24px] font-semibold leading-tight tracking-[-0.022em] text-brand-800 sm:text-[26px]">
         Send Us a Query
       </h2>
       <p className="mt-1 text-[13px] text-muted">Fields marked with * are required.</p>
@@ -121,9 +121,9 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
             }}
             aria-invalid={Boolean(errors.name)}
             placeholder="Enter your name"
-            className={`${fieldCls} ${errors.name ? "!border-ink ring-1 ring-ink" : ""}`}
+            className={`${fieldCls} ${errors.name ? "!border-red-700 ring-2 ring-red-700/15" : ""}`}
           />
-          {errors.name && <p className="mt-1 text-[11.5px] font-semibold text-ink">{errors.name}</p>}
+          {errors.name && <p className="mt-1.5 text-[12.5px] font-medium text-red-700">{errors.name}</p>}
         </div>
 
         <div>
@@ -159,9 +159,9 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
             }}
             aria-invalid={Boolean(errors.email)}
             placeholder="Enter your email"
-            className={`${fieldCls} ${errors.email ? "!border-ink ring-1 ring-ink" : ""}`}
+            className={`${fieldCls} ${errors.email ? "!border-red-700 ring-2 ring-red-700/15" : ""}`}
           />
-          {errors.email && <p className="mt-1 text-[11.5px] font-semibold text-ink">{errors.email}</p>}
+          {errors.email && <p className="mt-1.5 text-[12.5px] font-medium text-red-700">{errors.email}</p>}
         </div>
 
         <div>
@@ -181,9 +181,9 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
             }}
             aria-invalid={Boolean(errors.phone)}
             placeholder="Enter your phone number"
-            className={`${fieldCls} ${errors.phone ? "!border-ink ring-1 ring-ink" : ""}`}
+            className={`${fieldCls} ${errors.phone ? "!border-red-700 ring-2 ring-red-700/15" : ""}`}
           />
-          {errors.phone && <p className="mt-1 text-[11.5px] font-semibold text-ink">{errors.phone}</p>}
+          {errors.phone && <p className="mt-1.5 text-[12.5px] font-medium text-red-700">{errors.phone}</p>}
         </div>
 
         <div>
@@ -215,7 +215,7 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
               onChange={(e) => setInquiryType(e.target.value)}
               aria-invalid={Boolean(errors.inquiryType)}
               className={`${fieldCls} appearance-none pr-9 ${inquiryType ? "text-ink" : "text-muted"} ${
-                errors.inquiryType ? "!border-ink ring-1 ring-ink" : ""
+                errors.inquiryType ? "!border-red-700 ring-2 ring-red-700/15" : ""
               }`}
             >
               <option value="" disabled>
@@ -229,7 +229,7 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
             </select>
             <ChevronDown aria-hidden className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
           </div>
-          {errors.inquiryType && <p className="mt-1 text-[11.5px] font-semibold text-ink">{errors.inquiryType}</p>}
+          {errors.inquiryType && <p className="mt-1.5 text-[12.5px] font-medium text-red-700">{errors.inquiryType}</p>}
         </div>
 
         <div className="sm:col-span-2">
@@ -255,10 +255,10 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
             aria-invalid={Boolean(errors.message)}
             placeholder="Tell us how we can help you…"
             className={`${fieldCls} h-auto resize-y py-2.5 ${
-              errors.message ? "!border-ink ring-1 ring-ink" : ""
+              errors.message ? "!border-red-700 ring-2 ring-red-700/15" : ""
             }`}
           />
-          {errors.message && <p className="mt-1 text-[11.5px] font-semibold text-ink">{errors.message}</p>}
+          {errors.message && <p className="mt-1.5 text-[12.5px] font-medium text-red-700">{errors.message}</p>}
         </div>
       </div>
 
@@ -286,7 +286,7 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
           </span>
         </label>
         {errors.agreed && (
-          <p className="mt-1.5 flex items-center gap-1.5 text-[11.5px] font-semibold text-ink">
+          <p className="mt-1.5 flex items-center gap-1.5 text-[12.5px] font-medium text-red-700">
             <InViewIcon name="alert" aria-hidden className="size-3.5 shrink-0" />
             {errors.agreed}
           </p>
@@ -296,7 +296,7 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-brand-600 px-6 text-sm font-medium text-white transition-colors hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+        className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-7 text-[14.5px] font-medium text-white transition-colors hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
       >
         {status === "submitting" ? (
           <>
@@ -314,7 +314,7 @@ export function EnquiryForm({ selectedType, onTypeChange }: EnquiryFormProps) {
       {status === "composed" && (
         <p
           role="status"
-          className="mt-4 flex items-start gap-2 rounded-md border border-brand-100 bg-brand-50/70 p-3 text-[12.5px] leading-snug text-brand-800"
+          className="mt-4 flex items-start gap-2 rounded-xl border border-brand-100 bg-brand-50 p-3.5 text-[12.5px] leading-snug text-brand-800"
         >
           <InViewIcon name="check" aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-600" />
           <span>Your email app should now open with this enquiry pre-filled. Please press send there to complete it.</span>

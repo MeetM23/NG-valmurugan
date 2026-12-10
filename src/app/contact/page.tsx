@@ -22,7 +22,7 @@ export default function ContactPage() {
 
       {/* Contact Information */}
       <Reveal>
-      <section className="relative isolate overflow-hidden container-page mt-14 grid items-start gap-8 lg:grid-cols-[0.85fr_2fr]">
+      <section className="relative isolate overflow-hidden container-page mt-16 grid items-start gap-10 sm:mt-20 lg:grid-cols-[0.85fr_2fr] lg:gap-14">
         <div>
           <Eyebrow>Contact Us</Eyebrow>
           <SectionTitle className="mt-1">{SITE.name}</SectionTitle>
@@ -33,16 +33,16 @@ export default function ContactPage() {
         </div>
 
         <ul className="stagger-grid grid gap-4 sm:grid-cols-2">
-          <li data-icon-trigger className="card-soft flex h-full flex-col bg-brand-50 p-6">
-            <span className="flex size-10 items-center justify-center rounded-md bg-brand-50 text-brand-600">
+          <li data-icon-trigger className="card-soft flex h-full flex-col bg-brand-50 p-6 sm:p-7">
+            <span className="flex size-10 items-center justify-center rounded-full bg-white text-brand-600">
               <MapPin aria-hidden className="size-5" strokeWidth={1.6} />
             </span>
             <h3 className="mt-4 text-[16px] font-semibold text-ink">Location</h3>
             <p className="mt-2 text-[13.5px] text-muted">{SITE.addressOneLine}</p>
           </li>
 
-          <li data-icon-trigger className="card-soft flex h-full flex-col bg-brand-50 p-6">
-            <span className="flex size-10 items-center justify-center rounded-md bg-brand-50 text-brand-600">
+          <li data-icon-trigger className="card-soft flex h-full flex-col bg-brand-50 p-6 sm:p-7">
+            <span className="flex size-10 items-center justify-center rounded-full bg-white text-brand-600">
               <Phone aria-hidden className="size-5" strokeWidth={1.6} />
             </span>
             <h3 className="mt-4 text-[16px] font-semibold text-ink">Phone</h3>
@@ -53,8 +53,8 @@ export default function ContactPage() {
             </p>
           </li>
 
-          <li data-icon-trigger className="card-soft flex h-full flex-col bg-brand-50 p-6">
-            <span className="flex size-10 items-center justify-center rounded-md bg-brand-50 text-brand-600">
+          <li data-icon-trigger className="card-soft flex h-full flex-col bg-brand-50 p-6 sm:p-7">
+            <span className="flex size-10 items-center justify-center rounded-full bg-white text-brand-600">
               <Mail aria-hidden className="size-5" strokeWidth={1.6} />
             </span>
             <h3 className="mt-4 text-[16px] font-semibold text-ink">Email</h3>
@@ -65,12 +65,12 @@ export default function ContactPage() {
             </p>
           </li>
 
-          <li data-icon-trigger className="card-soft flex h-full flex-col bg-brand-50 p-6">
-            <span className="flex size-10 items-center justify-center rounded-md bg-brand-50 text-brand-600">
+          <li data-icon-trigger className="card-soft flex h-full flex-col bg-brand-50 p-6 sm:p-7">
+            <span className="flex size-10 items-center justify-center rounded-full bg-white text-brand-600">
               <Globe aria-hidden className="size-5" strokeWidth={1.6} />
             </span>
             <h3 className="mt-4 text-[16px] font-semibold text-ink">Website</h3>
-            <p className="mt-2 break-all text-[13.5px] text-muted">
+            <p className="mt-2 break-words text-[13.5px] text-muted [overflow-wrap:anywhere]">
               <a
                 href={SITE.website}
                 target="_blank"
@@ -87,8 +87,8 @@ export default function ContactPage() {
 
       {/* Location & Google Map */}
       <Reveal>
-      <section className="container-page mt-10 grid gap-6 lg:grid-cols-[1fr_1.45fr]">
-        <div className="relative isolate overflow-hidden flex flex-col justify-between rounded-md bg-brand-600 p-7 text-white sm:p-8">
+      <section className="container-page mt-8 grid gap-6 lg:grid-cols-[1fr_1.45fr]">
+        <div className="relative isolate overflow-hidden flex flex-col justify-between rounded-[20px] bg-brand-800 p-7 text-white sm:p-9">
           <div>
             <div data-icon-trigger className="flex items-start gap-3.5">
               <MapPin aria-hidden className="mt-0.5 size-6 shrink-0 text-white" strokeWidth={1.6} />
@@ -110,14 +110,14 @@ export default function ContactPage() {
               href={mapsDirections}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center gap-2 rounded-[4px] border border-white bg-white px-5 text-[13.5px] font-medium text-brand-600 transition-colors hover:bg-brand-50"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-white bg-white px-6 text-[14px] font-medium text-brand-800 transition-colors hover:bg-brand-50"
             >
               Get Directions <ArrowRight aria-hidden className="size-4" />
             </a>
           </div>
         </div>
 
-        <div className="min-h-[280px] overflow-hidden rounded-md border border-line bg-brand-50/30 lg:min-h-[320px]">
+        <div className="min-h-[280px] overflow-hidden rounded-[20px] border border-line bg-brand-50 lg:min-h-[320px]">
           <iframe
             title="Map showing the location of Velmurugan Fertilizer Company Firm in Villupuram"
             src={mapsEmbed}
@@ -131,8 +131,8 @@ export default function ContactPage() {
 
       {/* Business Enquiries */}
       <Reveal>
-      <section className="container-page mb-16 mt-12">
-        <h2 className="text-[24px] font-semibold leading-tight text-brand-800 sm:text-[28px]">Business Enquiries</h2>
+      <section className="container-page mb-20 mt-16 sm:mt-20">
+        <h2 className="text-[24px] font-semibold leading-[1.15] tracking-[-0.022em] text-brand-800 sm:text-[28px] lg:text-[32px]">Business Enquiries</h2>
         <ul className="stagger-grid mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {INQUIRY_TYPES.map((t) => (
             <li key={t} className="card-soft flex items-center gap-3 p-4 text-[14.5px] font-medium text-ink">

@@ -41,216 +41,226 @@ export default function HomePage() {
       {/* 1. Hero */}
       <HeroCarousel />
 
-      <section className="border-b border-line/80 bg-white py-8 sm:py-10">
+      {/* Positioning statement */}
+      <section className="bg-white py-14 sm:py-20">
         <div className="container-page">
-          <p className="mx-auto max-w-[760px] text-center text-[15px] leading-[1.7] text-muted sm:text-[16px]">
-            Liquid Fertilizer &amp; Biostimulant Products Manufacturing. Building upon our established experience in
-            granulated fertilizer manufacturing, Velmurugan Fertilizer Company Firm – Unit II is expanding its
-            manufacturing capabilities into liquid fertilizers and biostimulant products for domestic, Pan-India
-            and international markets.
-          </p>
-
-          {/* Horizontal Credibility Strip */}
-          <div className="mt-7 border-t border-line/80 pt-5 sm:pt-7">
-            <div className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4 items-center justify-items-start pl-2 sm:justify-items-center sm:pl-0">
-              <div data-icon-trigger className="flex items-center gap-2 sm:gap-2.5 text-muted">
-                <InViewIcon name="award" className="size-4 sm:size-5 text-brand-700/70 shrink-0" strokeWidth={1.75} />
-                <span className="text-[11.5px] sm:text-[13px] font-semibold tracking-tight">Established Experience</span>
-              </div>
-              <div data-icon-trigger className="flex items-center gap-2 sm:gap-2.5 text-muted">
-                <InViewIcon name="factory" className="size-4 sm:size-5 text-brand-700/70 shrink-0" strokeWidth={1.75} />
-                <span className="text-[11.5px] sm:text-[13px] font-semibold tracking-tight">Manufacturing Infrastructure</span>
-              </div>
-              <div data-icon-trigger className="flex items-center gap-2 sm:gap-2.5 text-muted">
-                <InViewIcon name="flask" className="size-4 sm:size-5 text-brand-700/70 shrink-0" strokeWidth={1.75} />
-                <span className="text-[11.5px] sm:text-[13px] font-semibold tracking-tight">Product Development</span>
-              </div>
-              <div data-icon-trigger className="flex items-center gap-2 sm:gap-2.5 text-muted">
-                <InViewIcon name="handshake" className="size-4 sm:size-5 text-brand-700/70 shrink-0" strokeWidth={1.75} />
-                <span className="text-[11.5px] sm:text-[13px] font-semibold tracking-tight">Customer-Focused Approach</span>
-              </div>
-            </div>
+          <div className="mx-auto max-w-[800px] text-center">
+            <p className="t-eyebrow">Liquid Fertilizer &amp; Biostimulant Products Manufacturing</p>
+            <p className="mt-5 text-[19px] font-medium leading-[1.5] tracking-[-0.014em] text-brand-800 sm:text-[24px]">
+              Building upon our established experience in granulated fertilizer manufacturing, Velmurugan Fertilizer
+              Company Firm – Unit II is expanding its manufacturing capabilities into liquid fertilizers and
+              biostimulant products for domestic, Pan-India and international markets.
+            </p>
           </div>
+
+          <ul className="mx-auto mt-12 grid max-w-[1000px] grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-8 lg:grid-cols-4 lg:gap-x-4">
+            {[
+              { icon: "award", label: "Established Experience" },
+              { icon: "factory", label: "Manufacturing Infrastructure" },
+              { icon: "flask", label: "Product Development" },
+              { icon: "handshake", label: "Customer-Focused Approach" },
+            ].map((item) => (
+              <li
+                key={item.label}
+                data-icon-trigger
+                className="flex flex-col items-center gap-3 text-center sm:flex-row sm:justify-center sm:text-left"
+              >
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-50">
+                  <InViewIcon
+                    name={item.icon as "award" | "factory" | "flask" | "handshake"}
+                    className="size-5 text-brand-600"
+                    strokeWidth={1.6}
+                  />
+                </span>
+                <span className="text-[13.5px] font-medium leading-snug text-ink">{item.label}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* Trust band */}
-      <section aria-label="Company at a glance" className="border-y border-line bg-brand-50 text-ink">
+      {/* At a glance */}
+      <section aria-label="Company at a glance" className="border-y border-line bg-brand-50">
         <Reveal>
-          <div className="container-page grid grid-cols-1 divide-y divide-line py-2 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            <div className="px-4 py-5 text-center sm:py-6">
-              <p className="text-[20px] font-bold tracking-tight text-brand-600 sm:text-[22px]">
-                Since <CountUp start={1950} end={1975} duration={1000} />
+          <div className="container-page grid grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div className="px-4 py-8 text-center sm:py-12">
+              <p className="text-[38px] font-semibold leading-none tracking-[-0.035em] text-brand-800 sm:text-[48px]">
+                <span className="mr-2 text-[15px] font-medium tracking-normal text-muted sm:text-[16px]">Since</span>
+                <CountUp start={1950} end={1975} duration={1000} />
               </p>
-              <p className="mt-1 text-[12.5px] text-ink">Built on fertilizer manufacturing experience</p>
+              <p className="mt-3 text-[13.5px] text-muted">Built on fertilizer manufacturing experience</p>
             </div>
-            <div className="px-4 py-5 text-center sm:py-6">
-              <p className="text-[20px] font-bold tracking-tight text-brand-600 sm:text-[22px]">
+            <div className="px-4 py-8 text-center sm:py-12">
+              <p className="text-[38px] font-semibold leading-none tracking-[-0.035em] text-brand-800 sm:text-[48px]">
                 <CountUp start={0} end={50} duration={1000} suffix="+ Years" />
               </p>
-              <p className="mt-1 text-[12.5px] text-ink">Of fertilizer industry experience</p>
+              <p className="mt-3 text-[13.5px] text-muted">Of fertilizer industry experience</p>
             </div>
-            <div className="px-4 py-5 text-center sm:py-6">
-              <p className="text-[20px] font-bold tracking-tight text-brand-600 sm:text-[22px]">Domestic · Pan-India · International</p>
-              <p className="mt-1 text-[12.5px] text-ink">Markets we serve</p>
+            <div className="flex flex-col justify-center px-4 py-8 text-center sm:py-12">
+              <p className="text-[20px] font-semibold leading-snug tracking-[-0.02em] text-brand-800 sm:text-[22px]">
+                Domestic · Pan-India · International
+              </p>
+              <p className="mt-3 text-[13.5px] text-muted">Markets we serve</p>
             </div>
           </div>
         </Reveal>
       </section>
 
       {/* About */}
-      <section className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-20 bg-white">
+      <section className="section-padding bg-white">
         <Reveal>
-          <div className="container-page grid items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-14">
-          <div>
-            <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
-              About Our Company
-            </h2>
-            <p className="mt-3.5 sm:mt-4 text-[15px] leading-[1.7] text-muted">
-              Velmurugan Fertilizer Company Firm – Unit II, based in Villupuram, Tamil Nadu, India, builds upon our
-              long-standing experience in the fertilizer industry and represents our expanding manufacturing
-              capabilities and product portfolio.
-            </p>
-            <p className="mt-3 text-[15px] leading-[1.7] text-muted">
-              With an established foundation in granulated fertilizer manufacturing, we are expanding into liquid
-              fertilizer manufacturing and biostimulant products, focusing on specialty products, manufacturing
-              capabilities and evolving customer requirements.
-            </p>
-            <p className="mt-3 text-[15px] leading-[1.7] text-muted">
-              Our objective is to combine our industry experience, manufacturing infrastructure and product
-              development capabilities to serve agricultural and fertilizer markets in India and internationally.
-            </p>
-            <div className="mt-5 sm:mt-6">
-              <Button href="/about">Our Story</Button>
+          <div className="container-page grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+            <div>
+              <h2 className="t-h2">About Our Company</h2>
+              <p className="t-body mt-5">
+                Velmurugan Fertilizer Company Firm – Unit II, based in Villupuram, Tamil Nadu, India, builds upon our
+                long-standing experience in the fertilizer industry and represents our expanding manufacturing
+                capabilities and product portfolio.
+              </p>
+              <p className="t-body mt-4">
+                With an established foundation in granulated fertilizer manufacturing, we are expanding into liquid
+                fertilizer manufacturing and biostimulant products, focusing on specialty products, manufacturing
+                capabilities and evolving customer requirements.
+              </p>
+              <p className="t-body mt-4">
+                Our objective is to combine our industry experience, manufacturing infrastructure and product
+                development capabilities to serve agricultural and fertilizer markets in India and internationally.
+              </p>
+              <div className="mt-8">
+                <Button href="/about">Our Story</Button>
+              </div>
             </div>
-          </div>
-          <div className="relative">
-            <div className="art-frame aspect-[16/10]">
+            <div className="art-frame aspect-[4/3] sm:aspect-[16/10]">
               <Image
                 src="/images/about-soil.jpg"
                 alt="Young crop seedling growing in enriched soil"
                 fill
-                sizes="(min-width: 1024px) 46vw, 100vw"
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />
             </div>
           </div>
-        </div>
         </Reveal>
       </section>
 
       {/* Key Highlights */}
-      <section className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-18 border-t border-line bg-brand-50">
+      <section className="section-padding border-t border-line bg-brand-50">
         <Reveal>
-          <div className="container-page">
-          <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">Key Highlights</h2>
-          <ul className="stagger-grid mt-7 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-            {KEY_HIGHLIGHTS.map((item) => (
-              <li key={item} className="card-soft flex items-start gap-3 p-4 text-[14.5px] font-medium leading-snug text-ink">
-                <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full bg-brand-600" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+          <div className="container-page grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <h2 className="t-h2 lg:sticky lg:top-28 lg:self-start">Key Highlights</h2>
+            <ol className="grid border-t border-line sm:grid-cols-2 sm:gap-x-10">
+              {KEY_HIGHLIGHTS.map((item, i) => (
+                <li key={item} className="flex items-baseline gap-4 border-b border-line py-5">
+                  <span aria-hidden="true" className="w-6 shrink-0 text-[12px] font-semibold tabular-nums text-brand-600">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-[15.5px] font-medium leading-snug tracking-[-0.005em] text-ink">{item}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </Reveal>
       </section>
 
       {/* Product Range */}
-      <section className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-20 border-t border-line bg-white">
+      <section className="section-padding bg-white">
         <Reveal>
           <div className="container-page">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
-                Our Products
-              </h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">
-                Liquid fertilizers, biostimulants and specialty products for agricultural applications and evolving market requirements.
-              </p>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div className="max-w-[640px]">
+                <h2 className="t-h2">Our Products</h2>
+                <p className="t-lead mt-4">
+                  Liquid fertilizers, biostimulants and specialty products for agricultural applications and evolving
+                  market requirements.
+                </p>
+              </div>
+              <Link
+                href="/products"
+                className="group inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap text-[14.5px] font-medium text-brand-600 hover:text-brand-800"
+              >
+                View All Products
+                <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">
+                  →
+                </span>
+              </Link>
             </div>
-            <Link
-              href="/products"
-              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-brand-600 hover:underline"
-            >
-              View All Products <span aria-hidden="true">→</span>
-            </Link>
-          </div>
 
-          <ul className="stagger-grid mt-7 sm:mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-3 sm:gap-5">
-            {PRODUCT_CATEGORIES.map((cat) => (
-              <li key={cat.name} className="card-soft group overflow-hidden">
-                <Link href={cat.href} className="flex h-full flex-col">
-                  <div className="relative aspect-[4/3] overflow-hidden bg-brand-50/40">
-                    <Image
-                      src={cat.src}
-                      alt={cat.name}
-                      fill
-                      sizes="(min-width: 1024px) 32vw, (min-width: 640px) 32vw, 100vw"
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-3.5 sm:p-4 text-center">
-                    <h3 className="text-[15px] font-semibold text-ink transition-colors group-hover:text-brand-700">
-                      {cat.name}
-                    </h3>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+            <ul className="stagger-grid mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-6 lg:mt-12">
+              {PRODUCT_CATEGORIES.map((cat) => (
+                <li key={cat.name} className="card-soft group overflow-hidden">
+                  <Link href={cat.href} className="flex h-full flex-row items-stretch sm:flex-col">
+                    <div className="relative aspect-square w-[38%] shrink-0 overflow-hidden bg-brand-50 sm:aspect-[4/3] sm:w-full">
+                      <Image
+                        src={cat.src}
+                        alt={cat.name}
+                        fill
+                        sizes="(min-width: 640px) 33vw, 38vw"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      />
+                    </div>
+                    <div className="flex flex-1 items-center justify-between gap-3 px-4 py-4 sm:px-5">
+                      <h3 className="text-[15.5px] font-semibold tracking-[-0.01em] text-ink">{cat.name}</h3>
+                      <span
+                        aria-hidden="true"
+                        className="text-brand-600 transition-transform duration-200 group-hover:translate-x-0.5"
+                      >
+                        →
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Reveal>
       </section>
 
       {/* Manufacturing */}
-      <section className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-20 border-t border-line bg-brand-50">
+      <section className="section-padding border-t border-line bg-brand-50">
         <Reveal>
-          <div className="container-page grid items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-14">
-          <div>
-            <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
-              Manufacturing &amp; Unit II
-            </h2>
-            <p className="mt-3.5 sm:mt-4 text-[15px] leading-[1.7] text-muted">
-              Our manufacturing facility is equipped with process infrastructure for reaction, mixing, filtration,
-              separation, drying, liquid formulation and related manufacturing operations.
-            </p>
-            <div className="mt-5 sm:mt-6">
-              <Button href="/manufacturing">Explore Manufacturing</Button>
-            </div>
-          </div>
-          <div className="relative">
-            <div className="art-frame aspect-[16/10]">
+          <div className="container-page grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+            <div className="art-frame order-last aspect-[4/3] sm:aspect-[16/10] lg:order-first">
               <Image
                 src="/images/hero-tank.jpg"
                 alt="Process reactors and utilities inside the Unit II facility"
                 fill
-                sizes="(min-width: 1024px) 46vw, 100vw"
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />
             </div>
+            <div>
+              <h2 className="t-h2">Manufacturing &amp; Unit II</h2>
+              <p className="t-body mt-5">
+                Our manufacturing facility is equipped with process infrastructure for reaction, mixing, filtration,
+                separation, drying, liquid formulation and related manufacturing operations.
+              </p>
+              <div className="mt-8">
+                <Button href="/manufacturing">Explore Manufacturing</Button>
+              </div>
+            </div>
           </div>
-        </div>
         </Reveal>
       </section>
 
       {/* Domestic & International Business */}
-      <section className="relative isolate overflow-hidden py-12 sm:py-16 lg:py-18 border-t border-line bg-white">
+      <section className="bg-white py-14 sm:py-20">
         <Reveal>
-          <div className="container-page flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-          <div className="max-w-[680px]">
-            <h2 className="text-[22px] font-semibold text-brand-800 sm:text-[26px] lg:text-[28px]">
-              Serving Agricultural Markets in India and Abroad
-            </h2>
-            <p className="mt-2.5 text-[15px] leading-[1.65] text-muted">
-              We aim to strengthen our presence across India while expanding our business opportunities in
-              international markets.
-            </p>
+          <div className="container-page">
+            <div className="flex flex-col items-start justify-between gap-7 rounded-[20px] border border-line bg-white p-7 sm:p-10 md:flex-row md:items-center">
+              <div className="max-w-[640px]">
+                <h2 className="text-[24px] font-semibold leading-[1.15] tracking-[-0.022em] text-brand-800 sm:text-[30px]">
+                  Serving Agricultural Markets in India and Abroad
+                </h2>
+                <p className="t-body mt-3">
+                  We aim to strengthen our presence across India while expanding our business opportunities in
+                  international markets.
+                </p>
+              </div>
+              <Button href="/international-business" variant="outline" className="shrink-0">
+                Domestic &amp; International Business
+              </Button>
+            </div>
           </div>
-          <Button href="/international-business" variant="outline" className="shrink-0">
-            Domestic &amp; International Business
-          </Button>
-        </div>
         </Reveal>
       </section>
 

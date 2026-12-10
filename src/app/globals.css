@@ -1,41 +1,53 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens
+ * Brand green #087a3f comes from the company emblem. Everything else is a quiet,
+ * green-tinted neutral so the emblem and photography carry the colour.
+ */
 @theme inline {
-  /* Approved palette: green #087a3f, white #ffffff, off-white #f5f7f5, dark text #26352b. */
-  --color-brand-950: #26352b;
-  --color-brand-900: #26352b;
-  --color-brand-800: #26352b;
-  --color-brand-700: #087a3f;
+  --color-brand-950: #0c1f15;
+  --color-brand-900: #10291b;
+  --color-brand-800: #0e3b22;
+  --color-brand-700: #076a37;
   --color-brand-600: #087a3f;
   --color-brand-500: #087a3f;
-  --color-brand-400: #087a3f;
-  --color-brand-100: #f5f7f5;
-  --color-brand-50: #f5f7f5;
-  --color-ink: #26352b;
-  --color-muted: #26352b;
-  --color-line: color-mix(in srgb, #26352b 14%, transparent);
+  --color-brand-400: #4cae7a;
+  --color-brand-100: #e4eee8;
+  --color-brand-50: #f4f7f4;
 
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-poppins), system-ui, sans-serif;
-  --font-script: var(--font-script), cursive;
+  --color-ink: #14231a;
+  --color-muted: #55645a;
+  --color-line: rgba(16, 36, 26, 0.11);
+
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
   --background: #ffffff;
-  --foreground: #26352b;
+  --foreground: #14231a;
+  --radius-card: 14px;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
   overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  font-feature-settings: "cv11", "ss03";
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
 
@@ -44,87 +56,105 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: rgba(8, 122, 63, 0.18);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10;
   }
   .section-padding {
-    @apply py-16 lg:py-24;
+    @apply py-16 sm:py-20 lg:py-28;
   }
+
+  /* ---------- Typography scale ---------- */
+  .t-eyebrow {
+    @apply text-[11.5px] font-semibold uppercase tracking-[0.14em] text-brand-600;
+  }
+  .t-h2 {
+    @apply text-[28px] font-semibold leading-[1.12] tracking-[-0.025em] text-brand-800 sm:text-[34px] lg:text-[40px];
+  }
+  .t-lead {
+    @apply text-[16px] leading-[1.65] text-muted sm:text-[17px];
+  }
+  .t-body {
+    @apply text-[15px] leading-[1.7] text-muted;
+  }
+
+  /* ---------- Surfaces ---------- */
   .card-soft {
-    @apply rounded-xl border border-white/75 bg-white/70 shadow-[0_4px_20px_rgba(2,42,32,0.06)] ring-1 ring-inset ring-brand-600/10 backdrop-blur-md backdrop-saturate-150 transition-[transform,box-shadow,border-color,background-color] duration-300 ease-out hover:-translate-y-1 hover:border-brand-500/45 hover:bg-white/85 hover:shadow-[0_12px_30px_rgba(2,42,32,0.1)];
+    @apply rounded-[14px] border border-line bg-white transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-brand-600/35 hover:shadow-[0_14px_32px_-18px_rgba(12,31,21,0.28)];
   }
-
   .art-frame {
-    @apply relative overflow-hidden rounded-md;
+    @apply relative overflow-hidden rounded-[14px] bg-brand-50;
   }
 
-  /* Scroll-triggered reveal */
+  /* ---------- Scroll reveal: opacity + 12px rise only ---------- */
   .reveal {
     opacity: 0;
-    transform: translateY(18px) scale(0.985);
+    transform: translateY(12px);
     transition:
-      opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
-      transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: opacity, transform;
+      opacity 640ms var(--ease-out-expo),
+      transform 640ms var(--ease-out-expo);
   }
   .reveal-visible {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: none;
   }
 
-  /* Staggered grid children inside a Reveal */
   .reveal .stagger-grid > * {
     opacity: 0;
-    transform: translateY(14px) scale(0.98);
+    transform: translateY(10px);
     transition:
-      opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
-      transform 540ms cubic-bezier(0.16, 1, 0.3, 1),
-      border-color 200ms ease;
+      opacity 560ms var(--ease-out-expo),
+      transform 560ms var(--ease-out-expo),
+      border-color 250ms ease,
+      box-shadow 300ms ease;
   }
   .reveal-visible .stagger-grid > * {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: none;
   }
-  .reveal-visible .stagger-grid > *:nth-child(1) { transition-delay: 40ms; }
-  .reveal-visible .stagger-grid > *:nth-child(2) { transition-delay: 95ms; }
-  .reveal-visible .stagger-grid > *:nth-child(3) { transition-delay: 150ms; }
-  .reveal-visible .stagger-grid > *:nth-child(4) { transition-delay: 205ms; }
-  .reveal-visible .stagger-grid > *:nth-child(5) { transition-delay: 260ms; }
-  .reveal-visible .stagger-grid > *:nth-child(6) { transition-delay: 315ms; }
-  .reveal-visible .stagger-grid > *:nth-child(7) { transition-delay: 370ms; }
-  .reveal-visible .stagger-grid > *:nth-child(8) { transition-delay: 425ms; }
-  .reveal-visible .stagger-grid > *:nth-child(n + 9) { transition-delay: 460ms; }
+  .reveal-visible .stagger-grid > *:nth-child(1) { transition-delay: 30ms; }
+  .reveal-visible .stagger-grid > *:nth-child(2) { transition-delay: 80ms; }
+  .reveal-visible .stagger-grid > *:nth-child(3) { transition-delay: 130ms; }
+  .reveal-visible .stagger-grid > *:nth-child(4) { transition-delay: 180ms; }
+  .reveal-visible .stagger-grid > *:nth-child(5) { transition-delay: 230ms; }
+  .reveal-visible .stagger-grid > *:nth-child(6) { transition-delay: 280ms; }
+  .reveal-visible .stagger-grid > *:nth-child(n + 7) { transition-delay: 320ms; }
 
-  /* Hero entrance choreography */
+  /* ---------- Hero entrance ---------- */
   .animate-fade-up {
-    animation: fadeUp 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: fadeUp 700ms var(--ease-out-expo) both;
   }
   .animate-fade-up-1 {
-    animation: fadeUp 620ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+    animation: fadeUp 700ms var(--ease-out-expo) 80ms both;
   }
   .animate-fade-up-2 {
-    animation: fadeUp 620ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+    animation: fadeUp 700ms var(--ease-out-expo) 160ms both;
   }
   .animate-fade-up-3 {
-    animation: fadeUp 620ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+    animation: fadeUp 700ms var(--ease-out-expo) 240ms both;
   }
   .animate-fade-up-delay {
-    animation: fadeUp 680ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
+    animation: fadeUp 760ms var(--ease-out-expo) 150ms both;
   }
 
-  /* Ambient B2B motion */
-  .animate-float-slow {
-    animation: floatSlow 6s ease-in-out infinite;
-  }
-  .animate-float-delayed {
-    animation: floatSlow 6.5s ease-in-out -2.8s infinite;
-  }
-  .animate-drift-slow {
-    animation: driftSlow 16s ease-in-out infinite;
-  }
   .animate-ken-burns {
     animation: kenBurns 18s ease-out forwards;
   }
@@ -141,39 +171,17 @@ h4 {
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(0.985);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-@keyframes driftSlow {
-  0%, 100% {
-    transform: translate(0px, 0px) rotate(0deg);
-  }
-  50% {
-    transform: translate(4px, -6px) rotate(1.5deg);
+    transform: none;
   }
 }
 
 @keyframes kenBurns {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.06);
-  }
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -191,13 +199,11 @@ h4 {
   .animate-fade-up-2,
   .animate-fade-up-3,
   .animate-fade-up-delay,
-  .animate-float-slow,
-  .animate-float-delayed,
-  .animate-drift-slow,
   .animate-ken-burns {
     animation: none;
   }
   .card-soft {
     transition: none;
+    transform: none !important;
   }
 }

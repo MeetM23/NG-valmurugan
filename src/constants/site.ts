@@ -1,4 +1,4 @@
-import type { Download, NavGroup, NavItem } from "@/types";
+import type { NavGroup, NavItem } from "@/types";
 
 export const SITE = {
   name: "Velmurugan Fertilizer Company Firm",
@@ -53,19 +53,3 @@ export const FOOTER_PRODUCTS: NavItem[] = [
   { label: "Specialty & Customized Products", href: "/products#specialty" },
   { label: "All Products", href: "/products" },
 ];
-
-/**
- * Drop the real PDFs into /public/downloads and flip `available` to true.
- * Until then the buttons route visitors to the enquiry form instead of a 404.
- */
-export const DOWNLOADS: Download[] = [
-  { title: "Company Profile", description: "Learn about our journey, vision and capabilities.", category: "Company Information", file: "/downloads/company-profile.pdf", available: false, tone: "green" },
-  { title: "Product Brochure", description: "Complete range of fertilizers and specialty products.", category: "Product Brochures", file: "/downloads/product-brochure.pdf", available: false, tone: "blue" },
-  { title: "Technical Data Sheets", description: "Detailed product specifications and application guidelines.", category: "Technical Documents", file: "/downloads/technical-data-sheets.pdf", available: false, tone: "green" },
-  { title: "Certifications", description: "Our quality, safety and compliance certificates.", category: "Certifications", file: "/downloads/certifications.pdf", available: false, tone: "red" },
-  { title: "Other Resources", description: "Additional documents, presentations and updates.", category: "Other Resources", file: "/downloads/other-resources.pdf", available: false, tone: "orange" },
-];
-
-export function downloadHref(doc: Pick<Download, "file" | "available">): string {
-  return doc.available ? doc.file : "/contact#enquiry";
-}

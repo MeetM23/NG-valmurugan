@@ -38,13 +38,12 @@ function CategorySection({
   return (
     <section
       id={id}
-      className={`relative isolate overflow-hidden scroll-mt-[132px] border-t border-line py-12 lg:py-14 ${shaded ? "bg-brand-50" : "bg-white"}`}
+      className={`relative isolate overflow-hidden scroll-mt-[132px] border-t border-line py-14 sm:py-16 lg:py-20 ${shaded ? "bg-brand-50" : "bg-white"}`}
     >
-      <div className="container-page grid gap-8 lg:grid-cols-[290px_1fr] lg:items-start">
+      <div className="container-page grid gap-8 lg:grid-cols-[300px_1fr] lg:items-start lg:gap-14">
         <div className="relative lg:sticky lg:top-[140px]">
-          <span aria-hidden className="block h-[2px] w-8 bg-brand-600" />
-          <h2 className="mt-3 text-[22px] font-semibold leading-snug text-ink">{title}</h2>
-          <p className="mt-2.5 text-[14px] leading-[1.65] text-muted">{description}</p>
+          <h2 className="text-[24px] font-semibold leading-[1.15] tracking-[-0.022em] text-brand-800 sm:text-[28px]">{title}</h2>
+          <p className="mt-3 text-[14.5px] leading-[1.7] text-muted">{description}</p>
           {benefit && (
             <p data-icon-trigger className="mt-3.5 flex items-start gap-2 text-[13px] font-medium leading-snug text-brand-800">
               <InViewIcon name="check" aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-600" />
@@ -53,7 +52,7 @@ function CategorySection({
           )}
           <Link
             href="/contact#enquiry"
-            className="mt-5 inline-flex h-10 items-center gap-2 rounded-[4px] bg-brand-600 px-4 text-[13px] font-medium text-white transition-colors hover:bg-brand-800"
+            className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-brand-600 px-5 text-[13.5px] font-medium text-white transition-colors hover:bg-brand-800"
           >
             {cta}
             <ArrowRight aria-hidden className="size-4" />
@@ -89,9 +88,9 @@ function GroupCard({ title, note, items, img }: Group) {
         </div>
       )}
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-[15px] font-semibold leading-snug text-ink">{title}</h3>
+        <h3 className="text-[16px] font-semibold leading-snug tracking-[-0.01em] text-ink">{title}</h3>
         {note && <p className="mt-1 text-[12.5px] leading-snug text-muted">{note}</p>}
-        <ul className="mt-3 space-y-1.5 text-[13px] text-muted">
+        <ul className="mt-4 space-y-2 text-[13.5px] leading-snug text-muted">
           {items.map((i) => (
             <li key={i} data-icon-trigger className="flex items-start gap-2">
               <InViewIcon name="check" aria-hidden className="mt-0.5 size-3.5 shrink-0 text-brand-600" />
@@ -133,6 +132,7 @@ const BIOSTIMULANTS: Group[] = [
   },
   {
     title: "Botanical Extract Products",
+    img: "/images/bio-botanical.jpg",
     items: ["Plant Extract Formulations", "Botanical-Based Agricultural Products", "Selected Plant-Derived Extracts"],
   },
   {
@@ -148,6 +148,7 @@ const BIOSTIMULANTS: Group[] = [
   },
   {
     title: "Combined Biostimulant Formulations",
+    img: "/images/bio-combined.jpg",
     items: [
       "Humic Acid & Seaweed Extract Combinations",
       "Humic Acid & Protein Hydrolysate Combinations",
@@ -159,26 +160,32 @@ const BIOSTIMULANTS: Group[] = [
   },
   {
     title: "Cell-Free Microbial & Enzyme Products",
+    img: "/images/bio-cellfree.jpg",
     items: ["Cell-Free Microbial Extracts", "Microbial-Derived Products", "Enzyme-Based Formulations", "Specialty Biochemical Products"],
   },
   {
     title: "Live Microbial Products",
+    img: "/images/bio-microbial.jpg",
     items: ["Microbial-Based Products", "Microbial Consortia", "Beneficial Microorganism Formulations", "Yeast-Based Products"],
   },
   {
     title: "Specialty Biochemical Products",
+    img: "/images/bio-biochemical.jpg",
     items: ["Specialty Biochemicals", "Plant-Related Biochemical Formulations", "Selected Agricultural Biochemical Products"],
   },
   {
     title: "Vitamin Products",
+    img: "/images/bio-vitamin.jpg",
     items: ["Vitamin-Based Formulations", "Specialty Vitamin Products for Agricultural Applications"],
   },
   {
     title: "Antioxidant Products",
+    img: "/images/bio-antioxidant.jpg",
     items: ["Antioxidant-Based Formulations", "Specialty Antioxidant Products"],
   },
   {
     title: "Anti-Transpirant Products",
+    img: "/images/bio-antitranspirant.jpg",
     items: ["Anti-Transpirant Formulations", "Specialty Plant Care Products"],
   },
 ];
@@ -227,7 +234,7 @@ export function ProductCatalog() {
       {/* Sticky single-row category navigation */}
       <nav
         aria-label="Product categories"
-        className="sticky top-[72px] z-30 border-b border-line bg-white"
+        className="sticky top-16 z-30 border-b border-line bg-white/90 backdrop-blur-xl sm:top-[72px]"
       >
         <div className="container-page">
           <div className="no-scrollbar flex items-center gap-2 overflow-x-auto py-3">
@@ -239,10 +246,10 @@ export function ProductCatalog() {
                   type="button"
                   onClick={() => handleSelect(t.id)}
                   aria-current={isCurrent ? "true" : undefined}
-                  className={`shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition-colors ${
+                  className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-[13px] font-medium transition-colors ${
                     isCurrent
-                      ? "border-brand-600 bg-brand-600 text-white"
-                      : "border-line bg-white text-ink hover:border-brand-600 hover:text-brand-600"
+                      ? "border-brand-800 bg-brand-800 text-white"
+                      : "border-line bg-white text-ink hover:border-brand-800/40 hover:text-brand-800"
                   }`}
                 >
                   {t.label}
@@ -259,7 +266,7 @@ export function ProductCatalog() {
         description="We offer liquid fertilizer formulations designed to meet different crop nutrient requirements and agricultural applications. Our range includes nutrient-based formulations, specialty nutrient products and customized liquid fertilizer solutions developed according to product specifications and customer requirements."
         cta="Enquire Liquid Fertilizers"
       >
-        <ul className="stagger-grid grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <ul className="stagger-grid grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
           {LIQUID_FERTILIZERS.map((g) => (
             <GroupCard key={g.title} {...g} />
           ))}
@@ -273,7 +280,7 @@ export function ProductCatalog() {
         description="Our biostimulant portfolio covers a broad range of product categories, sources and formulations for agricultural applications."
         cta="Enquire Biostimulants"
       >
-        <ul className="stagger-grid grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="stagger-grid grid grid-cols-1 items-start gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {BIOSTIMULANTS.map((g) => (
             <GroupCard key={g.title} {...g} />
           ))}
@@ -286,9 +293,9 @@ export function ProductCatalog() {
         description="We undertake specialty product development and customized formulation opportunities to address specific customer requirements and emerging market needs. Our manufacturing and product development capabilities enable us to explore customized formulations, processing requirements and product specifications, subject to technical feasibility and manufacturing capabilities."
         cta="Discuss Your Requirement"
       >
-        <div className="card-soft p-6">
-          <h3 className="text-[15px] font-semibold text-ink">Our Capabilities Include</h3>
-          <ul className="mt-4 grid gap-2.5 text-[13.5px] text-muted sm:grid-cols-2">
+        <div className="card-soft p-6 sm:p-8">
+          <h3 className="text-[16px] font-semibold tracking-[-0.01em] text-ink">Our Capabilities Include</h3>
+          <ul className="mt-5 grid gap-3 text-[14px] text-muted sm:grid-cols-2">
             {SPECIALTY_CAPABILITIES.map((c) => (
               <li key={c} data-icon-trigger className="flex items-start gap-2.5">
                 <InViewIcon name="check" aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-600" />
