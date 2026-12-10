@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "@/components/ui/icons";
 import { Logo } from "@/components/layout/Logo";
-import { NAV_GROUPS } from "@/constants/site";
+import { NAV_GROUPS, SITE } from "@/constants/site";
 import type { NavGroup } from "@/types";
 
 export function Header() {
@@ -94,20 +94,18 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b transition-all duration-300 ${
-        scrolled
-          ? "border-line bg-white"
-          : "border-line bg-white"
+      className={`sticky top-0 z-40 border-b bg-white/85 backdrop-blur-xl backdrop-saturate-150 transition-[border-color,box-shadow] duration-300 ${
+        scrolled || mobileOpen ? "border-line" : "border-transparent"
       }`}
     >
-      <div className="container-page flex h-[72px] items-center justify-between gap-4">
+      <div className="container-page flex h-16 items-center justify-between gap-4 sm:h-[72px]">
         <Link href="/" aria-label="Velmurugan Fertilizer Company Firm – Home" className="shrink-0">
           <Logo />
         </Link>
 
         {/* Desktop Navigation */}
         <nav ref={navRef} aria-label="Primary" className="hidden xl:block">
-          <ul className="flex items-center gap-2 whitespace-nowrap text-[13px] font-medium text-ink">
+          <ul className="flex items-center gap-2 whitespace-nowrap text-[14px] font-medium text-ink">
             {NAV_GROUPS.map((item) => {
               const active = isGroupActive(item);
               const isOpen = openDropdown === item.label;
@@ -120,13 +118,13 @@ export function Header() {
                       aria-current={active ? "page" : undefined}
                       onClick={() => setOpenDropdown(null)}
                       className={`group relative inline-flex items-center px-3 py-2 transition-colors ${
-                        active ? "font-semibold text-brand-700" : "text-ink hover:text-brand-700"
+                        active ? "text-brand-700" : "text-ink/80 hover:text-ink"
                       }`}
                     >
                       <span>{item.label}</span>
                       <span
                         aria-hidden="true"
-                        className={`pointer-events-none absolute inset-x-3 bottom-0.5 h-[2px] origin-left rounded-full bg-brand-600 transition-transform duration-300 ease-out ${
+                        className={`pointer-events-none absolute inset-x-3 bottom-1 h-[1.5px] origin-left rounded-full bg-brand-600 transition-transform duration-300 ease-out ${
                           active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                         }`}
                       />
@@ -151,7 +149,7 @@ export function Header() {
                     aria-haspopup="menu"
                     onClick={() => setOpenDropdown(isOpen ? null : item.label)}
                     className={`group relative inline-flex items-center gap-1.5 px-3 py-2 transition-colors ${
-                      active || isOpen ? "font-semibold text-brand-700" : "text-ink hover:text-brand-700"
+                      active || isOpen ? "text-brand-700" : "text-ink/80 hover:text-ink"
                     }`}
                   >
                     <span>{item.label}</span>
@@ -161,7 +159,7 @@ export function Header() {
                     />
                     <span
                       aria-hidden="true"
-                      className={`pointer-events-none absolute inset-x-3 bottom-0.5 h-[2px] origin-left rounded-full bg-brand-600 transition-transform duration-300 ease-out ${
+                      className={`pointer-events-none absolute inset-x-3 bottom-1 h-[1.5px] origin-left rounded-full bg-brand-600 transition-transform duration-300 ease-out ${
                         active || isOpen ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                       }`}
                     />
@@ -178,7 +176,7 @@ export function Header() {
                     <ul
                       role="menu"
                       aria-label={`${item.label} submenu`}
-                      className="min-w-[205px] rounded-md border border-line bg-white p-1.5"
+                      className="min-w-[220px] rounded-xl border border-line bg-white p-1.5 shadow-[0_18px_40px_-20px_rgba(12,31,21,0.35)]"
                     >
                       {item.children.map((child) => {
                         const childActive = isActive(child.href);
@@ -188,7 +186,7 @@ export function Header() {
                               role="menuitem"
                               href={child.href}
                               onClick={() => setOpenDropdown(null)}
-                              className={`flex items-center justify-between rounded-[4px] px-3 py-2 text-[13px] transition-colors hover:bg-brand-50/80 hover:text-brand-700 ${
+                              className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-[13.5px] transition-colors hover:bg-brand-50 hover:text-brand-700 ${
                                 childActive ? "bg-brand-50 font-semibold text-brand-700" : "font-medium text-ink"
                               }`}
                             >
@@ -209,7 +207,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact#enquiry"
-            className="hidden h-10 items-center gap-2 whitespace-nowrap rounded-[4px] bg-brand-600 px-5 text-[13.5px] font-medium text-white transition-colors hover:bg-brand-800 sm:inline-flex"
+            className="hidden h-10 items-center gap-2 whitespace-nowrap rounded-full bg-brand-600 px-5 text-[13.5px] font-medium text-white transition-colors hover:bg-brand-800 sm:inline-flex"
           >
             Enquire Now
             <ArrowRight aria-hidden className="size-4" />
@@ -217,7 +215,7 @@ export function Header() {
           {/* Standard 3-Line Hamburger with Smooth Cross-Fade to Close (X) */}
           <button
             type="button"
-            className="relative flex size-11 items-center justify-center rounded-lg text-brand-950 transition-colors hover:bg-brand-50/80 active:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 xl:hidden"
+            className="relative flex size-11 items-center justify-center rounded-full text-brand-950 transition-colors hover:bg-brand-50 active:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 xl:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -247,12 +245,12 @@ export function Header() {
       <div
         id="mobile-nav"
         aria-hidden={!mobileOpen}
-        className={`absolute left-0 right-0 top-full z-50 h-[calc(100dvh-100%)] overflow-y-auto border-t border-line bg-white transition-all duration-250 ease-out xl:hidden ${
+        className={`absolute left-0 right-0 top-full z-50 h-[calc(100dvh-100%)] overflow-y-auto border-t border-line bg-white transition-[opacity,transform] duration-300 ease-out xl:hidden ${
           mobileOpen ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
         }`}
       >
         <nav aria-label="Mobile" className="container-page flex flex-col py-5 pb-8">
-          <ul className="divide-y divide-line/60 text-[15px] font-medium">
+          <ul className="divide-y divide-line text-[17px] font-medium tracking-[-0.01em]">
             {NAV_GROUPS.map((item) => {
               const active = isGroupActive(item);
               const isExpanded = expandedMobile === item.label;
@@ -278,13 +276,13 @@ export function Header() {
                       />
                     </button>
                     {isExpanded && (
-                      <ul className="mb-2 space-y-1 rounded-lg bg-brand-50/60 p-2 border border-brand-100/50 pl-3">
+                      <ul className="mb-3 space-y-0.5 rounded-xl bg-brand-50 p-1.5">
                         {item.children.map((child) => (
                           <li key={child.href}>
                             <Link
                               href={child.href}
                               onClick={() => setMobileOpenedOn(null)}
-                              className={`flex min-h-[42px] items-center rounded-md px-3 py-2 text-[14px] transition-colors hover:bg-white hover:text-brand-700 ${
+                              className={`flex min-h-[44px] items-center rounded-lg px-3 py-2 text-[15px] transition-colors hover:bg-white hover:text-brand-700 ${
                                 isActive(child.href) ? "bg-white font-semibold text-brand-700" : "text-ink/90"
                               }`}
                             >
@@ -319,11 +317,19 @@ export function Header() {
             <Link
               href="/contact#enquiry"
               onClick={() => setMobileOpenedOn(null)}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-brand-600 px-5 text-[14.5px] font-medium text-white transition-colors hover:bg-brand-800"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-5 text-[15px] font-medium text-white transition-colors hover:bg-brand-800"
             >
               Enquire Now
               <ArrowRight aria-hidden className="size-4" />
             </Link>
+            <p className="mt-5 flex flex-col gap-2 text-[14px] text-muted">
+              <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="font-medium text-ink">
+                {SITE.phone}
+              </a>
+              <a href={`mailto:${SITE.email}`} className="break-all">
+                {SITE.email}
+              </a>
+            </p>
           </div>
         </nav>
       </div>

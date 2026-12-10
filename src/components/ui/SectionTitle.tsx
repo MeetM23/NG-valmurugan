@@ -5,44 +5,28 @@ interface SectionTitleProps {
   as?: "h2" | "h3";
   tone?: "dark" | "light";
   size?: "md" | "lg";
-  line?: boolean;
-  lineColor?: string;
   className?: string;
 }
 
-/** Section heading followed by the short green rule seen across the reference pages. */
+/** Section heading. Size and weight come from the shared type scale. */
 export function SectionTitle({
   children,
   as: Tag = "h2",
   tone = "dark",
   size = "md",
-  line = true,
-  lineColor,
   className = "",
 }: SectionTitleProps) {
   return (
     <Tag
-      className={`flex items-center gap-4 font-semibold leading-tight ${
-        size === "lg" ? "text-[28px] lg:text-[32px]" : "text-[22px] lg:text-[24px]"
-      } ${tone === "light" ? "text-white" : "text-ink"} ${className}`}
+      className={`font-semibold leading-[1.15] tracking-[-0.022em] ${
+        size === "lg" ? "text-[28px] sm:text-[34px] lg:text-[40px]" : "text-[24px] sm:text-[28px] lg:text-[32px]"
+      } ${tone === "light" ? "text-white" : "text-brand-800"} ${className}`}
     >
-      <span>{children}</span>
-      {line && (
-        <span
-          aria-hidden
-          className={`mt-1 hidden h-[2px] w-10 shrink-0 sm:block ${
-            lineColor ?? (tone === "light" ? "bg-brand-400" : "bg-brand-600")
-          }`}
-        />
-      )}
+      {children}
     </Tag>
   );
 }
 
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return (
-    <p className={`text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-600 ${className}`}>
-      {children}
-    </p>
-  );
+  return <p className={`t-eyebrow ${className}`}>{children}</p>;
 }

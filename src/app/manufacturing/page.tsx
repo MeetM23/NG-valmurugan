@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const EQUIPMENT_GRID = [
   {
-    src: "/images/eq-glr-real.jpg",
+    src: "/images/eq-glr.jpg",
     alt: "Reaction vessel",
     caption: "Reaction & Mixing",
   },
@@ -65,9 +65,9 @@ export default function ManufacturingPage() {
         description="Our manufacturing facility is equipped with process infrastructure for reaction, mixing, filtration, separation, drying, liquid formulation and related manufacturing operations."
         cta={{ label: "Manufacturing Capabilities", href: "#capabilities" }}
         image={{
-          src: "/images/hero-manufacturing.jpg",
-          alt: "Clean fertilizer production line and equipment",
-          position: "center 40%",
+          src: "/images/hero-manufacturing-hall.jpg",
+          alt: "Manufacturing hall with glass-lined reactor, stainless tanks and filter press",
+          position: "center 55%",
         }}
       />
 
@@ -75,7 +75,7 @@ export default function ManufacturingPage() {
       <section id="capabilities" className="relative isolate overflow-hidden section-padding bg-white">
         <Reveal>
           <div className="container-page">
-          <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+          <h2 className="t-h2">
             Manufacturing Capabilities
           </h2>
 
@@ -113,19 +113,19 @@ export default function ManufacturingPage() {
       {/* Raw Materials & Intermediate Sourcing */}
       <section id="sourcing" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50">
         <Reveal>
-          <div className="container-page max-w-[860px]">
-          <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
-            Raw Materials &amp; Intermediate Sourcing
-          </h2>
-          <p className="mt-4 text-[15px] leading-[1.7] text-muted">
+          <div className="container-page grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <h2 className="t-h2">Raw Materials &amp; Intermediate Sourcing</h2>
+          <div className="max-w-[640px]">
+          <p className="t-body">
             We source selected raw materials, intermediates and semi-finished materials from reliable suppliers in
             India and international markets, as required.
           </p>
-          <p className="mt-3 text-[15px] leading-[1.7] text-muted">
+          <p className="t-body mt-4">
             These materials undergo further processing, formulation, blending, reaction or other manufacturing
             operations at our facility to develop finished products in accordance with applicable product
             specifications and customer requirements.
           </p>
+        </div>
         </div>
         </Reveal>
       </section>
@@ -136,10 +136,10 @@ export default function ManufacturingPage() {
           <div className="container-page">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+              <h2 className="t-h2">
                 Product Categories
               </h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">
+              <p className="mt-2 t-body">
                 Our biostimulant product portfolio includes the following categories:
               </p>
             </div>
@@ -163,19 +163,19 @@ export default function ManufacturingPage() {
       {/* Our Manufacturing Approach */}
       <section id="approach" className="relative isolate overflow-hidden section-padding border-t border-line bg-brand-50">
         <Reveal>
-          <div className="container-page max-w-[860px]">
-          <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
-            Our Manufacturing Approach
-          </h2>
-          <p className="mt-4 text-[15px] leading-[1.7] text-muted">
+          <div className="container-page grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <h2 className="t-h2">Our Manufacturing Approach</h2>
+          <div className="max-w-[640px]">
+          <p className="t-body">
             Our manufacturing infrastructure and sourcing capabilities enable us to develop and manufacture
             fertilizer, specialty nutrient and biostimulant products based on technical feasibility, product
             specifications, sourcing requirements and customer needs.
           </p>
-          <p className="mt-3 text-[15px] leading-[1.7] text-muted">
+          <p className="t-body mt-4">
             We focus on appropriate manufacturing processes, material selection, product consistency and
             customer-specific requirements to support our domestic and international business.
           </p>
+        </div>
         </div>
         </Reveal>
       </section>

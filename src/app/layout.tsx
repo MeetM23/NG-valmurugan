@@ -1,22 +1,22 @@
-import type { Metadata } from "next";
-import { Inter, Kaushan_Script, Poppins } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { TopBar } from "@/components/layout/TopBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
+import { RouteScrollReset } from "@/components/ui/RouteScrollReset";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const poppins = Poppins({
-  variable: "--font-poppins",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  axes: ["opsz"],
+  display: "swap",
 });
-const script = Kaushan_Script({
-  variable: "--font-script",
-  subsets: ["latin"],
-  weight: "400",
-});
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+};
 
 export const metadata: Metadata = {
   title: {
@@ -31,7 +31,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${poppins.variable} ${script.variable} h-full bg-white`}
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} h-full bg-white`}
     >
       <body className="flex min-h-full flex-col bg-white text-ink">
         <TopBar />
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1 bg-white">{children}</main>
         <Footer />
         <ScrollToTop />
+        <RouteScrollReset />
       </body>
     </html>
   );

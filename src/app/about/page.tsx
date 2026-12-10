@@ -32,9 +32,9 @@ export default function AboutPage() {
         description="A fertilizer manufacturing company based in Villupuram, Tamil Nadu, India, with more than 50 years of experience in the fertilizer industry."
         cta={{ label: "Our Experience", href: "#journey" }}
         image={{
-          src: "/images/hero-plant-about.jpg",
-          alt: "Aerial view of manufacturing complex and farmland",
-          position: "center",
+          src: "/images/hero-about.jpg",
+          alt: "Aerial view of the fertilizer manufacturing complex among Tamil Nadu farmland",
+          position: "center 60%",
         }}
       />
 
@@ -43,18 +43,18 @@ export default function AboutPage() {
         <Reveal>
           <div className="container-page grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="relative">
-            <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+            <h2 className="t-h2">
               Who We Are
             </h2>
-            <p className="mt-4 text-[15px] leading-[1.7] text-muted">
+            <p className="mt-4 t-body">
               Velmurugan Fertilizer Company Firm is a fertilizer manufacturing company based in Villupuram, Tamil Nadu,
               India, with more than 50 years of experience in the fertilizer industry.
             </p>
-            <p className="mt-3 text-[15px] leading-[1.7] text-muted">
+            <p className="mt-3 t-body">
               Since 1975, we have built our foundation through our experience in fertilizer manufacturing,
               understanding agricultural requirements, product development and serving the fertilizer market.
             </p>
-            <p className="mt-3 text-[15px] leading-[1.7] text-muted">
+            <p className="mt-3 t-body">
               Building on our established experience, we continue to expand our product portfolio in fertilizers,
               specialty nutrient products, liquid fertilizers and biostimulant products to meet the evolving
               requirements of agriculture and our customers.
@@ -84,10 +84,10 @@ export default function AboutPage() {
         <Reveal>
           <div className="container-page">
           <div className="max-w-[760px]">
-            <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+            <h2 className="t-h2">
               Our Experience
             </h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-muted">
+            <p className="mt-2 t-body">
               Our long-standing experience in the fertilizer industry has given us practical knowledge of
               manufacturing processes, raw materials, product quality and market requirements. Our experience includes:
             </p>
@@ -96,7 +96,7 @@ export default function AboutPage() {
           <ul className="stagger-grid mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {EXPERIENCE.map((text) => (
               <li key={text} data-icon-trigger className="card-soft flex items-start gap-3 p-5">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-600">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600">
                   <InViewIcon name="leaf" aria-hidden="true" className="size-4" strokeWidth={1.6} />
                 </span>
                 <p className="text-[14px] leading-relaxed text-ink">{text}</p>
@@ -112,7 +112,7 @@ export default function AboutPage() {
         <Reveal>
           <div className="container-page">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <h2 className="text-[28px] font-semibold leading-tight text-brand-800 sm:text-[34px]">
+            <h2 className="t-h2">
               Vision &amp; Mission
             </h2>
             <Button href="/contact" size="sm" className="shrink-0">

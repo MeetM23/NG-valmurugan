@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { SITE } from "@/constants/site";
 
 const field =
-  "h-11 w-full rounded-[4px] border border-white bg-white px-4 text-[14px] text-ink placeholder:text-ink focus:outline-2 focus:outline-offset-2 focus:outline-white";
+  "h-12 w-full rounded-xl border border-white/20 bg-white/10 px-4 text-[15px] text-white placeholder:text-white/75 transition-colors hover:border-white/40 focus:border-white focus:bg-white/15 focus:outline-2 focus:outline-offset-2 focus:outline-white";
 
 /** Short enquiry form. Like the full form, it opens the visitor's email app with the message filled in. */
 export function QuickEnquiry() {
@@ -29,7 +29,7 @@ export function QuickEnquiry() {
       <input name="phone" type="tel" autoComplete="tel" aria-label="Phone number" placeholder="Phone number" className={field} />
       <button
         type="submit"
-        className="!mt-5 inline-flex h-11 items-center rounded-[4px] bg-white px-6 text-[14px] font-semibold text-brand-600 transition-colors hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="!mt-5 inline-flex h-12 items-center rounded-full bg-white px-7 text-[14.5px] font-semibold text-brand-800 transition-colors hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         Send Enquiry
       </button>

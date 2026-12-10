@@ -21,7 +21,7 @@ export function ContactHero() {
     <section className="relative isolate overflow-hidden border-b border-line bg-brand-50 text-ink">
       <div aria-hidden className="absolute inset-0 -z-10">
         <Image
-          src="/images/hero-plant-contact.jpg"
+          src="/images/hero-contact.jpg"
           alt=""
           fill
           priority
@@ -56,7 +56,7 @@ export function ContactHero() {
                       document.getElementById("enquiry")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
                     }}
                     aria-pressed={active}
-                    className={`flex w-full items-center gap-3 rounded-md border px-3.5 py-3 text-left text-[12.5px] font-medium leading-tight transition-colors ${
+                    className={`flex min-h-[52px] w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-[13px] font-medium leading-tight transition-colors ${
                       active
                         ? "border-brand-600 bg-brand-600 text-white"
                         : "border-line bg-white text-ink hover:border-brand-600"

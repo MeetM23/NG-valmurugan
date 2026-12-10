@@ -1,7 +1,7 @@
 import { SITE } from "@/constants/site";
 
 const BASE =
-  "inline-flex size-8 items-center justify-center rounded-[5px] bg-brand-600 transition-colors hover:bg-brand-800";
+  "inline-flex size-10 items-center justify-center rounded-full bg-brand-600 transition-colors hover:bg-brand-800";
 
 export function SocialIcons({ className = "" }: { className?: string }) {
   return (
