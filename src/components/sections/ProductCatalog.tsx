@@ -11,7 +11,7 @@ const TABS = [
   { id: "all", label: "All Products" },
   { id: "liquid-fertilizers", label: "Liquid Fertilizers" },
   { id: "biostimulants", label: "Biostimulant Products" },
-  { id: "specialty", label: "Specialty & Customized" },
+  { id: "specialty", label: "Specific Fertilizer & Specialty" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -190,13 +190,48 @@ const BIOSTIMULANTS: Group[] = [
   },
 ];
 
-const SPECIALTY_CAPABILITIES = [
-  "Specialty Nutrient Products",
-  "Customized Fertilizer Formulations",
-  "Customized Bio stimulant Formulations",
-  "Customer-Specific Product Development",
-  "Contract Manufacturing",
-  "Private Label Manufacturing",
+interface ManufacturedProduct {
+  title: string;
+  subtitle?: string;
+  description: string;
+  features: string[];
+  applicationsLabel: string;
+  applications: string[];
+}
+
+const SPECIFIC_PRODUCTS: ManufacturedProduct[] = [
+  {
+    title: "Potassium Nitrate",
+    description:
+      "Potassium Nitrate is a water-soluble fertilizer that supplies two essential plant nutrients, nitrogen and potassium. It is suitable for agricultural nutrient management and specialty fertilizer applications.",
+    features: [
+      "Supplies nitrogen and potassium.",
+      "Water-soluble fertilizer product.",
+      "Suitable for specialty fertilizer formulations.",
+      "Provides two essential nutrients in a single product.",
+      "Suitable for agricultural nutrient management.",
+    ],
+    applicationsLabel: "Applications",
+    applications: [
+      "Agricultural fertilizer formulations.",
+      "Fertigation applications",
+    ],
+  },
+  {
+    title: "Dicalcium Phosphate (DCP)",
+    subtitle: "Feed Grade – Animal Nutrition",
+    description:
+      "Dicalcium Phosphate (DCP) is a phosphorus- and calcium-containing mineral feed ingredient manufactured for the animal feed industry. It is used in feed formulations to contribute essential minerals required for animal nutrition.",
+    features: [
+      "Source of calcium and phosphorus.",
+      "Manufactured for animal feed applications.",
+      "Suitable for incorporation into animal feed formulations.",
+      "Mineral ingredient for animal nutrition.",
+      "Product quality based on applicable feed-grade specifications.",
+    ],
+    applicationsLabel: "Application",
+    applications: ["Poultry feed formulations."],
+  },
 ];
 
 export function ProductCatalog() {
@@ -289,24 +324,49 @@ export function ProductCatalog() {
 
       <CategorySection
         id="specialty"
-        title="3. Specialty & Customized Products"
-        description="We undertake specialty product development and customized formulation opportunities to address specific customer requirements and emerging market needs. Our manufacturing and product development capabilities enable us to explore customized formulations, processing requirements and product specifications, subject to technical feasibility and manufacturing capabilities."
+        title="3. Specific Fertilizer & Specialty Products"
+        description="Velmurugan Fertilizer Company Firm – Unit II manufactures selected fertilizer and specialty products for agricultural and animal nutrition applications."
         cta="Discuss Your Requirement"
       >
-        <div className="card-soft p-6 sm:p-8">
-          <h3 className="text-[16px] font-semibold tracking-[-0.01em] text-ink">Our Capabilities Include</h3>
-          <ul className="mt-5 grid gap-3 text-[14px] text-muted sm:grid-cols-2">
-            {SPECIALTY_CAPABILITIES.map((c) => (
-              <li key={c} data-icon-trigger className="flex items-start gap-2.5">
-                <InViewIcon name="check" aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-600" />
-                <span>{c}</span>
+        <div>
+          <h3 className="mb-4 text-[16px] font-semibold tracking-[-0.01em] text-ink">
+            Our Manufactured Products
+          </h3>
+          <ul className="stagger-grid grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+            {SPECIFIC_PRODUCTS.map((product) => (
+              <li key={product.title} className="card-soft flex h-full flex-col p-6">
+                <h4 className="text-[16px] font-semibold leading-snug tracking-[-0.01em] text-ink">
+                  {product.title}
+                </h4>
+                {product.subtitle && (
+                  <p className="mt-1 text-[12.5px] font-medium text-brand-700">{product.subtitle}</p>
+                )}
+                <p className="mt-2.5 text-[13.5px] leading-[1.65] text-muted">{product.description}</p>
+
+                <h5 className="mt-4 text-[12.5px] font-semibold uppercase tracking-wide text-ink">Features</h5>
+                <ul className="mt-2.5 space-y-2 text-[13.5px] leading-snug text-muted">
+                  {product.features.map((item) => (
+                    <li key={item} data-icon-trigger className="flex items-start gap-2">
+                      <InViewIcon name="check" aria-hidden className="mt-0.5 size-3.5 shrink-0 text-brand-600" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <h5 className="mt-4 text-[12.5px] font-semibold uppercase tracking-wide text-ink">
+                  {product.applicationsLabel}
+                </h5>
+                <ul className="mt-2.5 space-y-2 text-[13.5px] leading-snug text-muted">
+                  {product.applications.map((item) => (
+                    <li key={item} data-icon-trigger className="flex items-start gap-2">
+                      <InViewIcon name="check" aria-hidden className="mt-0.5 size-3.5 shrink-0 text-brand-600" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
-          <p className="mt-5 text-[13.5px] leading-relaxed text-muted">
-            We welcome enquiries from distributors, agricultural companies, international buyers and business
-            partners seeking product development and manufacturing collaboration.
-          </p>
         </div>
       </CategorySection>
     </div>

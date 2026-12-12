@@ -50,6 +50,6 @@ export const FOOTER_LINKS: NavItem[] = NAV_ITEMS;
 export const FOOTER_PRODUCTS: NavItem[] = [
   { label: "Liquid Fertilizers", href: "/products#liquid-fertilizers" },
   { label: "Biostimulant Products", href: "/products#biostimulants" },
-  { label: "Specialty & Customized Products", href: "/products#specialty" },
+  { label: "Specific Fertilizer & Specialty Products", href: "/products#specialty" },
   { label: "All Products", href: "/products" },
 ];

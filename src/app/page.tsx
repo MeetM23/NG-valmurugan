@@ -20,7 +20,7 @@ const PRODUCT_CATEGORIES = [
   },
   {
     src: "/images/home-custom.jpg",
-    name: "Specialty & Customized Products",
+    name: "Specific Fertilizer & Specialty Products",
     href: "/products#specialty",
   },
 ];
