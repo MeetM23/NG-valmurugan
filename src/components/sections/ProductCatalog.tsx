@@ -81,19 +81,19 @@ interface Group {
 function GroupCard({ title, note, items, img, wide }: Group) {
   const detailed = items.some((i) => typeof i !== "string");
   return (
-    <li className={`card-soft group flex h-full flex-col overflow-hidden ${wide ? "sm:col-span-2" : ""}`}>
+    <li className={`card-soft group flex h-full flex-col overflow-hidden ${wide ? "sm:col-span-2 xl:col-span-3" : ""}`}>
       {img && (
-        <div className="relative aspect-[16/8] w-full overflow-hidden bg-brand-50/40">
+        <div className={`relative w-full overflow-hidden bg-brand-50/40 ${wide ? "aspect-[16/9]" : "aspect-[16/8]"}`}>
           <Image
             src={img}
             alt={title}
             fill
-            sizes="(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 90vw"
+            sizes={wide ? "(min-width: 1024px) 60vw, 95vw" : "(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 90vw"}
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           />
         </div>
       )}
-      <div className="flex flex-1 flex-col p-5">
+      <div className={`flex flex-1 flex-col ${wide ? "p-5 sm:p-6" : "p-5"}`}>
         <h3 className="text-[16px] font-semibold leading-snug tracking-[-0.01em] text-ink">{title}</h3>
         {note && <p className="mt-1 text-[12.5px] leading-snug text-muted">{note}</p>}
         <ul
@@ -175,6 +175,7 @@ const BIOSTIMULANTS: Group[] = [
   {
     title: "Seaweed Extract Products",
     img: "/images/bio-seaweed.jpg",
+    wide: true,
     items: [
       {
         name: "Liquid Seaweed Extract",
@@ -256,6 +257,8 @@ const BIOSTIMULANTS: Group[] = [
 
 interface ManufacturedProduct {
   title: string;
+  img: string;
+  imgAlt: string;
   subtitle?: string;
   description: string;
   features: string[];
@@ -266,6 +269,8 @@ interface ManufacturedProduct {
 const SPECIFIC_PRODUCTS: ManufacturedProduct[] = [
   {
     title: "Potassium Nitrate",
+    img: "/images/potassium-nitrate.jpg",
+    imgAlt: "White crystalline fertilizer granules in a bowl beside a beaker of water and a young plant, with crop rows behind",
     description:
       "Potassium Nitrate is a water-soluble fertilizer that supplies two essential plant nutrients, nitrogen and potassium. It is suitable for agricultural nutrient management and specialty fertilizer applications.",
     features: [
@@ -283,6 +288,8 @@ const SPECIFIC_PRODUCTS: ManufacturedProduct[] = [
   },
   {
     title: "Dicalcium Phosphate (DCP)",
+    img: "/images/dicalcium-phosphate.jpg",
+    imgAlt: "A bowl of fine mineral feed powder beside a dish of grain, with a farm shed and pasture behind",
     subtitle: "Feed Grade – Animal Nutrition",
     description:
       "Dicalcium Phosphate (DCP) is a phosphorus- and calcium-containing mineral feed ingredient manufactured for the animal feed industry. It is used in feed formulations to contribute essential minerals required for animal nutrition.",
@@ -398,7 +405,17 @@ export function ProductCatalog() {
           </h3>
           <ul className="stagger-grid grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
             {SPECIFIC_PRODUCTS.map((product) => (
-              <li key={product.title} className="card-soft flex h-full flex-col p-6">
+              <li key={product.title} className="card-soft flex h-full flex-col overflow-hidden">
+                <div className="relative aspect-[16/8] w-full overflow-hidden bg-brand-50/40">
+                  <Image
+                    src={product.img}
+                    alt={product.imgAlt}
+                    fill
+                    sizes="(min-width: 1280px) 30vw, (min-width: 1024px) 28vw, 95vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-6">
                 <h4 className="text-[16px] font-semibold leading-snug tracking-[-0.01em] text-ink">
                   {product.title}
                 </h4>
@@ -428,6 +445,7 @@ export function ProductCatalog() {
                     </li>
                   ))}
                 </ul>
+                </div>
               </li>
             ))}
           </ul>
