@@ -3,14 +3,16 @@
 import { InViewIcon } from "@/components/ui/InViewIcon";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
-import { ArrowRight } from "@/components/ui/icons";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowRight, ChevronRight } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 
 const TABS = [
   { id: "all", label: "All Products" },
   { id: "liquid-fertilizers", label: "Liquid Fertilizers" },
-  { id: "biostimulants", label: "Biostimulant Products" },
+  { id: "humic-fulvic", label: "Humic & Fulvic Acid" },
+  { id: "seaweed", label: "Seaweed Extract" },
+  { id: "other-biostimulants", label: "Other Biostimulants" },
   { id: "specialty", label: "Specific Fertilizer & Specialty" },
 ] as const;
 
@@ -18,110 +20,200 @@ type TabId = (typeof TABS)[number]["id"];
 
 const SECTION_IDS = TABS.filter((t) => t.id !== "all").map((t) => t.id);
 
-function CategorySection({
+interface Group {
+  title: string;
+  note?: string;
+  items: string[];
+  img?: string;
+}
+
+interface SliderItem {
+  name: string;
+  text: string;
+  img: string;
+}
+
+/** One card in a slider: artwork, a title, and either a description or a short checklist. */
+interface SlideCard {
+  key: string;
+  title: string;
+  img: string;
+  text?: string;
+  list?: string[];
+}
+
+const CTA_BUTTON =
+  "inline-flex h-11 items-center gap-2 rounded-full bg-brand-600 px-5 text-[13.5px] font-medium text-white transition-colors hover:bg-brand-800";
+
+/** Section title: green bar, title, and a hairline that fills the row. */
+function Heading({ level, children }: { level: 2 | 3; children: string }) {
+  const Tag = level === 2 ? "h2" : "h3";
+  return (
+    <div className="flex min-w-0 flex-1 items-center gap-3">
+      <span aria-hidden className="h-6 w-1 shrink-0 rounded-full bg-brand-600 sm:h-7" />
+      <Tag
+        className={`font-semibold leading-snug tracking-[-0.02em] text-brand-800 ${
+          level === 2 ? "text-[24px] sm:text-[30px]" : "text-[18px] sm:text-[21px]"
+        }`}
+      >
+        {children}
+      </Tag>
+      <span aria-hidden className="hidden h-px min-w-6 flex-1 bg-brand-800/15 sm:block" />
+    </div>
+  );
+}
+
+/** Swipeable, scroll-snapping slider: three cards across on desktop, two on tablet, one on phones. */
+function ProductSlider({ id, title, cards }: { id: string; title: string; cards: SlideCard[] }) {
+  const scroller = useRef<HTMLUListElement>(null);
+  const [index, setIndex] = useState(0);
+  const [last, setLast] = useState(Math.max(0, cards.length - 1));
+
+  const stepOf = (el: HTMLUListElement) =>
+    (el.children[1] as HTMLElement).offsetLeft - (el.children[0] as HTMLElement).offsetLeft;
+
+  const measure = useCallback(() => {
+    const el = scroller.current;
+    if (!el || el.children.length < 2) return;
+    const step = stepOf(el);
+    const max = Math.max(0, Math.round((el.scrollWidth - el.clientWidth) / step));
+    setLast(max);
+    setIndex(Math.min(max, Math.max(0, Math.round(el.scrollLeft / step))));
+  }, []);
+
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [measure]);
+
+  const goTo = (i: number) => {
+    const el = scroller.current;
+    if (!el || el.children.length < 2) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ left: Math.max(0, Math.min(last, i)) * stepOf(el), behavior: reduce ? "auto" : "smooth" });
+  };
+
+  const arrow =
+    "grid size-10 place-items-center rounded-full border border-line bg-white text-brand-800 transition-colors hover:border-brand-800 hover:bg-brand-800 hover:text-white disabled:pointer-events-none disabled:opacity-35";
+
+  return (
+    <div id={id} className="scroll-mt-11" role="region" aria-roledescription="carousel" aria-label={title}>
+      <div className="mb-5 flex items-center gap-4">
+        <Heading level={3}>{title}</Heading>
+        {last > 0 && (
+          <div className="flex shrink-0 gap-2">
+            <button type="button" aria-label={`Previous: ${title}`} disabled={index <= 0} onClick={() => goTo(index - 1)} className={arrow}>
+              <ChevronRight aria-hidden className="size-4 rotate-180" />
+            </button>
+            <button type="button" aria-label={`Next: ${title}`} disabled={index >= last} onClick={() => goTo(index + 1)} className={arrow}>
+              <ChevronRight aria-hidden className="size-4" />
+            </button>
+          </div>
+        )}
+      </div>
+
+      <ul
+        ref={scroller}
+        tabIndex={0}
+        aria-label={`${title} products`}
+        onScroll={measure}
+        className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-pl-5 gap-4 overflow-x-auto scroll-smooth px-5 pb-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600 sm:mx-0 sm:scroll-pl-0 sm:px-0"
+      >
+        {cards.map((card, n) => (
+          <li
+            key={card.key}
+            aria-roledescription="slide"
+            aria-label={`${n + 1} of ${cards.length}`}
+            className="flex basis-[86%] shrink-0 snap-start sm:basis-[calc((100%-16px)/2)] lg:basis-[calc((100%-32px)/3)]"
+          >
+            <article className="card-soft group flex w-full flex-col overflow-hidden">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-50/40">
+                <Image
+                  src={card.img}
+                  alt={card.title}
+                  fill
+                  sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 85vw"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <h4 className="text-[16px] font-semibold leading-snug tracking-[-0.01em] text-ink">{card.title}</h4>
+                {card.text && <p className="mt-2 text-[13.5px] leading-[1.65] text-muted">{card.text}</p>}
+                {card.list && (
+                  <ul className="mt-3 space-y-2 text-[13.5px] leading-snug text-muted">
+                    {card.list.map((i) => (
+                      <li key={i} data-icon-trigger className="flex items-start gap-2">
+                        <InViewIcon name="check" aria-hidden className="mt-0.5 size-3.5 shrink-0 text-brand-600" />
+                        <span>{i}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <Link
+                  href="/contact#enquiry"
+                  className="mt-auto inline-flex min-h-[44px] items-center gap-1.5 pt-3 text-[13.5px] font-medium text-brand-700 transition-colors hover:text-brand-800"
+                >
+                  Enquire about this
+                  <ArrowRight aria-hidden className="size-4" />
+                </Link>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+
+      {last > 0 && (
+        <div className="mt-4 flex justify-center gap-1.5" role="group" aria-label="Choose position">
+          {Array.from({ length: last + 1 }, (_, i) => (
+            <button
+              key={i}
+              type="button"
+              aria-label={`Go to position ${i + 1}`}
+              aria-current={i === index}
+              onClick={() => goTo(i)}
+              className="grid h-6 place-items-center px-0.5"
+            >
+              <span className={`block h-1.5 rounded-full transition-all duration-300 ${i === index ? "w-6 bg-brand-600" : "w-1.5 bg-brand-800/25"}`} />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Section({
   id,
   shaded = false,
   title,
   description,
-  benefit,
-  cta,
   children,
 }: {
   id: string;
   shaded?: boolean;
   title: string;
   description: string;
-  benefit?: string;
-  cta: string;
   children: ReactNode;
 }) {
   return (
     <section
       id={id}
-      className={`relative isolate overflow-hidden scroll-mt-[132px] border-t border-line py-14 sm:py-16 lg:py-20 ${shaded ? "bg-brand-50" : "bg-white"}`}
+      className={`scroll-mt-10 border-t border-line py-12 sm:py-14 lg:py-16 ${shaded ? "bg-brand-50" : "bg-white"}`}
     >
-      <div className="container-page grid gap-8 lg:grid-cols-[300px_1fr] lg:items-start lg:gap-14">
-        <div className="relative lg:sticky lg:top-[140px]">
-          <h2 className="text-[24px] font-semibold leading-[1.15] tracking-[-0.022em] text-brand-800 sm:text-[28px]">{title}</h2>
-          <p className="mt-3 text-[14.5px] leading-[1.7] text-muted">{description}</p>
-          {benefit && (
-            <p data-icon-trigger className="mt-3.5 flex items-start gap-2 text-[13px] font-medium leading-snug text-brand-800">
-              <InViewIcon name="check" aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-600" />
-              <span>{benefit}</span>
-            </p>
-          )}
-          <Link
-            href="/contact#enquiry"
-            className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-brand-600 px-5 text-[13.5px] font-medium text-white transition-colors hover:bg-brand-800"
-          >
-            {cta}
-            <ArrowRight aria-hidden className="size-4" />
-          </Link>
+      <div className="container-page">
+        <div className="flex items-center gap-4">
+          <Heading level={2}>{title}</Heading>
         </div>
-        <div className="min-w-0">
+        <p className="mt-3 max-w-[760px] text-[14.5px] leading-[1.7] text-muted sm:text-[15px]">{description}</p>
+        <div className="mt-8">
           <Reveal>{children}</Reveal>
         </div>
       </div>
     </section>
-  );
-}
-
-/** A plain item, or an item with a short description shown beneath it. */
-type GroupItem = string | { name: string; text: string };
-
-interface Group {
-  title: string;
-  note?: string;
-  items: GroupItem[];
-  img?: string;
-  /** Spans two columns on wider screens; used for cards whose items carry descriptions. */
-  wide?: boolean;
-}
-
-function GroupCard({ title, note, items, img, wide }: Group) {
-  const detailed = items.some((i) => typeof i !== "string");
-  return (
-    <li className={`card-soft group flex h-full flex-col overflow-hidden ${wide ? "sm:col-span-2 xl:col-span-3" : ""}`}>
-      {img && (
-        <div className={`relative w-full overflow-hidden bg-brand-50/40 ${wide ? "aspect-[16/9]" : "aspect-[16/8]"}`}>
-          <Image
-            src={img}
-            alt={title}
-            fill
-            sizes={wide ? "(min-width: 1024px) 60vw, 95vw" : "(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 90vw"}
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-          />
-        </div>
-      )}
-      <div className={`flex flex-1 flex-col ${wide ? "p-5 sm:p-6" : "p-5"}`}>
-        <h3 className="text-[16px] font-semibold leading-snug tracking-[-0.01em] text-ink">{title}</h3>
-        {note && <p className="mt-1 text-[12.5px] leading-snug text-muted">{note}</p>}
-        <ul
-          className={
-            detailed
-              ? `mt-5 grid gap-x-8 gap-y-5 text-[13.5px] leading-snug text-muted ${wide ? "sm:grid-cols-2" : ""}`
-              : "mt-4 space-y-2 text-[13.5px] leading-snug text-muted"
-          }
-        >
-          {items.map((i) => {
-            const name = typeof i === "string" ? i : i.name;
-            return (
-              <li key={name} data-icon-trigger className="flex items-start gap-2">
-                <InViewIcon name="check" aria-hidden className="mt-0.5 size-3.5 shrink-0 text-brand-600" />
-                {typeof i === "string" ? (
-                  <span>{i}</span>
-                ) : (
-                  <span>
-                    <span className="block text-[14px] font-semibold leading-snug text-ink">{i.name}</span>
-                    <span className="mt-1 block leading-[1.6]">{i.text}</span>
-                  </span>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </li>
   );
 }
 
@@ -140,61 +232,63 @@ const LIQUID_FERTILIZERS: Group[] = [
   },
 ];
 
+const HUMIC_FULVIC: SliderItem[] = [
+  {
+    name: "Liquid Humic Acid Products",
+    img: "/images/products/humic-liquid.jpg",
+    text: "Liquid Humic Acid formulations developed for agricultural applications and crop management programmes. These products provide humic substances in liquid form and are designed to support soil properties, nutrient utilisation and root-zone management.",
+  },
+  {
+    name: "Liquid Humic & Fulvic Acid Products",
+    img: "/images/products/humic-liquid-fulvic.jpg",
+    text: "Combined Humic and Fulvic Acid liquid formulations developed to support agricultural nutrient management and crop development. These formulations bring together humic and fulvic fractions in liquid form for different agricultural applications.",
+  },
+  {
+    name: "Liquid Humates & Humic Substance Products",
+    img: "/images/products/humic-humates.jpg",
+    text: "Specialised liquid humate and humic substance formulations designed for different crop and soil management requirements. These products offer formulation options for agricultural applications based on their composition and concentration.",
+  },
+  {
+    name: "Powder & Humalite Products",
+    img: "/images/products/humic-powder-humalite.jpg",
+    text: "Powder-form humic acid, combined humic and fulvic acid, and Humalite formulations developed for agricultural applications. These products provide different concentration options and physical characteristics to meet varied formulation and application requirements.",
+  },
+  {
+    name: "Granular & Granular Powder Products",
+    img: "/images/products/humic-granular.jpg",
+    text: "Granular humic acid and humic substance formulations developed for convenient soil application. The range also includes Humalite-based granular powder products for agricultural use.",
+  },
+  {
+    name: "Humic & Fulvic Acid Crystal Products",
+    img: "/images/products/humic-crystal.jpg",
+    text: "Crystal-form Humic and Fulvic Acid formulations developed for specialised agricultural applications. Product solubility and application suitability are determined by the individual formulation specifications.",
+  },
+];
+
+const SEAWEED: SliderItem[] = [
+  {
+    name: "Liquid Seaweed Extract",
+    img: "/images/products/seaweed-liquid.jpg",
+    text: "Liquid seaweed formulations derived from different seaweed species, developed for agricultural applications and crop-specific nutrient management programmes.",
+  },
+  {
+    name: "Powder Seaweed Extract",
+    img: "/images/products/seaweed-powder.jpg",
+    text: "Powder-form seaweed extracts designed for agricultural use, offering convenient handling and formulation flexibility.",
+  },
+  {
+    name: "Granular Seaweed Extract",
+    img: "/images/products/seaweed-granular.jpg",
+    text: "Granular seaweed formulations developed for soil application and agricultural crop management programmes.",
+  },
+  {
+    name: "Seaweed Extract Flakes",
+    img: "/images/products/seaweed-flakes.jpg",
+    text: "Flake-form seaweed extract products intended for further agricultural formulation and application, subject to their solubility and product specifications.",
+  },
+];
+
 const BIOSTIMULANTS: Group[] = [
-  {
-    title: "Humic & Fulvic Acid and Their Derivatives",
-    img: "/images/bio-humic.jpg",
-    wide: true,
-    items: [
-      {
-        name: "Liquid Humic Acid Products",
-        text: "Liquid Humic Acid formulations developed for agricultural applications and crop management programmes. These products provide humic substances in liquid form and are designed to support soil properties, nutrient utilisation and root-zone management.",
-      },
-      {
-        name: "Liquid Humic & Fulvic Acid Products",
-        text: "Combined Humic and Fulvic Acid liquid formulations developed to support agricultural nutrient management and crop development. These formulations bring together humic and fulvic fractions in liquid form for different agricultural applications.",
-      },
-      {
-        name: "Liquid Humates & Humic Substance Products",
-        text: "Specialised liquid humate and humic substance formulations designed for different crop and soil management requirements. These products offer formulation options for agricultural applications based on their composition and concentration.",
-      },
-      {
-        name: "Powder & Humalite Products",
-        text: "Powder-form humic acid, combined humic and fulvic acid, and Humalite formulations developed for agricultural applications. These products provide different concentration options and physical characteristics to meet varied formulation and application requirements.",
-      },
-      {
-        name: "Granular & Granular Powder Products",
-        text: "Granular humic acid and humic substance formulations developed for convenient soil application. The range also includes Humalite-based granular powder products for agricultural use.",
-      },
-      {
-        name: "Humic & Fulvic Acid Crystal Products",
-        text: "Crystal-form Humic and Fulvic Acid formulations developed for specialised agricultural applications. Product solubility and application suitability are determined by the individual formulation specifications.",
-      },
-    ],
-  },
-  {
-    title: "Seaweed Extract Products",
-    img: "/images/bio-seaweed.jpg",
-    wide: true,
-    items: [
-      {
-        name: "Liquid Seaweed Extract",
-        text: "Liquid seaweed formulations derived from different seaweed species, developed for agricultural applications and crop-specific nutrient management programmes.",
-      },
-      {
-        name: "Powder Seaweed Extract",
-        text: "Powder-form seaweed extracts designed for agricultural use, offering convenient handling and formulation flexibility.",
-      },
-      {
-        name: "Granular Seaweed Extract",
-        text: "Granular seaweed formulations developed for soil application and agricultural crop management programmes.",
-      },
-      {
-        name: "Seaweed Extract Flakes",
-        text: "Flake-form seaweed extract products intended for further agricultural formulation and application, subject to their solubility and product specifications.",
-      },
-    ],
-  },
   {
     title: "Botanical Extract Products",
     img: "/images/bio-botanical.jpg",
@@ -308,22 +402,26 @@ const SPECIFIC_PRODUCTS: ManufacturedProduct[] = [
 export function ProductCatalog() {
   const [active, setActive] = useState<TabId>("all");
 
+  // Highlight the last category whose top has passed beneath the sticky bars.
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.find((e) => e.isIntersecting);
-        if (visible?.target.id) {
-          setActive(visible.target.id as TabId);
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        let current: TabId = "all";
+        for (const id of SECTION_IDS) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= 190) current = id;
         }
-      },
-      { rootMargin: "-150px 0px -65% 0px", threshold: 0 }
-    );
-
-    for (const id of SECTION_IDS) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    }
-    return () => observer.disconnect();
+        setActive(current);
+      });
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+    };
   }, []);
 
   const handleSelect = (id: TabId) => {
@@ -366,38 +464,74 @@ export function ProductCatalog() {
         </div>
       </nav>
 
-      <CategorySection
+      <Section
         id="liquid-fertilizers"
         title="1. Liquid Fertilizers"
         description="We offer liquid fertilizer formulations designed to meet different crop nutrient requirements and agricultural applications. Our range includes nutrient-based formulations, specialty nutrient products and customized liquid fertilizer solutions developed according to product specifications and customer requirements."
-        cta="Enquire Liquid Fertilizers"
       >
-        <ul className="stagger-grid grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
-          {LIQUID_FERTILIZERS.map((g) => (
-            <GroupCard key={g.title} {...g} />
-          ))}
-        </ul>
-      </CategorySection>
+        <div className="card-soft grid overflow-hidden lg:grid-cols-[1fr_1fr]">
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-50/40 lg:aspect-auto lg:min-h-[320px]">
+            <Image
+              src={LIQUID_FERTILIZERS[0].img!}
+              alt="Bottles of liquid fertilizer in blue, green, amber and clear on a wooden table, with crop rows behind"
+              fill
+              sizes="(min-width: 1024px) 560px, 95vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="flex flex-col justify-center p-6 sm:p-8">
+            <h3 className="text-[18px] font-semibold tracking-[-0.015em] text-ink">{LIQUID_FERTILIZERS[0].title}</h3>
+            <ul className="mt-4 grid gap-x-6 gap-y-2.5 text-[14px] leading-snug text-muted sm:grid-cols-2">
+              {LIQUID_FERTILIZERS[0].items.map((i) => (
+                <li key={i} data-icon-trigger className="flex items-start gap-2">
+                  <InViewIcon name="check" aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-600" />
+                  <span>{i}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6">
+              <Link href="/contact#enquiry" className={CTA_BUTTON}>
+                Enquire Liquid Fertilizers
+                <ArrowRight aria-hidden className="size-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </Section>
 
-      <CategorySection
+      <Section
         id="biostimulants"
         shaded
         title="2. Biostimulant Products"
         description="Our biostimulant portfolio covers a broad range of product categories, sources and formulations for agricultural applications."
-        cta="Enquire Biostimulants"
       >
-        <ul className="stagger-grid grid grid-cols-1 items-start gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {BIOSTIMULANTS.map((g) => (
-            <GroupCard key={g.title} {...g} />
-          ))}
-        </ul>
-      </CategorySection>
+        <div className="space-y-12 lg:space-y-14">
+          <ProductSlider
+            id="humic-fulvic"
+            title="Humic & Fulvic Acid and Their Derivatives"
+            cards={HUMIC_FULVIC.map((i) => ({ key: i.name, title: i.name, text: i.text, img: i.img }))}
+          />
+          <ProductSlider
+            id="seaweed"
+            title="Seaweed Extract Products"
+            cards={SEAWEED.map((i) => ({ key: i.name, title: i.name, text: i.text, img: i.img }))}
+          />
+          <ProductSlider
+            id="other-biostimulants"
+            title="Other Biostimulant Categories"
+            cards={BIOSTIMULANTS.map((g) => ({ key: g.title, title: g.title, list: g.items, img: g.img! }))}
+          />
+          <Link href="/contact#enquiry" className={CTA_BUTTON}>
+            Enquire Biostimulants
+            <ArrowRight aria-hidden className="size-4" />
+          </Link>
+        </div>
+      </Section>
 
-      <CategorySection
+      <Section
         id="specialty"
         title="3. Specific Fertilizer & Specialty Products"
         description="Velmurugan Fertilizer Company Firm – Unit II manufactures selected fertilizer and specialty products for agricultural and animal nutrition applications."
-        cta="Discuss Your Requirement"
       >
         <div>
           <h3 className="mb-4 text-[16px] font-semibold tracking-[-0.01em] text-ink">
@@ -450,7 +584,13 @@ export function ProductCatalog() {
             ))}
           </ul>
         </div>
-      </CategorySection>
+        <div className="mt-8">
+          <Link href="/contact#enquiry" className={CTA_BUTTON}>
+            Discuss Your Requirement
+            <ArrowRight aria-hidden className="size-4" />
+          </Link>
+        </div>
+      </Section>
     </div>
   );
 }
