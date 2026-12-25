@@ -66,16 +66,22 @@ function CategorySection({
   );
 }
 
+/** A plain item, or an item with a short description shown beneath it. */
+type GroupItem = string | { name: string; text: string };
+
 interface Group {
   title: string;
   note?: string;
-  items: string[];
+  items: GroupItem[];
   img?: string;
+  /** Spans two columns on wider screens; used for cards whose items carry descriptions. */
+  wide?: boolean;
 }
 
-function GroupCard({ title, note, items, img }: Group) {
+function GroupCard({ title, note, items, img, wide }: Group) {
+  const detailed = items.some((i) => typeof i !== "string");
   return (
-    <li className="card-soft group flex h-full flex-col overflow-hidden">
+    <li className={`card-soft group flex h-full flex-col overflow-hidden ${wide ? "sm:col-span-2" : ""}`}>
       {img && (
         <div className="relative aspect-[16/8] w-full overflow-hidden bg-brand-50/40">
           <Image
@@ -90,13 +96,29 @@ function GroupCard({ title, note, items, img }: Group) {
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-[16px] font-semibold leading-snug tracking-[-0.01em] text-ink">{title}</h3>
         {note && <p className="mt-1 text-[12.5px] leading-snug text-muted">{note}</p>}
-        <ul className="mt-4 space-y-2 text-[13.5px] leading-snug text-muted">
-          {items.map((i) => (
-            <li key={i} data-icon-trigger className="flex items-start gap-2">
-              <InViewIcon name="check" aria-hidden className="mt-0.5 size-3.5 shrink-0 text-brand-600" />
-              <span>{i}</span>
-            </li>
-          ))}
+        <ul
+          className={
+            detailed
+              ? `mt-5 grid gap-x-8 gap-y-5 text-[13.5px] leading-snug text-muted ${wide ? "sm:grid-cols-2" : ""}`
+              : "mt-4 space-y-2 text-[13.5px] leading-snug text-muted"
+          }
+        >
+          {items.map((i) => {
+            const name = typeof i === "string" ? i : i.name;
+            return (
+              <li key={name} data-icon-trigger className="flex items-start gap-2">
+                <InViewIcon name="check" aria-hidden className="mt-0.5 size-3.5 shrink-0 text-brand-600" />
+                {typeof i === "string" ? (
+                  <span>{i}</span>
+                ) : (
+                  <span>
+                    <span className="block text-[14px] font-semibold leading-snug text-ink">{i.name}</span>
+                    <span className="mt-1 block leading-[1.6]">{i.text}</span>
+                  </span>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
     </li>
@@ -106,6 +128,7 @@ function GroupCard({ title, note, items, img }: Group) {
 const LIQUID_FERTILIZERS: Group[] = [
   {
     title: "Product Categories",
+    img: "/images/liquid-fertilizers.jpg",
     items: [
       "Primary Nutrient Fertilizers",
       "Secondary Nutrient Fertilizers",
@@ -119,16 +142,57 @@ const LIQUID_FERTILIZERS: Group[] = [
 
 const BIOSTIMULANTS: Group[] = [
   {
-    title: "Humic & Fulvic Acid Products",
-    note: "Available in different formulations and product forms.",
+    title: "Humic & Fulvic Acid and Their Derivatives",
     img: "/images/bio-humic.jpg",
-    items: ["Humic Acid", "Fulvic Acid", "Humic & Fulvic Acid Combinations", "Humates", "Humalite", "Potassium Humate"],
+    wide: true,
+    items: [
+      {
+        name: "Liquid Humic Acid Products",
+        text: "Liquid Humic Acid formulations developed for agricultural applications and crop management programmes. These products provide humic substances in liquid form and are designed to support soil properties, nutrient utilisation and root-zone management.",
+      },
+      {
+        name: "Liquid Humic & Fulvic Acid Products",
+        text: "Combined Humic and Fulvic Acid liquid formulations developed to support agricultural nutrient management and crop development. These formulations bring together humic and fulvic fractions in liquid form for different agricultural applications.",
+      },
+      {
+        name: "Liquid Humates & Humic Substance Products",
+        text: "Specialised liquid humate and humic substance formulations designed for different crop and soil management requirements. These products offer formulation options for agricultural applications based on their composition and concentration.",
+      },
+      {
+        name: "Powder & Humalite Products",
+        text: "Powder-form humic acid, combined humic and fulvic acid, and Humalite formulations developed for agricultural applications. These products provide different concentration options and physical characteristics to meet varied formulation and application requirements.",
+      },
+      {
+        name: "Granular & Granular Powder Products",
+        text: "Granular humic acid and humic substance formulations developed for convenient soil application. The range also includes Humalite-based granular powder products for agricultural use.",
+      },
+      {
+        name: "Humic & Fulvic Acid Crystal Products",
+        text: "Crystal-form Humic and Fulvic Acid formulations developed for specialised agricultural applications. Product solubility and application suitability are determined by the individual formulation specifications.",
+      },
+    ],
   },
   {
     title: "Seaweed Extract Products",
-    note: "Available in liquid, powder, granule and other product forms.",
     img: "/images/bio-seaweed.jpg",
-    items: ["Ascophyllum nodosum", "Kappaphycus alvarezii", "Sargassum Species", "Other Seaweed Extract Formulations"],
+    items: [
+      {
+        name: "Liquid Seaweed Extract",
+        text: "Liquid seaweed formulations derived from different seaweed species, developed for agricultural applications and crop-specific nutrient management programmes.",
+      },
+      {
+        name: "Powder Seaweed Extract",
+        text: "Powder-form seaweed extracts designed for agricultural use, offering convenient handling and formulation flexibility.",
+      },
+      {
+        name: "Granular Seaweed Extract",
+        text: "Granular seaweed formulations developed for soil application and agricultural crop management programmes.",
+      },
+      {
+        name: "Seaweed Extract Flakes",
+        text: "Flake-form seaweed extract products intended for further agricultural formulation and application, subject to their solubility and product specifications.",
+      },
+    ],
   },
   {
     title: "Botanical Extract Products",
